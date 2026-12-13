@@ -1,4 +1,5 @@
 import "./RightPane.css";
+import { WorkList } from "../../workPage/WorkPage";
 import CardListSection from "./CardListSection";
 import { latestExperienceData } from "../../../data/experienceData";
 import SectionFooterLink from "../../sectionFooterLink/SectionFooterLink";
@@ -59,6 +60,12 @@ function RightPane() {
           label="See full experience"
           external={false}
         />
+      </section>
+
+      <section id="work" className="right-pane__section" aria-labelledby="selected-work-heading">
+        <h2 id="selected-work-heading">Selected Work</h2>
+        <WorkList />
+        <SectionFooterLink href="/work" label="See all selected work" external={false} />
       </section>
 
       <footer className="right-pane__footer">
