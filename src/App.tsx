@@ -7,6 +7,7 @@ import type {
 import "./App.css";
 import IntroLoader from "./components/introLoader/IntroLoader";
 import PortfolioLayout from "./components/portfolioLayout/PortfolioLayout";
+import WorkPage from "./components/workPage/WorkPage";
 import ExperiencePage from "./components/experiencePage/ExperiencePage";
 
 const REVEAL_SEQUENCE_DURATION_MS = 3600;
@@ -40,6 +41,8 @@ const markIntroSeen = () => {
 function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
   const isExperienceArchiveRoute = currentPath === "/experience";
+  const isWorkRoute = currentPath === "/work" || currentPath.startsWith("/work/");
+  const isStandaloneRoute = isExperienceArchiveRoute || isWorkRoute;
   const [shouldRunIntro] = useState(
     () => isReloadNavigation() || !getHasSeenIntro(),
   );
@@ -106,13 +109,13 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (isExperienceArchiveRoute) {
+    if (isStandaloneRoute) {
       markIntroSeen();
     }
-  }, [isExperienceArchiveRoute]);
+  }, [isStandaloneRoute]);
 
   useEffect(() => {
-    if (isExperienceArchiveRoute) {
+    if (isStandaloneRoute) {
       return undefined;
     }
 
@@ -127,7 +130,7 @@ function App() {
     return () => {
       globalThis.clearTimeout(doneTimeoutId);
     };
-  }, [isExperienceArchiveRoute, revealStage]);
+  }, [isStandaloneRoute, revealStage]);
 
   const handleIntroComplete = () => {
     markIntroSeen();
@@ -137,10 +140,10 @@ function App() {
     });
   };
 
-  if (isExperienceArchiveRoute) {
+  if (isStandaloneRoute) {
     return (
       <div className="App-body">
-        <ExperiencePage />
+        {isWorkRoute ? <WorkPage slug={currentPath === "/work" ? undefined : currentPath.slice(6)} /> : <ExperiencePage />}
       </div>
     );
   }
