@@ -9,6 +9,7 @@ import "./LeftPane.css";
 const navSections = [
   { id: "about", label: "About" },
   { id: "experience", label: "Work Experience" },
+  { id: "work", label: "Selected Work" },
 ] as const satisfies readonly NavSection[];
 
 function isNavSectionId(value: string): value is PortfolioSectionId {
