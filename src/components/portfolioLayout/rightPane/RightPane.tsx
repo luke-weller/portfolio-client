@@ -64,6 +64,12 @@ function RightPane() {
         </p>
       </section>
 
+      <section id="work" className="right-pane__section right-pane__section--work" aria-labelledby="selected-work-heading">
+        <h2 id="selected-work-heading">Selected Work</h2>
+        {latestWork.length > 0 ? <CardListSection items={latestWork} /> : <p>No case studies to display yet.</p>}
+        <SectionFooterLink href="/work" label="See all selected work" external={false} />
+      </section>
+
       <section id="experience" className="right-pane__section">
         <CardListSection items={latestExperienceData} />
         <SectionFooterLink
@@ -71,12 +77,6 @@ function RightPane() {
           label="See full experience"
           external={false}
         />
-      </section>
-
-      <section id="work" className="right-pane__section" aria-labelledby="selected-work-heading">
-        <h2 id="selected-work-heading">Selected Work</h2>
-        {latestWork.length > 0 ? <CardListSection items={latestWork} /> : <p>No case studies to display yet.</p>}
-        <SectionFooterLink href="/work" label="See all selected work" external={false} />
       </section>
 
       <footer className="right-pane__footer">
