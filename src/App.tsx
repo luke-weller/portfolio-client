@@ -143,7 +143,7 @@ function App() {
   if (isStandaloneRoute) {
     return (
       <div className="App-body">
-        {isWorkRoute ? <WorkPage slug={currentPath === "/work" ? undefined : currentPath.slice(6)} /> : <ExperiencePage />}
+        {isWorkRoute ? (currentPath === "/work" ? <WorkPage /> : <WorkPage slug={currentPath.slice(6)} />) : <ExperiencePage />}
       </div>
     );
   }
