@@ -8,11 +8,12 @@ const categories = ["All", "Professional", "Personal"] as const;
 
 export function WorkList() {
   const [category, setCategory] = useState<typeof categories[number]>("All");
-  const studies = filterCaseStudies(caseStudies, category);
+  const showFilters = caseStudies.length >= 6;
+  const studies = filterCaseStudies(caseStudies, showFilters ? category : "All");
   return <>
-    <div className="work-filters" role="group" aria-label="Filter selected work">
+    {showFilters && <div className="work-filters" role="group" aria-label="Filter selected work">
       {categories.map((value) => <button key={value} type="button" aria-pressed={category === value} onClick={() => setCategory(value)}>{value}</button>)}
-    </div>
+    </div>}
     {studies.length ? <div className="work-table-wrap">
       <table className="work-table">
         <thead><tr><th scope="col">Project</th><th scope="col">Type</th><th scope="col">Focus</th><th scope="col">Delivered</th></tr></thead>
