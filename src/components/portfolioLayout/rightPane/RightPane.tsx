@@ -1,9 +1,21 @@
 import "./RightPane.css";
+import { caseStudies } from "../../../data/caseStudies";
 import CardListSection from "./CardListSection";
 import { latestExperienceData } from "../../../data/experienceData";
 import SectionFooterLink from "../../sectionFooterLink/SectionFooterLink";
 
 function RightPane() {
+  const latestWork = [...caseStudies]
+    .sort((a, b) => (b.deliveredDate ?? b.lastReviewed).localeCompare(a.deliveredDate ?? a.lastReviewed))
+    .slice(0, 5)
+    .map((study) => ({
+      period: study.deliveredDate ?? study.category,
+      title: study.title,
+      location: study.category,
+      description: study.summary,
+      href: `/work/${study.slug}`,
+      tags: [...study.tags],
+    }));
   return (
     <section className="right-pane">
       <section
@@ -50,6 +62,12 @@ function RightPane() {
           taken on. I also love traveling, discovering new cultures, and picking
           up the guitar whenever I can.
         </p>
+      </section>
+
+      <section id="work" className="right-pane__section right-pane__section--work" aria-labelledby="selected-work-heading">
+        <h2 id="selected-work-heading">Selected Work</h2>
+        {latestWork.length > 0 ? <CardListSection items={latestWork} /> : <p>No case studies to display yet.</p>}
+        <SectionFooterLink href="/work" label="See all selected work" external={false} />
       </section>
 
       <section id="experience" className="right-pane__section">

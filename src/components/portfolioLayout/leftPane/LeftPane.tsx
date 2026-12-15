@@ -8,6 +8,7 @@ import "./LeftPane.css";
 
 const navSections = [
   { id: "about", label: "About" },
+  { id: "work", label: "Selected Work" },
   { id: "experience", label: "Work Experience" },
 ] as const satisfies readonly NavSection[];
 

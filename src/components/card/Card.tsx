@@ -46,8 +46,9 @@ function Card({
   );
 
   if (isInteractive) {
+    const isInternal = href?.startsWith("/") && !href.startsWith("//");
     return (
-      <a className={cardClassName} href={href} target="_blank" rel="noreferrer">
+      <a className={cardClassName} href={href} target={isInternal ? undefined : "_blank"} rel={isInternal ? undefined : "noreferrer"}>
         {content}
       </a>
     );

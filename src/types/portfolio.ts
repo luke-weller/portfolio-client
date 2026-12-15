@@ -5,7 +5,7 @@ export type ExternalLink = {
   label?: string;
 };
 
-export type PortfolioSectionId = "about" | "experience";
+export type PortfolioSectionId = "about" | "experience" | "work";
 export type SocialPlatform = "linkedin" | "github" | "instagram";
 
 export type NavSection = {
