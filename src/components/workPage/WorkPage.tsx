@@ -62,7 +62,7 @@ export default function WorkPage({ slug }: Readonly<{ slug?: string }>) {
       </> : study ? (
         <article className="work-article">
           <header>
-            <p className="work-meta">{study.fictional ? "Fictional work example · layout preview" : `${study.category} · ${study.status}`}</p>
+            <p className="work-meta">{study.category} · {study.status}</p>
             <h1>{study.title}</h1>
             <p className="work-intro">{study.summary}</p>
             <ul className="work-tags" aria-label="Technologies">
@@ -88,7 +88,7 @@ export default function WorkPage({ slug }: Readonly<{ slug?: string }>) {
             </section>
           ))}
           {study.demo && <StudyDemo demo={study.demo} />}
-          {!study.fictional && <p className="work-meta">Last reviewed: {study.lastReviewed}</p>}
+          <p className="work-meta">Last reviewed: {study.lastReviewed}</p>
         </article>
       ) : <>
         <h1>Case study not found</h1>
