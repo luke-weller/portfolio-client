@@ -62,7 +62,7 @@ export default function WorkPage({ slug }: Readonly<{ slug?: string }>) {
       </> : study ? (
         <article className="work-article">
           <header>
-            <p className="work-meta">{study.category} · {study.status}</p>
+            <p className="work-meta">{study.fictional ? "Fictional work example · layout preview" : `${study.category} · ${study.status}`}</p>
             <h1>{study.title}</h1>
             <p className="work-intro">{study.summary}</p>
             <ul className="work-tags" aria-label="Technologies">
@@ -73,12 +73,22 @@ export default function WorkPage({ slug }: Readonly<{ slug?: string }>) {
             <section key={index} aria-labelledby={`section-${index}`}>
               <h2 id={`section-${index}`}>{section.heading}</h2>
               {section.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+              {section.quote && <blockquote className="work-demo" style={{ margin: 0 }}>“{section.quote}”</blockquote>}
+              {section.bullets && <ul style={{ margin: 0, paddingInlineStart: "1.4rem", lineHeight: 1.8 }}>
+                {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+              </ul>}
+              {section.comparison && <table className="work-table" style={{ minWidth: 0 }} aria-labelledby={`section-${index}`}>
+                <thead><tr>{section.comparison.headers.map((heading) => <th key={heading} scope="col">{heading}</th>)}</tr></thead>
+                <tbody>{section.comparison.rows.map(([scenario, outcome]) => (
+                  <tr key={scenario}><th scope="row" style={{ fontSize: "inherit", textTransform: "none", letterSpacing: "normal" }}>{scenario}</th><td>{outcome}</td></tr>
+                ))}</tbody>
+              </table>}
               {section.images?.filter((image) => isSafeImagePath(image.src) && image.alt.trim()).map((image) =>
                 <figure key={image.src}><img src={image.src} alt={image.alt} loading="lazy" />{image.caption && <figcaption>{image.caption}</figcaption>}</figure>)}
             </section>
           ))}
           {study.demo && <StudyDemo demo={study.demo} />}
-          <p className="work-meta">Last reviewed: {study.lastReviewed}</p>
+          {!study.fictional && <p className="work-meta">Last reviewed: {study.lastReviewed}</p>}
         </article>
       ) : <>
         <h1>Case study not found</h1>

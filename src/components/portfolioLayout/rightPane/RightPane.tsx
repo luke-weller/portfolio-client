@@ -11,7 +11,7 @@ function RightPane() {
     .map((study) => ({
       period: study.deliveredDate ?? study.category,
       title: study.title,
-      location: study.category,
+      location: study.fictional ? "Fictional work example" : study.category,
       description: study.summary,
       href: `/work/${study.slug}`,
       tags: [...study.tags],
