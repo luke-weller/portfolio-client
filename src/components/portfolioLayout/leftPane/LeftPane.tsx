@@ -186,7 +186,9 @@ function LeftPane() {
   return (
     <aside className="left-pane">
       <div className="left-pane__content">
-        <h1 className="left-pane__name">Luke Weller</h1>
+        <h1 className="left-pane__name">
+          <span className="left-pane__name-text">Luke Weller</span>
+        </h1>
         <h2 className="left-pane__title">Full Stack Developer</h2>
         <p className="left-pane__summary">
           Thanks for dropping in. I'm a Full-stack engineer who builds and

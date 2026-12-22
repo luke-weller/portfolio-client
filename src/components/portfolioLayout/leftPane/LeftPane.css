@@ -321,50 +321,60 @@
   .left-pane__name {
     --mobile-hero-initial-opacity: 0.55;
     --mobile-hero-offset: 10px;
-    position: relative;
-    isolation: isolate;
-  }
-
-  .left-pane__name::before {
-    content: "";
-    position: absolute;
-    inset: -1rem 0 -2rem -0.75rem;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(ellipse at 25% 52%, rgba(83, 157, 244, 0.52), rgba(49, 107, 181, 0.18) 43%, transparent 72%);
-    opacity: 0;
-    animation: mobile-heading-glow 950ms ease-in-out;
   }
 }
 
 /* The decorative name sweep complements either entrance without delaying it. */
 @media (prefers-reduced-motion: no-preference) {
-  .left-pane__name {
+  .left-pane__name-text {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
     position: relative;
+    isolation: isolate;
   }
 
-  .left-pane__name::after {
+  .left-pane__name-text::before {
+    content: "";
+    position: absolute;
+    inset: -0.95rem -0.5rem -1.25rem;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse, rgba(83, 157, 244, 0.45), rgba(49, 107, 181, 0.15) 42%, transparent 73%)
+      no-repeat -50% center / 60% 100%;
+    opacity: 0;
+  }
+
+  .left-pane__name-text::after {
     content: "";
     position: absolute;
     top: calc(100% + 0.18rem);
-    left: 0;
-    width: clamp(3.75rem, 16vw, 5rem);
+    inset-inline: 0;
     height: 3px;
     border-radius: 999px;
-    background: linear-gradient(90deg, transparent, #69d7ff 50%, #b8efff 74%, transparent);
-    box-shadow: 0 1px 9px rgba(64, 187, 255, 0.62);
+    background: linear-gradient(90deg, transparent, #69d7ff 34%, #b8efff 50%, #69d7ff 66%, transparent)
+      no-repeat -52% center / 34% 100%;
+    filter: drop-shadow(0 1px 5px rgba(64, 187, 255, 0.62));
     opacity: 0;
     pointer-events: none;
   }
 
-  .App-body:not(.App-body--staged) .left-pane__name::after,
-  .App-body--reveal .left-pane__name::after {
+  .App-body:not(.App-body--staged) .left-pane__name-text::before,
+  .App-body--reveal .left-pane__name-text::before {
+    animation: name-backlight-sweep 1950ms linear calc(var(--name-sweep-delay, 110ms) - 200ms);
+  }
+
+  .App-body:not(.App-body--staged) .left-pane__name-text::after,
+  .App-body--reveal .left-pane__name-text::after {
     animation: name-light-sweep 2200ms linear var(--name-sweep-delay, 110ms);
   }
 }
 
 @media (min-width: 1025px) {
-  .App-body { --name-sweep-delay: 180ms; }
+  .App-body {
+    --name-sweep-delay: 180ms;
+    --name-backlight-strength: 0.55;
+  }
   .App-body--reveal { --name-sweep-delay: 1020ms; }
 }
 
@@ -380,32 +390,33 @@
   }
 }
 
-@keyframes mobile-heading-glow {
-  0% { opacity: 0.38; }
-  22%, 40% { opacity: 1; }
-  100% { opacity: 0; }
+@keyframes name-backlight-sweep {
+  0% { opacity: 0; background-position: -50% center; }
+  27% { opacity: var(--name-backlight-strength, 0.82); background-position: 17% center; }
+  83% { opacity: var(--name-backlight-strength, 0.82); background-position: 165% center; }
+  100% { opacity: 0; background-position: 210% center; }
 }
 
 @keyframes name-light-sweep {
   0% {
     opacity: 0;
-    transform: translateX(-0.25rem) scaleX(0.66);
+    background-position: -52% center;
     animation-timing-function: cubic-bezier(0.42, 0, 0.78, 0.8);
   }
 
-  30% {
+  25% {
     opacity: 0.67;
-    transform: translateX(0.28rem) scaleX(0.75);
+    background-position: -26% center;
     animation-timing-function: cubic-bezier(0.5, 0.04, 0.9, 0.72);
   }
 
   93% {
     opacity: 0.96;
-    transform: translateX(2.3rem) scaleX(1);
+    background-position: 126% center;
   }
 
   100% {
     opacity: 0;
-    transform: translateX(2.5rem) scaleX(0.94);
+    background-position: 152% center;
   }
 }
