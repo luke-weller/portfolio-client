@@ -1,214 +1,174 @@
-.universe {
-  --universe-ink: #e2eeff;
-  --universe-signal: #94deff;
-  --universe-line: #345270;
+.atlas {
+  --atlas-ink: #edf0ed;
+  --atlas-muted: #aebbc0;
+  --atlas-accent: #e8bf88;
+  --atlas-line: #34434c;
   min-height: 100vh;
-  color: var(--universe-ink);
-  background: radial-gradient(ellipse at 50% 0%, #132849, transparent 48%), #080f1d;
+  background: #10191f;
+  color: var(--atlas-ink);
 }
 
-.universe__shell {
-  width: min(calc(100% - 1.75rem), 52rem);
+.atlas p { color: var(--atlas-muted); line-height: 1.58; }
+.atlas a { color: var(--atlas-ink); }
+
+.atlas__shell {
+  width: min(calc(100% - 2rem), 65rem);
   margin-inline: auto;
-  padding: 0.75rem 0 2rem;
-  display: grid;
-  gap: 1.1rem;
+  padding-block: 0.5rem 3rem;
 }
 
-.universe__top,
-.universe__footer {
+.atlas__top {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  column-gap: 1rem;
+  border-bottom: 1px solid var(--atlas-line);
 }
 
-.universe__top a,
-.universe__footer a {
+.atlas__top a,
+.atlas .atlas__archive {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--universe-signal);
+  font-size: 0.9rem;
 }
 
-.universe__eyebrow,
-.universe__top > span,
-.universe__signals {
-  font: 700 0.72rem/1.5 ui-monospace, monospace;
-  letter-spacing: 0.09em;
+.atlas__top > span {
+  font-family: Georgia, serif;
+  color: var(--atlas-muted);
+  font-size: 0.96rem;
+}
+
+.atlas__hero { padding-block: clamp(1.5rem, 6vw, 4rem) 1.35rem; }
+
+.atlas p.atlas__eyebrow {
+  color: var(--atlas-accent);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--universe-signal);
 }
 
-.universe__hero h1 {
-  margin: 0.35rem 0 0.55rem;
-  font-size: clamp(2.05rem, 7.6vw, 4.2rem);
+.atlas__hero h1,
+.atlas__detail h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
   letter-spacing: -0.045em;
-  line-height: 1.02;
 }
 
-.universe__hero p:not(.universe__eyebrow) { max-width: 40ch; }
-
-.universe__flight {
-  overflow: hidden;
-  border: 1px solid var(--universe-line);
-  border-radius: 1.15rem;
-  background: #091322;
+.atlas__hero h1 {
+  margin: 0.3rem 0 0.85rem;
+  font-size: clamp(3rem, 11vw, 6rem);
+  line-height: 0.95;
 }
 
-.universe__hud {
+.atlas__hero > p:last-child { max-width: 52ch; }
+
+.atlas__explorer { display: grid; align-items: start; gap: 1.35rem; min-width: 0; }
+
+.atlas__landscape {
+  border: 1px solid var(--atlas-line);
+  background: linear-gradient(140deg, #25343c, #17252d 75%);
+  aspect-ratio: 480 / 220;
+}
+
+.atlas__landscape > svg { display: block; width: 100%; height: 100%; }
+.atlas__contours { fill: none; stroke: #6c888b; stroke-opacity: 0.43; stroke-width: 1.05; }
+.atlas__trail { fill: none; stroke: #b5c4bc; stroke-opacity: 0.64; stroke-width: 1.05; stroke-dasharray: 2 4; }
+.atlas__marker { fill: #cad4c9; }
+.atlas__ring { fill: none; stroke: #e8bf88; stroke-width: 1; }
+.atlas__pin { fill: #f2d4a6; }
+.atlas__locator { transition: transform 420ms cubic-bezier(.22,.7,.3,1); }
+
+.atlas__choices {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.2rem 0.75rem;
-  padding: 0.55rem 0.85rem;
-  border-bottom: 1px solid var(--universe-line);
+  gap: 0 0.5rem;
+  border-bottom: 1px solid var(--atlas-line);
 }
 
-.universe__signals { color: #d7eaff; }
-
-.universe__map {
-  position: relative;
-  min-height: clamp(16rem, 52vw, 23rem);
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 78% 25%, #51228b6b, transparent 35%),
-    radial-gradient(ellipse at 20% 60%, #126aa176, transparent 42%),
-    radial-gradient(circle, #b4d8ff95 1px, transparent 1.35px) 4px 2px / 57px 49px,
-    radial-gradient(circle, #6a9fc38a 0.6px, transparent 1px) 19px 15px / 31px 35px,
-    linear-gradient(150deg, #0d1733, #050b14 80%);
-}
-
-.universe__orbit {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  fill: none;
-  stroke: #9ab9ed71;
-  stroke-width: 0.34;
-  stroke-dasharray: 1.35 1.6;
-}
-
-.universe__orbit .universe__route {
-  stroke: #88e4ff;
-  stroke-width: 0.7;
-  stroke-dasharray: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.universe button {
+.atlas button {
   min-height: 44px;
-  min-width: 44px;
-  padding: 0.4rem 0.55rem;
-  border: 1px solid #5b7da7;
-  border-radius: 0.75rem;
-  background: #101e34;
-  color: var(--universe-ink);
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  color: var(--atlas-ink);
+  background: transparent;
   font: inherit;
-  font-weight: 700;
+  font-weight: 650;
   cursor: pointer;
 }
 
-.universe button[aria-pressed="true"] { border-color: #a8e9ff; background: #1b3d5b; }
-.universe :is(a, button):focus-visible { outline: 3px solid #b8efff; outline-offset: 3px; }
-
-.universe .universe__station {
-  position: absolute;
-  left: var(--station-x);
-  top: var(--station-y);
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  display: grid;
-  justify-items: center;
-  gap: 0.28rem;
-  width: min(40%, 8rem);
-  padding: 0.25rem;
-  border-color: transparent;
-  background: transparent;
-}
-
-.universe .universe__station[aria-pressed="true"] {
-  border-color: #9ce5ff;
-  background: #101d35c7;
-}
-
-.universe__station--build { --station-x: 24%; --station-y: 48%; --planet: #58c8ff; --planet-night: #164a91; }
-.universe__station--design { --station-x: 73%; --station-y: 23%; --planet: #f0a6ff; --planet-night: #5d2f91; }
-.universe__station--deliver { --station-x: 66%; --station-y: 77%; --planet: #86ffd6; --planet-night: #147367; }
-
-.universe__planet {
-  display: block;
-  width: clamp(1.7rem, 6.7vw, 3rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 31% 29%, var(--planet), var(--planet-night) 65%, #101a31);
-  box-shadow: 0 0 1.15rem color-mix(in srgb, var(--planet) 44%, transparent);
+.atlas__choices button {
   position: relative;
+  flex: 1 1 auto;
+  border-bottom: 2px solid transparent;
 }
 
-.universe__station--design .universe__planet::after {
-  content: "";
-  position: absolute;
-  inset: 36% -26%;
-  border: 1px solid #f9c6ff;
-  border-radius: 50%;
-  transform: rotate(-21deg);
+.atlas__choices button[aria-pressed="true"] {
+  color: var(--atlas-accent);
+  border-bottom-color: var(--atlas-accent);
 }
 
-.universe__station--deliver .universe__planet {
-  background: repeating-linear-gradient(161deg, #82fdd12e 0 3px, transparent 4px 8px), radial-gradient(circle at 31% 29%, var(--planet), var(--planet-night) 65%, #101a31);
+.atlas :is(button, a, summary):focus-visible {
+  outline: 2px solid var(--atlas-accent);
+  outline-offset: 2px;
 }
 
-.universe__station-label {
-  max-width: 100%;
-  border-radius: 0.35rem;
-  background: #091424;
-  padding: 0.18rem 0.33rem;
-  overflow-wrap: anywhere;
-  line-height: 1.1;
+.atlas__detail {
+  padding-top: 0.2rem;
+  min-width: 0;
 }
 
-.universe__station-index {
-  margin-inline-end: 0.33rem;
-  font: 700 0.57rem ui-monospace, monospace;
-  color: var(--universe-signal);
+.atlas__detail h2 {
+  margin: 0.25rem 0 0.55rem;
+  font-size: clamp(1.9rem, 6vw, 3rem);
+  line-height: 1.08;
 }
 
-.universe__ship {
-  position: absolute;
-  z-index: 1;
-  left: 48%;
-  top: 55%;
-  transform: translate(-50%, -50%) rotate(-26deg);
-  color: #fff0b0;
-  text-shadow: 0 0 0.8rem #ffa963;
-  pointer-events: none;
-  transition: left 460ms cubic-bezier(0.3, 0.8, 0.4, 1), top 460ms cubic-bezier(0.3, 0.8, 0.4, 1);
+.atlas p.atlas__role {
+  margin-bottom: 0.35rem;
+  color: var(--atlas-ink);
+  font-size: 0.9rem;
+  font-weight: 650;
 }
 
-.universe__ship--build { left: 39%; top: 41%; }
-.universe__ship--design { left: 55%; top: 16%; }
-.universe__ship--deliver { left: 50%; top: 71%; }
-
-.universe__detail {
-  padding: 0.85rem 1rem 1rem;
-  border: 1px solid var(--universe-line);
-  border-left: 3px solid var(--universe-signal);
-  border-radius: 0.7rem;
-  background: linear-gradient(145deg, #132540, #0d192d);
+.atlas .atlas__archive {
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  color: var(--atlas-accent);
 }
 
-.universe__detail h2 { margin: 0.2rem 0 0.45rem; font-size: 1.35rem; }
-.universe__role { color: #e2eeff; font-weight: 700; margin-bottom: 0.35rem; }
-.universe__complete { margin-top: 0.6rem; color: #a9f2d7; }
-.universe__list ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.4rem 0 0; padding: 0; }
-.universe__footer { font-size: 0.9rem; }
+.atlas__example {
+  margin-top: 0.85rem;
+  border-block: 1px solid var(--atlas-line);
+}
+
+.atlas__example summary {
+  min-height: 44px;
+  padding: 0.6rem 0;
+  color: var(--atlas-accent);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.atlas p.atlas__caption { font-size: 0.82rem; }
+.atlas__state { margin-top: 0.45rem; padding: 0.55rem 0.7rem; border-left: 1px solid var(--atlas-accent); background: #19262d; }
+
+.atlas__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.5rem 0;
+}
+
+.atlas__actions button { border: 1px solid var(--atlas-line); }
+
+@media (min-width: 800px) {
+  .atlas__explorer { grid-template-columns: 1.1fr 1fr; gap: clamp(1.65rem, 5vw, 4rem); }
+  .atlas__detail { padding-top: 0.35rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .universe__ship { transition: none; }
+  .atlas__locator { transition: none; }
 }

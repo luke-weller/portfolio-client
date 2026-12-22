@@ -196,7 +196,7 @@ function LeftPane() {
         </p>
 
         <a className="left-pane__universe-link" href="/universe">
-          <span aria-hidden="true">✦</span> Explore the universe
+          Explore my work <span aria-hidden="true">↗</span>
         </a>
 
         <div className="left-pane__nav-sentinel" ref={navSentinelRef} aria-hidden="true" />

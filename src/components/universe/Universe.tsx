@@ -2,107 +2,122 @@ import { useState } from "react";
 import { experienceData } from "../../data/experienceData";
 import "./Universe.css";
 
-const stations = [
-  { id: "build", name: "Build", role: "Full Stack Engineer · Levrx Technology Inc.", x: 24, y: 48 },
-  { id: "design", name: "Design", role: "UX Designer · Flight Centre Travel Group", x: 73, y: 23 },
-  { id: "deliver", name: "Deliver", role: "Software Developer Consultant · Netcompany", x: 66, y: 77 },
+const entries = [
+  { id: "design", label: "Design", title: "Start with the person using it.", role: "UX Designer · Flight Centre Travel Group", x: 90, y: 159 },
+  { id: "build", label: "Build", title: "Make the system explain itself.", role: "Full Stack Engineer · Levrx Technology Inc.", x: 243, y: 89 },
+  { id: "connect", label: "Connect", title: "Join up the pieces that matter.", role: "Software Developer Consultant · Netcompany", x: 385, y: 135 },
 ] as const;
 
-type StationId = (typeof stations)[number]["id"];
-const flightOrigin = { x: 48, y: 55 };
+const contours = [
+  "M-30 42C38 93 92 67 141 36S240-4 289 29s86 18 128-3 76-3 100 16",
+  "M-26 63C43 111 100 85 151 53S238 11 286 44s89 20 135-3 76 0 100 19",
+  "M-30 87C43 130 101 106 160 67s87-38 128-9 88 22 133-2 79 3 100 23",
+  "M-30 110C37 149 108 123 170 82s80-35 121-7 87 20 132-6 77 11 98 28",
+  "M-31 134C36 168 110 145 178 97s75-30 115-5 87 17 130-8 77 13 98 30",
+  "M-30 156C34 190 125 160 185 114s69-27 110-4 85 13 127-12 77 13 98 29",
+  "M-30 181C44 210 133 171 188 134s67-27 107-8 85 14 129-15 77 16 98 32",
+  "M-30 204C51 231 134 188 190 153s65-25 103-8 87 11 130-20 79 16 99 32",
+  "M-30 226C52 249 132 208 192 174s66-27 99-12 86 11 133-21 78 16 99 32",
+  "M-20 246C57 267 136 226 199 192s64-25 96-13 87 9 132-22 77 18 101 34",
+];
 
-export default function Universe() {
-  const [active, setActive] = useState<StationId | null>(null);
-  const [visited, setVisited] = useState<readonly StationId[]>([]);
-  const station = stations.find(({ id }) => id === active);
-  const entry = experienceData.find(({ title }) => title === station?.role);
-  const complete = visited.length === stations.length;
-  const route = [flightOrigin, ...visited.map((id) => stations.find((s) => s.id === id) ?? flightOrigin)]
-    .map(({ x, y }) => `${x},${y}`)
-    .join(" ");
+type ExampleStep = "received" | "working" | "waiting" | "review";
 
-  function visit(id: StationId) {
-    setActive(id);
-    setVisited((prior) => prior.includes(id) ? prior : [...prior, id]);
-  }
+function WorkflowExample() {
+  const [step, setStep] = useState<ExampleStep>("received");
+  const descriptions: Record<ExampleStep, { label: string; copy: string }> = {
+    received: { label: "Received", copy: "The request is logged. The person who sent it can see it hasn’t been picked up yet." },
+    working: { label: "In progress", copy: "Someone is working on the request. If they need more information, the status should say who needs to act." },
+    waiting: { label: "Waiting for details", copy: "The next move belongs to the requester. This is different from work still being in progress." },
+    review: { label: "Ready for review", copy: "The change is ready to look at. It hasn’t been published." },
+  };
 
   return (
-    <main className="universe">
-      <div className="universe__shell">
-        <nav className="universe__top" aria-label="Portfolio modes">
+    <details className="atlas__example">
+      <summary>Try a small workflow</summary>
+      <p className="atlas__caption">Illustrative example. No live system or data.</p>
+      <div className="atlas__state" role="status" aria-atomic="true">
+        <strong>{descriptions[step].label}</strong>
+        <p>{descriptions[step].copy}</p>
+      </div>
+      <div className="atlas__actions">
+        {step === "received" && <button type="button" onClick={() => setStep("working")}>Start work</button>}
+        {step === "working" && (
+          <>
+            <button type="button" onClick={() => setStep("waiting")}>Ask for a detail</button>
+            <button type="button" onClick={() => setStep("review")}>Send for review</button>
+          </>
+        )}
+        {step === "waiting" && <button type="button" onClick={() => setStep("working")}>Details received</button>}
+        {step === "review" && <button type="button" onClick={() => setStep("received")}>Start again</button>}
+      </div>
+    </details>
+  );
+}
+
+export default function Universe() {
+  const [active, setActive] = useState<(typeof entries)[number]["id"]>("design");
+  const current = entries.find(({ id }) => id === active) ?? entries[0];
+  const entry = experienceData.find(({ title }) => title === current.role);
+
+  return (
+    <main className="atlas">
+      <div className="atlas__shell">
+        <nav className="atlas__top" aria-label="Portfolio mode">
           <a href="/">← Classic portfolio</a>
-          <span aria-hidden="true">◈ FLIGHT LOG 01</span>
+          <span>Luke Weller</span>
         </nav>
 
-        <header className="universe__hero">
-          <p className="universe__eyebrow">Luke Weller <span aria-hidden="true">/</span> Career flight map</p>
-          <h1>Portfolio Universe</h1>
-          <p>Plot a course through three stations to see how I build, design and deliver software.</p>
+        <header className="atlas__hero">
+          <p className="atlas__eyebrow">An interactive portfolio</p>
+          <h1>The work,<br />up close.</h1>
+          <p>I work at the point where design meets engineering. Explore three parts of the work, from what someone sees to the system behind it.</p>
         </header>
 
-        <div className="universe__flight">
-          <div className="universe__hud">
-            <span className="universe__eyebrow" aria-hidden="true">◆ Local sector</span>
-            <p className="universe__signals" role="status" aria-atomic="true">
-              {complete ? "Mission complete · " : ""}{visited.length}/3 signals logged{station ? ` · ${station.name} selected` : ""}
-            </p>
+        <div className="atlas__explorer">
+          <div className="atlas__guide">
+            <div className="atlas__landscape" aria-hidden="true">
+              <svg viewBox="0 0 480 220" focusable="false" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <radialGradient id="atlas-light">
+                    <stop stopColor="#e5bb82" stopOpacity=".33" />
+                    <stop offset="1" stopColor="#e5bb82" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
+                <g className="atlas__contours">{contours.map((path) => <path key={path} d={path} />)}</g>
+                <path className="atlas__trail" d="M90 159C137 145 163 87 243 89s112 24 142 46" />
+                {entries.map(({ id, x, y }) => <circle key={id} className="atlas__marker" cx={x} cy={y} r="3.3" />)}
+                <g className="atlas__locator" transform={`translate(${current.x} ${current.y})`}>
+                  <circle r="43" fill="url(#atlas-light)" />
+                  <circle r="12" className="atlas__ring" />
+                  <circle r="4.8" className="atlas__pin" />
+                </g>
+              </svg>
+            </div>
+            <div className="atlas__choices" role="group" aria-label="Explore the work">
+              {entries.map(({ id, label }) => (
+                <button key={id} type="button" aria-pressed={active === id} aria-controls="atlas-detail" onClick={() => setActive(id)}>
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <section className="universe__map" aria-label="Career star map">
-            <svg aria-hidden="true" className="universe__orbit" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-              <ellipse cx="50" cy="50" rx="41" ry="34" />
-              <ellipse cx="50" cy="50" rx="32" ry="43" transform="rotate(-29 50 50)" />
-              <path d="M24 48 73 23 66 77 24 48" />
-              <polyline className="universe__route" points={route} />
-            </svg>
-            <span aria-hidden="true" className={`universe__ship${active ? ` universe__ship--${active}` : ""}`}>➤</span>
-            {stations.map(({ id, name }, index) => (
-              <button
-                key={id}
-                type="button"
-                className={`universe__station universe__station--${id}`}
-                aria-pressed={active === id}
-                aria-controls="flight-detail"
-                onClick={() => visit(id)}
-              >
-                <span className="universe__planet" aria-hidden="true" />
-                <span className="universe__station-label">
-                  <span className="universe__station-index" aria-hidden="true">0{index + 1}</span>
-                  {name}
-                  {visited.includes(id) && <span aria-hidden="true"> ✓</span>}
-                </span>
-              </button>
-            ))}
+          <section className="atlas__detail" id="atlas-detail" aria-labelledby="atlas-heading">
+            <div aria-live="polite" aria-atomic="true">
+              <p className="atlas__eyebrow">{current.label}</p>
+              <h2 id="atlas-heading">{current.title}</h2>
+              {entry && "description" in entry && (
+                <>
+                  <p className="atlas__role">{entry.title}</p>
+                  <p>{entry.description}</p>
+                </>
+              )}
+            </div>
+            {active === "build" && <WorkflowExample />}
+            <a className="atlas__archive" href="/experience">Read the full work history <span aria-hidden="true">↗</span></a>
           </section>
         </div>
-
-        <section id="flight-detail" className="universe__detail" aria-labelledby="flight-detail-heading">
-          <p className="universe__eyebrow">{station ? "Signal decoded" : "Incoming transmission"}</p>
-          <h2 id="flight-detail-heading">{station?.name ?? "Mission briefing"}</h2>
-          {entry && "description" in entry ? (
-            <>
-              <p className="universe__role">{entry.title}</p>
-              <p>{entry.description}</p>
-            </>
-          ) : <p>Pick a station to read its career log. Collect all three signals to complete the flight.</p>}
-          {complete && <p className="universe__complete">Route complete. All three career logs are connected.</p>}
-        </section>
-
-        <nav className="universe__list" aria-label="Station list">
-          <p className="universe__eyebrow">Browse as a list</p>
-          <ul>{stations.map(({ id, name }) => (
-            <li key={id}>
-              <button type="button" aria-pressed={active === id} aria-controls="flight-detail" onClick={() => visit(id)}>
-                {name}{visited.includes(id) ? " · Visited" : ""}
-              </button>
-            </li>
-          ))}</ul>
-        </nav>
-
-        <footer className="universe__footer">
-          <a href="/experience">Read the full experience archive →</a>
-          <a href="/">Return to classic portfolio</a>
-        </footer>
       </div>
     </main>
   );
