@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { experienceData } from "../../data/experienceData";
 import "./Universe.css";
 
@@ -25,6 +25,13 @@ type ExampleStep = "received" | "working" | "waiting" | "review";
 
 function WorkflowExample() {
   const [step, setStep] = useState<ExampleStep>("received");
+  const primary = useRef<HTMLButtonElement>(null);
+  const transitions: Record<ExampleStep, { label: string; next: ExampleStep }> = {
+    received: { label: "Start work", next: "working" },
+    working: { label: "Send for review", next: "review" },
+    waiting: { label: "Details received", next: "working" },
+    review: { label: "Start again", next: "received" },
+  };
   const descriptions: Record<ExampleStep, { label: string; copy: string }> = {
     received: { label: "Received", copy: "The request is logged. The person who sent it can see it hasn’t been picked up yet." },
     working: { label: "In progress", copy: "Someone is working on the request. If they need more information, the status should say who needs to act." },
@@ -41,15 +48,20 @@ function WorkflowExample() {
         <p>{descriptions[step].copy}</p>
       </div>
       <div className="atlas__actions">
-        {step === "received" && <button type="button" onClick={() => setStep("working")}>Start work</button>}
+        <button ref={primary} type="button" onClick={() => setStep(transitions[step].next)}>
+          {transitions[step].label}
+        </button>
         {step === "working" && (
-          <>
-            <button type="button" onClick={() => setStep("waiting")}>Ask for a detail</button>
-            <button type="button" onClick={() => setStep("review")}>Send for review</button>
-          </>
+          <button
+            type="button"
+            onClick={() => {
+              primary.current?.focus();
+              setStep("waiting");
+            }}
+          >
+            Ask for a detail
+          </button>
         )}
-        {step === "waiting" && <button type="button" onClick={() => setStep("working")}>Details received</button>}
-        {step === "review" && <button type="button" onClick={() => setStep("received")}>Start again</button>}
       </div>
     </details>
   );
