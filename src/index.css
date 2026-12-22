@@ -5,6 +5,8 @@
 }
 
 :root {
+  color-scheme: dark;
+  color-scheme: only dark;
   --bg-primary: #0b1220;
   --text-primary: #cfd8e3;
   --text-secondary: #a8b3c7;
