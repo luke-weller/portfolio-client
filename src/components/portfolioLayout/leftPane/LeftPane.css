@@ -420,3 +420,22 @@
     background-position: 152% center;
   }
 }
+
+.left-pane__universe-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  min-height: 44px;
+  padding: 0.25rem 0.75rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+}
+
+.left-pane__universe-link:hover,
+.left-pane__universe-link:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
