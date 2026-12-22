@@ -90,7 +90,7 @@ function RightPane() {
           target="_blank"
           rel="noreferrer"
         >
-          Typescript
+          TypeScript
         </a>
         , custom{" "}
         <a
@@ -100,9 +100,9 @@ function RightPane() {
         >
           CSS
         </a>
-        , with a little help from{" "}
-        <a href="https://cursor.com/" target="_blank" rel="noreferrer">
-          Cursor
+        . Built with{" "}
+        <a href="https://openai.com/codex/" target="_blank" rel="noreferrer">
+          Codex
         </a>{" "}
         and{" "}
         <a
@@ -120,7 +120,7 @@ function RightPane() {
         >
           Brittany Chiang
         </a>{" "}
-        for design inspriation and{" "}
+        for design inspiration and{" "}
         <a
           href="https://codepen.io/mr_alien/pen/NWygPw"
           target="_blank"

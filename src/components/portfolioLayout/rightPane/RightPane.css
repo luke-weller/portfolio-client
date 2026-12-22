@@ -47,7 +47,7 @@
   }
 
   .right-pane__section {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 1.75rem + var(--mobile-nav-height, 3.6rem));
   }
 
   .right-pane__section p {
