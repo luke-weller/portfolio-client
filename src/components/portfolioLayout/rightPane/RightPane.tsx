@@ -23,10 +23,8 @@ function RightPane() {
         className="right-pane__section right-pane__section--about"
       >
         <p>
-          I’m a full stack engineer who loves building thoughtful products that
-          feel good to use and stay reliable behind the scenes. I do my best
-          work where UX and engineering overlap, turning messy real-world
-          problems into clean, practical experiences.
+          In healthcare, that’s meant building configurable status tracking so
+          people can see what’s happened and what needs their attention next.
         </p>
         <p>
           Right now, I build healthcare products at{" "}
