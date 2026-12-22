@@ -191,8 +191,9 @@ function LeftPane() {
         </h1>
         <h2 className="left-pane__title">Full Stack Developer</h2>
         <p className="left-pane__summary">
-          Thanks for dropping in. I'm a Full-stack engineer who builds and
-          designs reliable products end to end.
+          I build the software behind complicated workflows, then make the front
+          end feel simple. I started in UX, so I still judge my work by what it
+          feels like to use.
         </p>
 
         <div className="left-pane__nav-sentinel" ref={navSentinelRef} aria-hidden="true" />
