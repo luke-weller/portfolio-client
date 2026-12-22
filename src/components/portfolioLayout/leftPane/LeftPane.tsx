@@ -1,4 +1,4 @@
-import { type MouseEvent, useEffect, useRef, useState } from "react";
+import { type MouseEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type {
   NavSection,
   PortfolioSectionId,
@@ -8,6 +8,7 @@ import "./LeftPane.css";
 
 const navSections = [
   { id: "about", label: "About" },
+  { id: "work", label: "Selected Work" },
   { id: "experience", label: "Work Experience" },
 ] as const satisfies readonly NavSection[];
 
@@ -60,6 +61,33 @@ function LeftPane() {
     useState<PortfolioSectionId>("about");
   const [isMobileNavPinned, setIsMobileNavPinned] = useState(false);
   const navSentinelRef = useRef<HTMLDivElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
+
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const layout = nav?.closest<HTMLElement>(".portfolio-layout");
+    if (!nav || !layout) return undefined;
+
+    const measure = () => {
+      if (globalThis.innerWidth > 1024) {
+        layout.style.removeProperty("--mobile-nav-height");
+        return;
+      }
+      const height = Math.ceil(nav.getBoundingClientRect().height);
+      layout.style.setProperty("--mobile-nav-height", `${height}px`);
+    };
+
+    measure();
+    const observer =
+      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(nav);
+    globalThis.addEventListener("resize", measure);
+    return () => {
+      observer?.disconnect();
+      globalThis.removeEventListener("resize", measure);
+      layout.style.removeProperty("--mobile-nav-height");
+    };
+  }, []);
 
   useEffect(() => {
     const sections = navSections
@@ -71,7 +99,10 @@ function LeftPane() {
     }
 
     const syncActiveSection = () => {
-      const marker = globalThis.scrollY + 140;
+      const navHeight = globalThis.innerWidth <= 1024
+        ? navRef.current?.getBoundingClientRect().height ?? 0
+        : 0;
+      const marker = globalThis.scrollY + Math.max(140, navHeight + 40);
       let nextActive: PortfolioSectionId = navSections[0].id;
 
       for (const section of sections) {
@@ -143,7 +174,8 @@ function LeftPane() {
       return;
     }
 
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
+    const reducedMotion = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    section.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
     globalThis.history.replaceState(
       null,
       "",
@@ -154,7 +186,9 @@ function LeftPane() {
   return (
     <aside className="left-pane">
       <div className="left-pane__content">
-        <h1 className="left-pane__name">Luke Weller</h1>
+        <h1 className="left-pane__name">
+          <span className="left-pane__name-text">Luke Weller</span>
+        </h1>
         <h2 className="left-pane__title">Full Stack Developer</h2>
         <p className="left-pane__summary">
           Thanks for dropping in. I'm a Full-stack engineer who builds and
@@ -171,6 +205,7 @@ function LeftPane() {
           aria-hidden="true"
         />
         <nav
+          ref={navRef}
           className={`left-pane__nav${isMobileNavPinned ? " left-pane__nav--pinned" : ""}`}
           aria-label="Section navigation"
         >

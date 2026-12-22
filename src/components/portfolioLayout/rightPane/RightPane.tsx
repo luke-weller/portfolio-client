@@ -1,9 +1,21 @@
 import "./RightPane.css";
+import { caseStudies } from "../../../data/caseStudies";
 import CardListSection from "./CardListSection";
 import { latestExperienceData } from "../../../data/experienceData";
 import SectionFooterLink from "../../sectionFooterLink/SectionFooterLink";
 
 function RightPane() {
+  const latestWork = [...caseStudies]
+    .sort((a, b) => (b.deliveredDate ?? b.lastReviewed).localeCompare(a.deliveredDate ?? a.lastReviewed))
+    .slice(0, 5)
+    .map((study) => ({
+      period: study.deliveredDate ?? study.category,
+      title: study.title,
+      location: study.category,
+      description: study.summary,
+      href: `/work/${study.slug}`,
+      tags: [...study.tags],
+    }));
   return (
     <section className="right-pane">
       <section
@@ -52,6 +64,12 @@ function RightPane() {
         </p>
       </section>
 
+      <section id="work" className="right-pane__section right-pane__section--work" aria-labelledby="selected-work-heading">
+        <h2 id="selected-work-heading">Selected Work</h2>
+        {latestWork.length > 0 ? <CardListSection items={latestWork} /> : <p>No case studies to display yet.</p>}
+        <SectionFooterLink href="/work" label="See all selected work" external={false} />
+      </section>
+
       <section id="experience" className="right-pane__section">
         <CardListSection items={latestExperienceData} />
         <SectionFooterLink
@@ -72,7 +90,7 @@ function RightPane() {
           target="_blank"
           rel="noreferrer"
         >
-          Typescript
+          TypeScript
         </a>
         , custom{" "}
         <a
@@ -82,9 +100,9 @@ function RightPane() {
         >
           CSS
         </a>
-        , with a little help from{" "}
-        <a href="https://cursor.com/" target="_blank" rel="noreferrer">
-          Cursor
+        . Built with{" "}
+        <a href="https://openai.com/codex/" target="_blank" rel="noreferrer">
+          Codex
         </a>{" "}
         and{" "}
         <a
@@ -102,7 +120,7 @@ function RightPane() {
         >
           Brittany Chiang
         </a>{" "}
-        for design inspriation and{" "}
+        for design inspiration and{" "}
         <a
           href="https://codepen.io/mr_alien/pen/NWygPw"
           target="_blank"
