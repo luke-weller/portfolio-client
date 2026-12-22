@@ -195,6 +195,10 @@ function LeftPane() {
           designs reliable products end to end.
         </p>
 
+        <a className="left-pane__universe-link" href="/universe">
+          Explore my work <span aria-hidden="true">↗</span>
+        </a>
+
         <div className="left-pane__nav-sentinel" ref={navSentinelRef} aria-hidden="true" />
         <div
           className={`left-pane__nav-overlay${isMobileNavPinned ? " left-pane__nav-overlay--active" : ""}`}

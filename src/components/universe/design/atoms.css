@@ -1,0 +1,44 @@
+.atlas .atlas-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--atlas-target);
+  color: var(--atlas-ink);
+  font-size: 0.9rem;
+}
+
+.atlas p.atlas__eyebrow {
+  color: var(--atlas-accent);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.atlas-button {
+  min-height: var(--atlas-target);
+  padding: var(--atlas-space-2) var(--atlas-space-3);
+  color: var(--atlas-ink);
+  background: transparent;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.atlas-button--action { border: 1px solid var(--atlas-line); }
+.atlas-button--landmark { border: 0; border-bottom: 2px solid transparent; }
+
+.atlas-button--landmark[aria-pressed="true"] {
+  color: var(--atlas-accent);
+  border-bottom-color: var(--atlas-accent);
+}
+
+@media (hover: hover) {
+  .atlas .atlas-link:hover,
+  .atlas-button:hover { color: var(--atlas-accent); }
+}
+
+.atlas :is(.atlas-button, .atlas-link, summary):focus-visible {
+  outline: 2px solid var(--atlas-focus);
+  outline-offset: 2px;
+}

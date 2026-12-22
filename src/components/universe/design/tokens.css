@@ -1,0 +1,27 @@
+/* Explorer layout tokens. Colours come from the shared portfolio theme. */
+.atlas {
+  --atlas-canvas: var(--bg-primary);
+  --atlas-surface: var(--surface-hover);
+  --atlas-ink: var(--text-primary);
+  --atlas-muted: var(--text-secondary);
+  --atlas-accent: var(--accent);
+  --atlas-focus: var(--accent);
+  --atlas-line: var(--surface-border);
+  --atlas-contour: var(--accent);
+  --atlas-trail: var(--text-secondary);
+  --atlas-marker: var(--text-muted);
+  --atlas-pin: var(--accent);
+  --atlas-size-detail: clamp(1.9rem, 6vw, 3rem);
+  --atlas-size-hero: clamp(2.85rem, 11vw, 6rem);
+  --atlas-measure: 49ch;
+  --atlas-space-1: 0.25rem;
+  --atlas-space-2: 0.5rem;
+  --atlas-space-3: 0.75rem;
+  --atlas-space-4: 1rem;
+  --atlas-space-5: 1.5rem;
+  --atlas-space-6: 2rem;
+  --atlas-space-7: 3rem;
+  --atlas-gutter: clamp(1rem, 5.15vw, 2rem);
+  --atlas-section-space: clamp(1.75rem, 7vw, 3.5rem);
+  --atlas-target: 44px;
+}

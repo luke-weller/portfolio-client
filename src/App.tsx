@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import type {
   AppRevealStage,
   SpotlightVarName,
@@ -9,6 +9,8 @@ import IntroLoader from "./components/introLoader/IntroLoader";
 import PortfolioLayout from "./components/portfolioLayout/PortfolioLayout";
 import WorkPage from "./components/workPage/WorkPage";
 import ExperiencePage from "./components/experiencePage/ExperiencePage";
+
+const Universe = lazy(() => import("./components/universe/Universe"));
 
 const REVEAL_SEQUENCE_DURATION_MS = 3600;
 const INTRO_SEEN_STORAGE_KEY = "portfolio-intro-seen";
@@ -42,7 +44,8 @@ function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
   const isExperienceArchiveRoute = currentPath === "/experience";
   const isWorkRoute = currentPath === "/work" || currentPath.startsWith("/work/");
-  const isStandaloneRoute = isExperienceArchiveRoute || isWorkRoute;
+  const isUniverseRoute = currentPath === "/universe";
+  const isStandaloneRoute = isUniverseRoute || isExperienceArchiveRoute || isWorkRoute;
   const [shouldRunIntro] = useState(
     () =>
       !globalThis.matchMedia?.(
@@ -143,6 +146,14 @@ function App() {
       setRevealStage("revealing");
     });
   };
+
+  if (isUniverseRoute) {
+    return (
+      <Suspense fallback={<main><a href="/">Back to classic portfolio</a></main>}>
+        <Universe />
+      </Suspense>
+    );
+  }
 
   if (isStandaloneRoute) {
     return (
