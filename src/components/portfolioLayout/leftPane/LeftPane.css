@@ -335,6 +335,13 @@
     opacity: 0;
     animation: mobile-heading-glow 950ms ease-in-out;
   }
+}
+
+/* The decorative name sweep complements either entrance without delaying it. */
+@media (prefers-reduced-motion: no-preference) {
+  .left-pane__name {
+    position: relative;
+  }
 
   .left-pane__name::after {
     content: "";
@@ -348,8 +355,17 @@
     box-shadow: 0 1px 9px rgba(64, 187, 255, 0.62);
     opacity: 0;
     pointer-events: none;
-    animation: mobile-name-light-sweep 1050ms ease-out 60ms;
   }
+
+  .App-body:not(.App-body--staged) .left-pane__name::after,
+  .App-body--reveal .left-pane__name::after {
+    animation: name-light-sweep 2200ms linear var(--name-sweep-delay, 110ms);
+  }
+}
+
+@media (min-width: 1025px) {
+  .App-body { --name-sweep-delay: 180ms; }
+  .App-body--reveal { --name-sweep-delay: 1020ms; }
 }
 
 @keyframes mobile-hero-reveal {
@@ -370,9 +386,26 @@
   100% { opacity: 0; }
 }
 
-@keyframes mobile-name-light-sweep {
-  0% { opacity: 0; transform: translateX(-0.25rem) scaleX(0.66); }
-  22% { opacity: 1; }
-  68% { opacity: 0.8; }
-  100% { opacity: 0; transform: translateX(2.5rem) scaleX(1); }
+@keyframes name-light-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-0.25rem) scaleX(0.66);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.78, 0.8);
+  }
+
+  30% {
+    opacity: 0.67;
+    transform: translateX(0.28rem) scaleX(0.75);
+    animation-timing-function: cubic-bezier(0.5, 0.04, 0.9, 0.72);
+  }
+
+  93% {
+    opacity: 0.96;
+    transform: translateX(2.3rem) scaleX(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(2.5rem) scaleX(0.94);
+  }
 }
