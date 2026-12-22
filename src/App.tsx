@@ -44,7 +44,11 @@ function App() {
   const isWorkRoute = currentPath === "/work" || currentPath.startsWith("/work/");
   const isStandaloneRoute = isExperienceArchiveRoute || isWorkRoute;
   const [shouldRunIntro] = useState(
-    () => isReloadNavigation() || !getHasSeenIntro(),
+    () =>
+      !globalThis.matchMedia?.(
+        "(max-width: 1024px), (prefers-reduced-motion: reduce)",
+      )?.matches &&
+      (isReloadNavigation() || !getHasSeenIntro()),
   );
 
   const [revealStage, setRevealStage] = useState<AppRevealStage>(
