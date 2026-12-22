@@ -316,9 +316,9 @@
     inset: -1rem 0 -2rem -0.75rem;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(ellipse at 22% 50%, rgba(70, 143, 223, 0.34), transparent 65%);
+    background: radial-gradient(ellipse at 25% 52%, rgba(83, 157, 244, 0.52), rgba(49, 107, 181, 0.18) 43%, transparent 72%);
     opacity: 0;
-    animation: mobile-heading-glow 440ms ease-out;
+    animation: mobile-heading-glow 950ms ease-in-out;
   }
 }
 
@@ -328,6 +328,7 @@
 }
 
 @keyframes mobile-heading-glow {
-  from { opacity: 0.9; }
-  to { opacity: 0; }
+  0% { opacity: 0.38; }
+  22%, 40% { opacity: 1; }
+  100% { opacity: 0; }
 }
