@@ -1,0 +1,31 @@
+/* Atlas theme. All tokens are scoped to the explorer, not the classic site. */
+.atlas {
+  --atlas-canvas: #10191f;
+  --atlas-surface: #19262d;
+  --atlas-field-start: #25343c;
+  --atlas-field-end: #17252d;
+  --atlas-ink: #edf0ed;
+  --atlas-muted: #aebbc0;
+  --atlas-accent: #e8bf88;
+  --atlas-focus: var(--atlas-accent);
+  --atlas-line: #34434c;
+  --atlas-contour: #6c888b;
+  --atlas-trail: #b5c4bc;
+  --atlas-marker: #cad4c9;
+  --atlas-pin: #f2d4a6;
+  --atlas-font-display: Georgia, "Times New Roman", serif;
+  --atlas-size-detail: clamp(1.9rem, 6vw, 3rem);
+  --atlas-size-hero: clamp(2.85rem, 11vw, 6rem);
+  --atlas-leading-text: 1.65;
+  --atlas-measure: 49ch;
+  --atlas-space-1: 0.25rem;
+  --atlas-space-2: 0.5rem;
+  --atlas-space-3: 0.75rem;
+  --atlas-space-4: 1rem;
+  --atlas-space-5: 1.5rem;
+  --atlas-space-6: 2rem;
+  --atlas-space-7: 3rem;
+  --atlas-gutter: clamp(1rem, 5.15vw, 2rem);
+  --atlas-section-space: clamp(1.75rem, 7vw, 3.5rem);
+  --atlas-target: 44px;
+}
