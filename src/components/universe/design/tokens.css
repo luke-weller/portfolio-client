@@ -1,22 +1,18 @@
-/* Atlas theme. All tokens are scoped to the explorer, not the classic site. */
+/* Explorer layout tokens. Colours come from the shared portfolio theme. */
 .atlas {
-  --atlas-canvas: #10191f;
-  --atlas-surface: #19262d;
-  --atlas-field-start: #25343c;
-  --atlas-field-end: #17252d;
-  --atlas-ink: #edf0ed;
-  --atlas-muted: #aebbc0;
-  --atlas-accent: #e8bf88;
-  --atlas-focus: var(--atlas-accent);
-  --atlas-line: #34434c;
-  --atlas-contour: #6c888b;
-  --atlas-trail: #b5c4bc;
-  --atlas-marker: #cad4c9;
-  --atlas-pin: #f2d4a6;
-  --atlas-font-display: Georgia, "Times New Roman", serif;
+  --atlas-canvas: var(--bg-primary);
+  --atlas-surface: var(--surface-hover);
+  --atlas-ink: var(--text-primary);
+  --atlas-muted: var(--text-secondary);
+  --atlas-accent: var(--accent);
+  --atlas-focus: var(--accent);
+  --atlas-line: var(--surface-border);
+  --atlas-contour: var(--accent);
+  --atlas-trail: var(--text-secondary);
+  --atlas-marker: var(--text-muted);
+  --atlas-pin: var(--accent);
   --atlas-size-detail: clamp(1.9rem, 6vw, 3rem);
   --atlas-size-hero: clamp(2.85rem, 11vw, 6rem);
-  --atlas-leading-text: 1.65;
   --atlas-measure: 49ch;
   --atlas-space-1: 0.25rem;
   --atlas-space-2: 0.5rem;

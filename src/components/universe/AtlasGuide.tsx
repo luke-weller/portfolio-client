@@ -30,8 +30,8 @@ export default function AtlasGuide<Id extends string>({
         <svg viewBox="0 0 480 220" focusable="false" preserveAspectRatio="xMidYMid slice">
           <defs>
             <radialGradient id="atlas-light">
-              <stop stopColor="#e5bb82" stopOpacity=".33" />
-              <stop offset="1" stopColor="#e5bb82" stopOpacity="0" />
+              <stop stopColor="currentColor" stopOpacity=".33" />
+              <stop offset="1" stopColor="currentColor" stopOpacity="0" />
             </radialGradient>
           </defs>
           <g className="atlas__contours">{contours.map((path) => <path key={path} d={path} />)}</g>

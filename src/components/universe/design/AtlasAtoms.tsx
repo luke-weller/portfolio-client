@@ -12,7 +12,3 @@ export function AtlasButton({ variant = "action", className, children, type = "b
 export function AtlasEyebrow({ children }: { children: ReactNode }) {
   return <p className="atlas__eyebrow">{children}</p>;
 }
-
-export function AtlasLink({ className, children, ...props }: ComponentPropsWithRef<"a">) {
-  return <a {...props} className={`atlas-link${className ? ` ${className}` : ""}`}>{children}</a>;
-}

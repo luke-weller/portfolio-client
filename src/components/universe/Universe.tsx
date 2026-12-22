@@ -2,7 +2,8 @@ import { useState } from "react";
 import { experienceData } from "../../data/experienceData";
 import AtlasGuide from "./AtlasGuide";
 import WorkflowExample from "./WorkflowExample";
-import { AtlasEyebrow, AtlasLink } from "./design/AtlasAtoms";
+import { AtlasEyebrow } from "./design/AtlasAtoms";
+import AppLink from "../appLink/AppLink";
 import "./design/tokens.css";
 import "./Universe.css";
 
@@ -21,7 +22,7 @@ export default function Universe() {
     <main className="atlas">
       <div className="atlas__shell">
         <nav className="atlas__top" aria-label="Portfolio mode">
-          <AtlasLink href="/">← Classic portfolio</AtlasLink>
+          <AppLink className="atlas-link" href="/" showArrow={false}>← Classic portfolio</AppLink>
           <span>Luke Weller</span>
         </nav>
 
@@ -46,7 +47,7 @@ export default function Universe() {
               )}
             </div>
             {active === "build" && <WorkflowExample />}
-            <AtlasLink className="atlas__archive" href="/experience">Read the full work history <span aria-hidden="true">↗</span></AtlasLink>
+            <AppLink className="atlas-link atlas__archive" href="/experience">Read the full work history</AppLink>
           </section>
         </div>
       </div>
