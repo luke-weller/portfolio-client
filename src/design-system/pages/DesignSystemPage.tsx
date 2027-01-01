@@ -80,12 +80,12 @@ export function DesignSystemPage({section=""}:{section?:string}) {
       <Panel><Heading level={3} variant="item">Action variants</Heading><Text>Focus and press the live controls; selected is reserved for toggle controls. Disabled and busy are different states. Do not disable a link: omit it or explain why navigation is unavailable.</Text>
         <Actions><Button aria-pressed={toggleSelected} onClick={()=>setToggleSelected(value=>!value)}>Toggle selection</Button><Button variant="primary" disabled>Disabled primary</Button><Button variant="primary" busy busyLabel="Saving…">Save</Button></Actions><Text variant="meta">The examples above use the same Button component with different properties.</Text>
       </Panel>
-      <Panel><Heading level={3} variant="item">Text and tags</Heading><Text>Use Heading and Text for semantic type and Tag for a short, non-interactive label.</Text><Tag>Engineering</Tag><Text><BrandIcon platform="github"/> GitHub · <BrandIcon platform="linkedin"/> LinkedIn</Text><Text>Decorative icons are hidden from screen readers; icon-only links need an accessible name.</Text><Link href="/design-system/typography">Typography foundations</Link></Panel>
+      <Panel><Heading level={3} variant="item">Text and tags</Heading><Text>Use Heading and Text for semantic type and Tag for a short, non-interactive label.</Text><Text as="div"><Tag>Engineering</Tag></Text><Text><BrandIcon platform="github"/> GitHub · <BrandIcon platform="linkedin"/> LinkedIn</Text><Text>Decorative icons are hidden from screen readers; icon-only links need an accessible name.</Text><Link href="/design-system/typography">Typography foundations</Link></Panel>
       <Panel><Heading level={3} variant="item">Native form controls</Heading><Text>These atoms provide native input behaviour. Use the Field and Choice molecules in forms for visible labels, hints and validation messages.</Text>
-        <label>Text input<Input defaultValue="Example text"/></label><label>Disabled input<Input disabled defaultValue="Unavailable"/></label>
-        <label>Native select<Select defaultValue="example"><option value="example">Example option</option><option value="other">Another option</option></Select></label>
-        <label>Text area<Textarea defaultValue="Example description" rows={2}/></label>
-        <label><ChoiceInput type="checkbox" defaultChecked/> Native checkbox</label><label><ChoiceInput type="radio" name="atom-radio" defaultChecked/> Native radio</label>
+        <label className="ds-field">Text input<Input defaultValue="Example text"/></label><label className="ds-field">Disabled input<Input disabled defaultValue="Unavailable"/></label>
+        <label className="ds-field">Native select<Select defaultValue="example"><option value="example">Example option</option><option value="other">Another option</option></Select></label>
+        <label className="ds-field">Text area<Textarea defaultValue="Example description" rows={2}/></label>
+        <label className="ds-choice"><ChoiceInput type="checkbox" defaultChecked/><span>Native checkbox</span></label><label className="ds-choice"><ChoiceInput type="radio" name="atom-radio" defaultChecked/><span>Native radio</span></label>
       </Panel>
     </ContentSection>,
     molecules:<ContentSection id="molecules" title="Shared compositions">
