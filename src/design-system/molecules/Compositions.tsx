@@ -8,8 +8,8 @@ export function Actions({children,className=""}: {children:ReactNode;className?:
 export function Notice({children,tone="info"}:{children:ReactNode;tone?:"info"|"neutral"|"success"|"warning"|"error"}) {return <p className={`ds-notice ds-notice--${tone}`}>{children}</p>;}
 export function Panel({children,className=""}:{children:ReactNode;className?:string}) {return <div className={`ds-panel ${className}`}>{children}</div>;}
 export function Figure({src,alt,caption}:{src:string;alt:string;caption?:string}) {return <figure className="ds-figure"><img src={src} alt={alt} loading="lazy"/>{caption&&<figcaption><Text as="span" variant="meta">{caption}</Text></figcaption>}</figure>;}
-export function ContentSection({title,id,children,className=""}:{title:string;id?:string;children:ReactNode;className?:string}) {
-  return <section id={id} tabIndex={id ? -1 : undefined} className={`ds-section ${className}`} aria-labelledby={id?`${id}-heading`:undefined}><Heading id={id?`${id}-heading`:undefined}>{title}</Heading>{children}</section>;
+export function ContentSection({title,id,children,className="",headingLevel=2}:{title:string;id?:string;children:ReactNode;className?:string;headingLevel?:2|3}) {
+  return <section id={id} tabIndex={id ? -1 : undefined} className={`ds-section ${className}`} aria-labelledby={id?`${id}-heading`:undefined}><Heading level={headingLevel} id={id?`${id}-heading`:undefined}>{title}</Heading>{children}</section>;
 }
 export function FilterGroup<T extends string>({label,values,value,onChange}:{label:string;values:readonly T[];value:T;onChange:(value:T)=>void}) {return <div className="ds-actions" role="group" aria-label={label}>{values.map(option=><Button key={option} aria-pressed={value===option} onClick={()=>onChange(option)}>{option}</Button>)}</div>;}
 export type TableRow={key:string;cells:readonly ReactNode[]};

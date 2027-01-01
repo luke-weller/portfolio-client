@@ -1,6 +1,6 @@
 import "./HomeContent.css";
 import { visibleCaseStudies, showPreviewExamples, studyCard } from "../../data/caseStudies";
-import { CardList, SectionFooterLink, Text, Link, Notice, ContentSection } from "../index";
+import { CardSection, Text, Link, Notice, ContentSection } from "../index";
 import { latestExperienceData, experienceCard } from "../../data/experienceData";
 
 
@@ -11,11 +11,9 @@ function HomeContent() {
     .map(studyCard);
   return (
     <section className="right-pane">
-      {latestWork.length > 0 && <ContentSection id="work" title="Selected Work" className="right-pane__section right-pane__section--work">
-        {showPreviewExamples && <Notice>Editorial preview: the examples below are fictional and demonstrate the intended case-study format. They are not claims about my work.</Notice>}
-        <CardList items={latestWork} />
-        <SectionFooterLink href="/work" label="See all selected work" external={false} />
-      </ContentSection>}
+      {latestWork.length > 0 && <CardSection id="work" title="Selected Work" className="right-pane__section right-pane__section--work"
+        before={showPreviewExamples && <Notice>Editorial preview: the examples below are fictional and demonstrate the intended case-study format. They are not claims about my work.</Notice>}
+        items={latestWork} footer={{href:"/work",label:"See all selected work"}}/>}
 
       <ContentSection id="about" title="About" className="right-pane__section right-pane__section--about">
         <Text>
@@ -30,14 +28,7 @@ function HomeContent() {
         <Text>Outside work, I love being a dad, travelling and picking up the guitar.</Text>
       </ContentSection>
 
-      <ContentSection id="experience" title="Experience" className="right-pane__section">
-        <CardList items={latestExperienceData.map(experienceCard)} />
-        <SectionFooterLink
-          href="/experience"
-          label="See full experience"
-          external={false}
-        />
-      </ContentSection>
+      <CardSection id="experience" title="Experience" className="right-pane__section" items={latestExperienceData.map(experienceCard)} footer={{href:"/experience",label:"See full experience"}}/>
 
       <footer className="right-pane__footer">
         Created by yours truly with{" "}

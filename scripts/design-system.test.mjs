@@ -87,3 +87,19 @@ test("style guide consumes the authoritative token registry",()=>{
   assert.match(source,/import registry from ["']\.\.\/foundations\/token-registry\.json["']/);
   assert.match(source,/registry\.tokens\.filter/);
 });
+
+test("repeated card and article compositions stay in the shared organisms",()=>{
+  const pages=path.join(root,"pages");
+  for(const name of ["HomeContent.tsx","ExperiencePage.tsx"]){
+    const content=fs.readFileSync(path.join(pages,name),"utf8");
+    assert.match(content,/<CardSection\b/);
+    assert.doesNotMatch(content,/<CardList\b|<SectionFooterLink\b/);
+  }
+  for(const name of ["ExperiencePage.tsx","WorkPage.tsx"]){
+    const content=fs.readFileSync(path.join(pages,name),"utf8");
+    assert.match(content,/<ArticleSection\b/);
+    assert.doesNotMatch(content,/section\.paragraphs\.map/);
+    assert.match(content,/<ResponsiveArchive\b/);
+  }
+  assert.doesNotMatch(fs.readFileSync(root+"/templates/PageTemplates.tsx","utf8"),/Luke Weller|function ResponsiveArchive/);
+});

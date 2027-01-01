@@ -9,3 +9,5 @@ export const profileData={
     {platform:"github",name:"GitHub",href:"https://github.com/luke-weller"},
   ] satisfies readonly {platform:SocialPlatform;name:string;href:string}[],
 };
+
+export const portfolioHomeLink={href:"/",label:"← "+profileData.name};
