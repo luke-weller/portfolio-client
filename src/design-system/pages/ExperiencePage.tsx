@@ -2,7 +2,7 @@ import {useEffect} from "react";
 import {educationData} from "../../data/educationData";
 import {experienceDirectory,experienceCard,findExperience,experienceTitle,canonicalExperienceSlug,earlierExperienceData,earlierCareer} from "../../data/experienceData";
 import {caseStudies,studyCard} from "../../data/caseStudies";
-import {ArchiveTemplate,CardList,DetailTemplate,Link,Text,MetadataList,ContentSection,RelatedLink,RelatedNavigation,CardSection,ArticleSection,ReferenceList} from "../index";
+import {ArchiveTemplate,CardList,DetailTemplate,Link,MetadataList,ContentSection,RelatedLink,RelatedNavigation,CardSection,ArticleSection,ReferenceList} from "../index";
 
 export function ExperienceArchive() {
   return <ArchiveTemplate title="Experience" intro="Explore my career across business, user experience and software engineering.">
