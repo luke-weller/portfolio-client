@@ -141,27 +141,6 @@
       "usage": "Shared colour foundation."
     },
     {
-      "name": "--brand-shimmer",
-      "value": "#69d7ff",
-      "group": "colour",
-      "label": "Brand shimmer",
-      "usage": "Shared colour foundation."
-    },
-    {
-      "name": "--brand-shimmer-light",
-      "value": "#b8efff",
-      "group": "colour",
-      "label": "Brand shimmer light",
-      "usage": "Shared colour foundation."
-    },
-    {
-      "name": "--brand-shimmer-shadow",
-      "value": "rgba(64, 187, 255, .62)",
-      "group": "colour",
-      "label": "Brand shimmer shadow",
-      "usage": "Shared colour foundation."
-    },
-    {
       "name": "--spotlight-inner",
       "value": "rgba(47, 78, 128, .28)",
       "group": "colour",

@@ -1,7 +1,7 @@
 import {portfolioHomeLink} from "../../data/profileData";
 import {useEffect,useState} from "react";
 import registry from "../foundations/token-registry.json";
-import {ArchiveTemplate,ContentSection,Heading,Text,Button,Link,TagList,Actions,Notice,Panel,FilterGroup,PortfolioCard,StepSimulation,RelatedLink,Field,Choice,FormStateExample,ResponsiveArchive,CardSection,ArticleSection,ReferenceList,DirectoryList,Disclosure} from "../index";
+import {ArchiveTemplate,ContentSection,Heading,Text,Button,Link,TagList,Actions,Notice,Panel,FilterGroup,PortfolioCard,StepSimulation,RelatedLink,Field,Choice,FormStateExample,ResponsiveArchive,CardSection,ArticleSection,ReferenceList,DirectoryList,Disclosure,ColourSwatches} from "../index";
 
 const choices=["All","Professional","Personal"] as const;
 const swatches=registry.tokens.filter(token=>token.group==="colour");
@@ -44,8 +44,8 @@ export function DesignSystemPage({section=""}:{section?:string}) {
   const content:Record<ChapterId,React.ReactNode>={
     colours:<ContentSection id="colours" title="Colour tokens">
       <Text>Use semantic roles, not raw colour values, when styling components. Status must also have a text label.</Text>
-      <Panel><div className="ds-swatch-grid">{coreColours.map(token=><div key={token.name} className="ds-swatch"><span style={{background:`var(${token.name})`}} className="ds-swatch-colour" aria-hidden="true"/><Text>{token.label}</Text><Text variant="meta" className="ds-token-name">{token.name}</Text><Text variant="meta">{token.value}</Text><Text variant="meta">{token.usage}</Text></div>)}</div></Panel>
-      <Disclosure label="All supporting surface and decoration tokens"><Panel><div className="ds-swatch-grid">{swatches.filter(token=>!coreColours.includes(token)).map(token=><div key={token.name} className="ds-swatch"><span style={{background:`var(${token.name})`}} className="ds-swatch-colour" aria-hidden="true"/><Text>{token.label}</Text><Text variant="meta" className="ds-token-name">{token.name}</Text><Text variant="meta">{token.value}</Text><Text variant="meta">{token.usage}</Text></div>)}</div></Panel></Disclosure>
+      <Panel><ColourSwatches tokens={coreColours}/></Panel>
+      <Disclosure label="All supporting surface and decoration tokens"><Panel><ColourSwatches tokens={swatches.filter(token=>!coreColours.includes(token))}/></Panel></Disclosure>
     </ContentSection>,
     spacing:<ContentSection id="spacing" title="4px base"><Panel><div className="ds-spacing-grid">{spacings.map(token=><div key={token.name}><span className="ds-space-example" style={{width:`var(${token.name})`}} aria-hidden="true"/><Text variant="meta">{token.label}</Text><Text variant="meta" className="ds-token-name">{token.name}</Text></div>)}</div><Text>Use closely related values inside a component, larger values between groups. The scale assumes a default 16px root font size. Standalone interactive controls use a 44px target.</Text></Panel></ContentSection>,
     layout:<ContentSection id="layout" title="Responsive behaviour">

@@ -14,7 +14,7 @@ export default function ProfilePanel({name,title,summary,sections,actions}:Profi
   return <header className="profile-intro">
     <div className="profile-intro__hero">
       <div className="profile-intro__identity">
-        <Heading level={1} variant="title" className="profile-intro__name"><span>{name}</span></Heading>
+        <Heading level={1} variant="title" className="profile-intro__name">{name}</Heading>
         <Text className="profile-intro__role">{title}</Text>
       </div>
       <div className="profile-intro__context">

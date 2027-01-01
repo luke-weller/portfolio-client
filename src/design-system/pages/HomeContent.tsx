@@ -15,7 +15,7 @@ function HomeContent() {
 
       <CardSection id="experience" title="Experience" items={experienceDirectory.map(experienceCard)} action={{href:"/experience",label:"See full experience"}}/>
 
-      <ContentSection id="about" title="About" className="portfolio-about">
+      <ContentSection id="about" title="About">
         <Text>
           My background spans business, UX design and software engineering. I do my best work where those disciplines overlap: understanding the problem, designing the experience and building dependable software.
         </Text>
@@ -64,13 +64,7 @@ export function HomeCredits(){return <>
         >
           Brittany Chiang
         </Link>{" "}
-        for design inspiration and{" "}
-        <Link variant="inline" showArrow={false}
-          href="https://codepen.io/mr_alien/pen/NWygPw"
-        >
-          Mr Alien
-        </Link>{" "}
-        for the original loading animation.
+        for design inspiration.
         {" "}Find me on <Link variant="inline" showArrow={false} href="https://www.instagram.com/lukedweller/">Instagram</Link>.
 </>;}
 

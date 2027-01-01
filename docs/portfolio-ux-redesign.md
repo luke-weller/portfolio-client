@@ -26,3 +26,7 @@
 
 ## Review refinement
 Mobile review identified insufficient separation between major groups. The revised composition uses larger section typography, a restrained accent cue on major headings, actual section dividers and more predictable vertical spacing. Work metadata is stacked consistently rather than wrapping unpredictably; career records have room between their dividers, with related data still grouped closely. Owner also requested removal of the editorial warning banners, inactive résumé placeholder and long placeholder notes. The compact “Fictional example” status remains on sample work and the production content filter remains intact: this removes chrome, not factual distinction. No genuine biography, case-study narrative or colour token is changed.
+
+## Simplification review
+
+The owner subsequently requested removal of the decorative name shimmer and original loading animation. No loading animation remains in the current application. Remove the name sweep, its dedicated wrapper and three effect-only colour tokens, and obsolete loading-animation credit; retain the remaining colour values, desktop pointer spotlight and reduced-motion support.

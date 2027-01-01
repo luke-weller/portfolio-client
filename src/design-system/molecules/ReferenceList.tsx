@@ -22,3 +22,7 @@ export function DirectoryList({entries,label}:{entries:readonly DirectoryEntry[]
 export function Disclosure({label,children}:{label:string;children:ReactNode}) {
   return <details className="ds-disclosure"><summary>{label}</summary><div className="ds-disclosure-content">{children}</div></details>;
 }
+
+export function ColourSwatches({tokens}:{tokens:readonly {name:string;label:string;value:string;usage:string}[]}) {
+  return <div className="ds-swatch-grid">{tokens.map(token=><div key={token.name} className="ds-swatch"><span style={{background:`var(${token.name})`}} className="ds-swatch-colour" aria-hidden="true"/><Text>{token.label}</Text><Text variant="meta" className="ds-token-name">{token.name}</Text><Text variant="meta">{token.value}</Text><Text variant="meta">{token.usage}</Text></div>)}</div>;
+}
