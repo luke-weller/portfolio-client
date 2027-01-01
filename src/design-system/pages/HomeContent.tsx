@@ -21,9 +21,9 @@ function HomeContent() {
         </Text>
         <Text>
           I currently build healthcare products at{" "}
-          <Link variant="inline" showArrow={false} href="https://www.levrx.com/">Levrx</Link>, working on configurable workflows, integrations and web and mobile experiences. Before that I built software at{" "}
-          <Link variant="inline" showArrow={false} href="https://www.netcompany.com/">Netcompany</Link>{" "}
-          and worked in UX design and corporate account management at Flight Centre.
+          <Link variant="inline" showArrow={false} href="/experience/levrx-full-stack-engineer">Levrx</Link>, working on configurable workflows, integrations and web and mobile experiences. Before that I built software at{" "}
+          <Link variant="inline" showArrow={false} href="/experience/netcompany-software-developer-consultant">Netcompany</Link>{" "}
+          and worked in <Link variant="inline" showArrow={false} href="/experience/flight-centre-ux-designer">UX design</Link>{" "}and <Link variant="inline" showArrow={false} href="/experience/flight-centre-corporate-account-manager">corporate account management</Link> at Flight Centre.
         </Text>
         <Text>Outside work, I love being a dad, travelling and picking up the guitar.</Text>
       </ContentSection>

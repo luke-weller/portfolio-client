@@ -18,7 +18,7 @@ export default function ProfilePanel({name,title,summary,sections,actions}:Profi
         <Text className="profile-intro__role">{title}</Text>
       </div>
       <div className="profile-intro__context">
-        <Text variant="lead">{summary}</Text>
+        <Text>{summary}</Text>
         {actions}
       </div>
     </div>

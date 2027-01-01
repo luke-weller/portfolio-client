@@ -108,7 +108,7 @@ test("reflow across all page types and at 200% text size",async({page})=>{
 test("visible navigation and keyboard focus follow the reading order",async({page})=>{
   await page.goto("/");
   const nav=page.getByRole("navigation",{name:"Section navigation"});
-  const anchor=nav.getByRole("link",{name:"Work Experience",exact:true});
+  const anchor=nav.getByRole("link",{name:"Experience",exact:true});
   await anchor.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#experience$/);
@@ -132,7 +132,7 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
     const nav=page.getByRole("navigation",{name:"Section navigation"});
     await expect(nav.getByRole("link",{name:"Selected Work"})).toBeVisible();
-    await expect(nav.getByRole("link",{name:"Work Experience"})).toBeVisible();
+    await expect(nav.getByRole("link",{name:"Experience"})).toBeVisible();
     await expect(nav.getByRole("link",{name:"About"})).toBeVisible();
     const sizes=await nav.getByRole("link").evaluateAll(els=>els.map(el=>el.getBoundingClientRect().height));
     expect(sizes.every(size=>size>=44)).toBeTruthy();
@@ -144,7 +144,11 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     await expect(page.getByRole("button",{name:"Download résumé"})).toHaveCount(0);
     const work=page.locator("#work .card-list");
     const columns=await work.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
-    if(width<=390)expect(columns).toBe(1);
+    if(width<=390){
+      expect(columns).toBe(1);
+      expect(await page.locator("#work-heading").evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(490);
+      expect(await page.locator("#work .portfolio-card").first().evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(620);
+    }
     if(width>=1365)expect(columns).toBe(3);
     expect(await page.locator("#work-heading").evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(900);
     await noPageOverflow(page);
