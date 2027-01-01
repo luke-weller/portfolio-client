@@ -192,7 +192,9 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     const order=await page.locator(".portfolio-main > section").evaluateAll(sections=>sections.map(section=>section.id));
     expect(order).toEqual(["work","experience","about"]);
     const sectionBounds=await page.locator(".portfolio-main > section").evaluateAll(items=>items.map(el=>({space:getComputedStyle(el).paddingTop,border:getComputedStyle(el).borderTopStyle})));
-    expect(sectionBounds.slice(1).every(x=>x.border==="solid"&&parseFloat(x.space)>=24)).toBeTruthy();
+    expect(sectionBounds.slice(1).every(x=>x.border==="solid"&&parseFloat(x.space)>=32)).toBeTruthy();
+    const dividers=await page.evaluate(()=>({section:getComputedStyle(document.querySelector(".portfolio-main")!).borderTopColor,item:getComputedStyle(document.querySelector(".card-list > li + li")!).borderTopColor}));
+    expect(dividers.section).not.toBe(dividers.item);
     await expect(page.getByText(/Editorial preview:/)).toHaveCount(0);
     await expect(page.locator("#work .ds-metadata-list")).toHaveCount(0);
     await expect(page.getByRole("button",{name:"Download résumé"})).toHaveCount(0);
@@ -200,7 +202,8 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     const columns=await work.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
     expect(columns).toBe(1);
     const recordColumns=await work.locator(".portfolio-card").first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
-    expect(recordColumns).toBe(width>=900?2:1);
+    const recordWidth=await work.evaluate(el=>({width:el.clientWidth,root:parseFloat(getComputedStyle(document.documentElement).fontSize)}));
+    expect(recordColumns).toBe(recordWidth.width>=50*recordWidth.root?2:1);
     if(width<=390){
       expect(await page.locator("#work-heading").evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(490);
       expect(await page.locator("#work .portfolio-card").first().evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(620);
@@ -213,8 +216,9 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     await noPageOverflow(page);
     await page.goto(sample);
     await noPageOverflow(page);
-    if(width<900)await expect(page.locator("table:visible")).toHaveCount(0);
-    else await expect(page.locator("table:visible")).toHaveCount(1);
+    const comparison=page.locator(".ds-comparison").first();
+    const cw=await comparison.evaluate(el=>({width:el.clientWidth,root:parseFloat(getComputedStyle(document.documentElement).fontSize)}));
+    await expect(page.locator("table:visible")).toHaveCount(cw.width>=36*cw.root?1:0);
   }
 });
 
@@ -264,7 +268,10 @@ test("mobile-friendly library directory, chapter routes and backwards-compatible
     await expect(page).toHaveURL(new RegExp(route+"$"));
     await expect(page.getByRole("heading",{level:1})).toBeVisible();
     await noPageOverflow(page);
-    if(page.viewportSize()!.width<=899)await expect(page.locator("table:visible")).toHaveCount(0);
+    for(const comparison of await page.locator(".ds-comparison").all()){
+      const size=await comparison.evaluate(el=>({width:el.clientWidth,root:parseFloat(getComputedStyle(document.documentElement).fontSize)}));
+      await expect(comparison.locator("table:visible")).toHaveCount(size.width>=36*size.root?1:0);
+    }
     await page.getByRole("link",{name:"All library sections",exact:true}).click();
     await expect(page.getByRole("heading",{name:"Design library",exact:true})).toBeVisible();
   }
@@ -405,5 +412,52 @@ test("home About teaser leads to the full approved personal story",async({page})
   await page.getByRole("link",{name:"moved from England to upstate New York"}).click();
   await expect(page).toHaveURL(new RegExp(move+"$"));
   await expect(page.getByRole("heading",{name:"Moving from England to America"})).toBeVisible();
+  await noPageOverflow(page);
+});
+
+
+test("content-aware grids stack in narrow containers and with enlarged text",async({page},info)=>{
+  test.skip(info.project.name!=="chromium-desktop","Desktop container test complements mobile reflow and accessibility checks.");
+  await page.setViewportSize({width:1365,height:900});
+  await page.goto("/");
+  const list=page.locator("#work .card-list");
+  const first=list.locator(".portfolio-card").first();
+  await expect.poll(()=>first.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length)).toBe(2);
+  await list.evaluate(el=>{(el as HTMLElement).style.maxWidth="32rem";});
+  await expect.poll(()=>first.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length)).toBe(1);
+  await list.evaluate(el=>{(el as HTMLElement).style.removeProperty("max-width");});
+  await page.addStyleTag({content:"html {font-size: 200% !important;}"});
+  await expect.poll(()=>first.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length)).toBe(1);
+  await noPageOverflow(page);
+  await page.goto(sample);
+  await expect(page.locator("table:visible")).toHaveCount(1);
+  await page.addStyleTag({content:"html {font-size: 200% !important;}"});
+  await expect(page.locator("table:visible")).toHaveCount(0);
+  await expect(page.locator(".ds-mobile-cards:visible")).toHaveCount(1);
+  await noPageOverflow(page);
+  await page.goto(earlier);
+  const navigation=page.getByRole("navigation",{name:"Related experience"});
+  await expect.poll(()=>navigation.evaluate(el=>{const link=el.querySelector("a")!;return Math.abs(link.getBoundingClientRect().width-el.getBoundingClientRect().width)<2;})).toBeTruthy();
+});
+
+
+test("foundation samples keep their names, values and explanations together",async({page})=>{
+  await page.goto("/design-system/colours");
+  const core=page.locator("dl[aria-label='Core colours']");
+  await expect(core.locator(".ds-reference-row")).toHaveCount(5);
+  const canvas=core.locator(".ds-reference-row").first();
+  await expect(canvas.locator("dt")).toHaveText("Canvas");
+  await expect(canvas.locator("dd")).toContainText("--bg-primary");
+  await expect(canvas.locator("dd")).toContainText("#0b1220");
+  await expect(canvas.locator("dd")).toContainText("Default page and component background.");
+  await expect(canvas.locator(".ds-swatch-colour")).toHaveAttribute("aria-hidden","true");
+  await expect(canvas.locator(".ds-swatch-colour")).toBeVisible();
+  await expect(core.locator(".ds-reference-row").nth(1)).toHaveCSS("border-top-width","1px");
+  await noPageOverflow(page);
+  await page.goto("/design-system/typography");
+  const samples=page.locator("dl[aria-label='Type examples'] .ds-reference-row");
+  await expect(samples).toHaveCount(8);
+  await expect(samples.first().locator("dt")).toHaveText("Page title");
+  await expect(samples.first().locator("dd")).toContainText("Product-minded Software Engineer");
   await noPageOverflow(page);
 });

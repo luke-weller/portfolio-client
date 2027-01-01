@@ -24,3 +24,7 @@ Hosted smoke testing is compatible with private Pages previews. It resolves the 
 
 
 For every UI change, retain the role/landmark, accessible name and state, keyboard focus, no-overlap/reflow, live-region behavior where relevant, reduced motion and contrast checks on the actual routes. A new component must demonstrate actual usage; a changed visual baseline requires deliberate review. Accessibility regressions must fail required CI. Manual VoiceOver/NVDA testing is separate from automated semantics and axe checks; record what was actually tested.
+
+## Local preflight before remote checks
+
+Before pushing changes, run `yarn install --immutable`, `yarn tokens:check`, `yarn test:design`, `yarn tsc --noEmit`, `yarn tsc --noEmit -p tsconfig.browser.json` and `CI=true yarn build`. If matching browser engines are available, run `yarn playwright test tests/browser/portfolio.spec.ts` against the built site before submitting the visual preflight. If local engines are unavailable, report that limitation; CI still runs the full pinned Chromium/WebKit suite. Genuine failures must block promotion; do not mute notifications, skip required checks or accept unreviewed image differences.

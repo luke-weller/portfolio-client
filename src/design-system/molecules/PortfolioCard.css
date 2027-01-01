@@ -5,7 +5,8 @@
   align-content:start;
   gap:var(--space-2);
   min-width:0;
-  padding:var(--space-5) var(--space-2);
+  min-height:var(--target-size);
+  padding:var(--space-4) var(--space-2);
   margin-inline:calc(-1 * var(--space-2));
   border-radius:var(--radius-sm);
   color:inherit;
@@ -38,10 +39,10 @@
 }
 .portfolio-card__period {color:var(--text-secondary);}
 .portfolio-card__description {max-width:65ch;}
-@media (min-width:900px) {
+@container records (min-width:50rem) {
   .portfolio-card {
     grid-template-columns:minmax(0,2fr) minmax(0,3fr);
-    gap:var(--space-2) var(--space-8);
+    gap:var(--space-2) clamp(var(--space-4),3cqi,var(--space-8));
   }
   .portfolio-card__heading {grid-column:1;grid-row:1;}
   .portfolio-card__meta {grid-column:1;grid-row:2;display:grid;}
