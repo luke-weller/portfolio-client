@@ -42,7 +42,7 @@ test("all 18 experience routes render from archive data",async({page},testInfo)=
 
 test("case study walkthrough, reset and disabled boundary states",async({page})=>{
   await page.goto(sample);
-  await expect(page.getByText("Fictional example · editorial preview")).toBeVisible();
+  await expect(page.getByText("Fictional example",{exact:true})).toBeVisible();
   const next=page.getByRole("button",{name:"Next",exact:true});
   const back=page.getByRole("button",{name:"Back",exact:true});
   await expect(back).toBeDisabled();
@@ -119,6 +119,10 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     expect(sizes.every(size=>size>=44)).toBeTruthy();
     const order=await page.locator(".portfolio-main > section").evaluateAll(sections=>sections.map(section=>section.id));
     expect(order).toEqual(["work","experience","about"]);
+    const sectionBounds=await page.locator(".portfolio-main > section").evaluateAll(items=>items.map(el=>({space:getComputedStyle(el).paddingTop,border:getComputedStyle(el).borderTopStyle})));
+    expect(sectionBounds.slice(1).every(x=>x.border==="solid"&&parseFloat(x.space)>=24)).toBeTruthy();
+    await expect(page.getByText(/Editorial preview:/)).toHaveCount(0);
+    await expect(page.getByRole("button",{name:"Download résumé"})).toHaveCount(0);
     const work=page.locator("#work .card-list");
     const columns=await work.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
     if(width<=390)expect(columns).toBe(1);

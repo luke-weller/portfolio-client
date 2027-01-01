@@ -1,5 +1,5 @@
-import { visibleCaseStudies, showPreviewExamples, studyCard } from "../../data/caseStudies";
-import { CardSection, Text, Link, Notice, ContentSection } from "../index";
+import { visibleCaseStudies, studyCard } from "../../data/caseStudies";
+import { CardSection, Text, Link, ContentSection } from "../index";
 import { latestExperienceData, experienceCard } from "../../data/experienceData";
 
 function HomeContent() {
@@ -10,7 +10,6 @@ function HomeContent() {
   return (
     <>
       {latestWork.length > 0 && <CardSection id="work" title="Selected Work" layout="grid"
-        before={showPreviewExamples && <Notice>Editorial preview: the examples below are fictional and demonstrate the intended case-study format. They are not claims about my work.</Notice>}
         items={latestWork} action={{href:"/work",label:"See all selected work"}}/>}
 
 

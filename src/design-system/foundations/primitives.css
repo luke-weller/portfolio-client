@@ -163,7 +163,7 @@
 .ds-related-link:hover {background:var(--surface-hover);border-color:var(--control-border);}
 .card-list {list-style:none;padding:0;margin:0;display:grid;min-width:0;gap:0;}
 .card-list > li {min-width:0;}
-.card-list--grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--space-4);}
+.card-list--grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--space-5);}
 @media(max-width:899px) {
   .ds-responsive-table {display:none;}
   .ds-mobile-cards {display:grid;gap:var(--space-3);}

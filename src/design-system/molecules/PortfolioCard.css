@@ -38,6 +38,7 @@
   gap:var(--space-1) var(--space-3);
   align-items:baseline;
 }
+.card-list--grid .portfolio-card__meta {display:grid;gap:var(--space-1);}
 .portfolio-card__period {font-weight:600;color:var(--text-secondary);}
 .portfolio-card__description {max-width:65ch;}
 .portfolio-card__tags {margin:0;}
@@ -53,7 +54,7 @@
   border-radius:0;
   border-width:0 0 1px;
   background:transparent;
-  padding:var(--space-4) var(--space-2);
+  padding:var(--space-6) var(--space-2);
 }
 .card-list--list > li:first-child .portfolio-card {border-top-width:1px;}
 .card-list--list .portfolio-card--interactive:hover,

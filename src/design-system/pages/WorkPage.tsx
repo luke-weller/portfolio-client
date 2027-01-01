@@ -1,8 +1,8 @@
 import {portfolioHomeLink} from "../../data/profileData";
 import {useState} from "react";
-import {visibleCaseStudies,showPreviewExamples,findCaseStudy,filterCaseStudies,isSafeDemoUrl,isSafeImagePath} from "../../data/caseStudies";
+import {visibleCaseStudies,findCaseStudy,filterCaseStudies,isSafeDemoUrl,isSafeImagePath} from "../../data/caseStudies";
 import {studyCard} from "../../data/caseStudies";
-import {ArchiveTemplate,ResponsiveArchive,DetailTemplate,Link,Text,TagList,Notice,FilterGroup,ArticleSection,StepSimulation,Panel,Heading} from "../index";
+import {ArchiveTemplate,ResponsiveArchive,DetailTemplate,Link,Text,TagList,FilterGroup,ArticleSection,StepSimulation,Panel,Heading} from "../index";
 
 const categories=["All","Professional","Personal"] as const;
 const links=[portfolioHomeLink,{href:"/work",label:"All selected work"}];
@@ -12,15 +12,14 @@ export function WorkArchive() {
   const showFilters=visibleCaseStudies.length>=6;
   const studies=filterCaseStudies(visibleCaseStudies,showFilters?category:"All");
   return <ArchiveTemplate links={[portfolioHomeLink]} title="Selected Work" intro="Case studies from my professional and personal work.">
-    {showPreviewExamples&&<Notice>Editorial preview: fictional examples, not actual projects or verified results.</Notice>}
     {showFilters&&<FilterGroup label="Filter selected work" values={categories} value={category} onChange={setCategory}/>}
-    {studies.length?<ResponsiveArchive label="Selected work" headers={["Project","Type","Focus","Delivered"]} cards={studies.map(studyCard)} rows={studies.map(study=>({key:study.slug,cells:[<><Link href={`/work/${study.slug}`}>{study.title}</Link><Text variant="meta">{study.summary}</Text></>,study.status==="Illustrative"?"Fictional example":study.category,study.focus,study.status==="Illustrative"?"Not a real release":study.deliveredDate??"—"]}))}/>:<Text role="status">No case studies to display yet.</Text>}
+    {studies.length?<ResponsiveArchive label="Selected work" headers={["Project","Type","Focus","Delivered"]} cards={studies.map(studyCard)} rows={studies.map(study=>({key:study.slug,cells:[<><Link href={`/work/${study.slug}`}>{study.title}</Link><Text variant="meta">{study.summary}</Text></>,study.status==="Illustrative"?"Fictional example":study.category,study.focus,study.deliveredDate??"—"]}))}/>:<Text role="status">No case studies to display yet.</Text>}
   </ArchiveTemplate>;
 }
 export function CaseStudyDetail({slug}:{slug:string}) {
   const study=findCaseStudy(slug);
   if(!study)return <DetailTemplate links={links} title="Case study not found" intro="The requested work is not available."><Link href="/work">Browse selected work</Link></DetailTemplate>;
-  return <DetailTemplate links={links} title={study.title} meta={study.status==="Illustrative"?"Fictional example · editorial preview":`${study.category} · ${study.status}`} intro={study.summary} headerExtra={<>{study.status==="Illustrative"&&<Notice>This is an illustrative case study with fictional scenarios and sample visuals. It is not a claim about Luke’s work or a real project.</Notice>}<TagList values={study.tags}/></>}>
+  return <DetailTemplate links={links} title={study.title} meta={study.status==="Illustrative"?"Fictional example":`${study.category} · ${study.status}`} intro={study.summary} headerExtra={<><TagList values={study.tags}/></>}>
     {study.sections.map((section,i)=><ArticleSection key={i} id={`section-${i}`} content={{
       heading:section.heading,paragraphs:section.paragraphs,
       ...(section.quote?{quote:section.quote}:{}),

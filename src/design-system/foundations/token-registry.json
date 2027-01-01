@@ -268,7 +268,7 @@
     },
     {
       "name": "--type-section",
-      "value": "1.25rem",
+      "value": "1.5rem",
       "group": "typography",
       "label": "Section heading",
       "usage": "Section-level headings."
@@ -457,7 +457,7 @@
     },
     {
       "name": "--section-gap",
-      "value": "clamp(var(--space-8),5vw,var(--space-16))",
+      "value": "clamp(var(--space-8),3.5vw,var(--space-12))",
       "group": "layout",
       "label": "Section rhythm",
       "usage": "Separation between major content groups."

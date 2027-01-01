@@ -1,6 +1,6 @@
 # Portfolio UX redesign — evidence and decisions
 
-**Scope:** design-only revision. Retain the exact supplied biography, titles, descriptions, dates, tags, links, fictional editorial warnings, and all 30 colour tokens. No invented achievements, new imagery, data integration, runtime dependency or production release. The comparison baseline is the approved preview at commit c7317922a125f22e1bf0f9ebbe2065dd6dc2e147. This is expert/secondary research plus implementation and automated testing; it is not a new study of actual recruiters.
+**Scope:** design-only revision. Retain the exact supplied biography, titles, descriptions, dates, tags, links, fictional example identification, and all 30 colour tokens. No invented achievements, new imagery, data integration, runtime dependency or production release. The comparison baseline is the approved preview at commit c7317922a125f22e1bf0f9ebbe2065dd6dc2e147. This is expert/secondary research plus implementation and automated testing; it is not a new study of actual recruiters.
 
 ## Who the design serves
 - Recruiter: determine fit (identity, product engineering role, current/recent experience), see credible evidence, find the contact action and know which links lead to more detail.
@@ -23,3 +23,6 @@
 - Keyboard path from section navigation focuses the target, exposes the relevant archive action and then the first record; browser history and links remain meaningful. No fixed nav obscuring content. Test 200% text enlargement and visible focus.
 - All accessible route, interaction, content safety, type, build, secret scan, hosted preview and visual comparison checks pass. The intentional visual references require human inspection before replacement.
 - Further validation after approved Kiro content: time-to-find current role, time-to-find project evidence and successful contact task with actual recruiters. Treat the design choices as hypotheses until observed; no claim of conversion or recruiter improvement yet.
+
+## Review refinement
+Mobile review identified insufficient separation between major groups. The revised composition uses larger section typography, a restrained accent cue on major headings, actual section dividers and more predictable vertical spacing. Work metadata is stacked consistently rather than wrapping unpredictably; career records have room between their dividers, with related data still grouped closely. Owner also requested removal of the editorial warning banners, inactive résumé placeholder and long placeholder notes. The compact “Fictional example” status remains on sample work and the production content filter remains intact: this removes chrome, not factual distinction. No genuine biography, case-study narrative or colour token is changed.

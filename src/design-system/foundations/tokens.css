@@ -40,7 +40,7 @@
   --type-sm: .875rem;
   --type-base: 1rem;
   --type-lead: 1.15rem;
-  --type-section: 1.25rem;
+  --type-section: 1.5rem;
   --type-title: clamp(2rem, 5vw, 3rem);
   --line-tight: 1.15;
   --line-copy: 1.7;
@@ -67,7 +67,7 @@
   --focus-ring-width: 2px;
   --focus-ring-offset: 3px;
   --page-gutter: clamp(var(--space-4),4vw,var(--space-12));
-  --section-gap: clamp(var(--space-8),5vw,var(--space-16));
+  --section-gap: clamp(var(--space-8),3.5vw,var(--space-12));
   --card-pad: clamp(var(--space-4),2.5vw,var(--space-6));
   --type-hero: clamp(2.6rem,6vw,4.25rem);
   --type-card-title: 1.125rem;
