@@ -31,7 +31,6 @@
     grid-template-columns:minmax(0,1fr) minmax(0,.95fr);
     gap:var(--space-12);
     align-items:center;
-    padding-block:var(--space-6);
   }
 }
 @media(max-width:600px) {
