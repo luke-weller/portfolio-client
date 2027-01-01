@@ -115,10 +115,12 @@ test("simplified palette retains the approved navy and blue identity and shared 
   const registry=JSON.parse(fs.readFileSync(root+"/foundations/token-registry.json","utf8"));
   return import("node:crypto").then(({createHash})=>{
     const digest=createHash("sha256").update(JSON.stringify(registry.tokens.filter(t=>t.group==="colour"))).digest("hex");
-    assert.equal(digest,"aa430e235a6acf39a8e8b11b1b710c81303b881227c297476a2a08537fadd85a","Colour changes require an intentional brand decision.");
+    assert.equal(digest,"a91b2669a2a3839f14f3063851ec7d08f51cab7a78a3789863138fdd0125907e","Colour changes require an intentional brand decision.");
     const values=Object.fromEntries(registry.tokens.map(t=>[t.name,t.value]));
     assert.equal(values["--bg-primary"],"#0b1220");
     assert.equal(values["--accent"],"#67d3ff");
+    assert.equal(values["--text-primary"],"#e2e8f0");
+    assert.equal(values["--heading-tracking"],"-.015em");
     assert.equal(values["--section-border"],"var(--control-border)");
     assert.equal(registry.tokens.filter(t=>t.group==="colour").length,11);
     assert.deepEqual(registry.tokens.filter(t=>t.group==="typography"&&t.name.startsWith("--type-")).map(t=>t.name).sort(),["--type-base","--type-emphasis","--type-section","--type-sm","--type-title"]);

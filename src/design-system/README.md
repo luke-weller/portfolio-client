@@ -33,3 +33,5 @@ The [source adoption audit](../../docs/portfolio-code-audit.md) records the actu
 The layout chapter defines measurable page width and spacing rules from the actual tokens, two viewport width rules plus a short-height rule, content-sized container queries, 44px interaction targets and the two actual motion durations. Reflow, 200% text, user text spacing and normal/reduced motion are acceptance checks; follow WCAG 2.2 AA and disclose separate manual assistive-technology verification.
 
 Foundations use the same visible components for practical demonstrations: proportion bars show actual token values, compact/wide diagrams explain record composition, a real comparison reacts to its container, and shared controls demonstrate focus, motion and readable enlarged text. Detailed rules remain available in disclosures.
+
+The primary text is #e2e8f0 against the existing #0b1220 canvas. Large title and section headings share the -0.015em tracking token; body text, metadata and item headings keep natural tracking. The existing five size roles, system font, softer supporting text and accent remain unchanged.

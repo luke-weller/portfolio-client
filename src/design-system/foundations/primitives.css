@@ -3,6 +3,7 @@
 .ds-heading { margin: 0; color: var(--text-primary); font-weight:600; }
 .ds-heading--title { font-size: var(--type-title); line-height: var(--line-tight); font-weight:700; }
 .ds-heading--section { font-size: var(--type-section); line-height: 1.25; font-weight:700; }
+.ds-heading--title,.ds-heading--section {letter-spacing:var(--heading-tracking);}
 .ds-heading--item { font-size: var(--type-base); line-height: 1.4; }
 .ds-text { color: var(--text-secondary); line-height: var(--line-copy); margin: 0; }
 .ds-text--meta { color: var(--text-secondary); font-size: var(--type-sm); }
