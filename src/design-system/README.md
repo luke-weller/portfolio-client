@@ -29,3 +29,5 @@ Run token drift, architecture, immutable build, type and browser/accessibility c
 [Brad Frost: Atomic Design](https://atomicdesign.bradfrost.com/chapter-2/), [NN/g: Visual hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/), [W3C: WCAG 2.2](https://www.w3.org/TR/WCAG22/) and [portfolio UX redesign](../../docs/portfolio-ux-redesign.md).
 
 The [source adoption audit](../../docs/portfolio-code-audit.md) records the actual remaining conditional paths and the removal of unused rules. Automated checks now reject unused or undefined foundation tokens, stale breakpoint catalogues, unimported stylesheets and unreferenced case-study assets.
+
+The layout chapter defines measurable page width and spacing rules from the actual tokens, two viewport width rules plus a short-height rule, content-sized container queries, 44px interaction targets and the two actual motion durations. Reflow, 200% text, user text spacing and normal/reduced motion are acceptance checks; follow WCAG 2.2 AA and disclose separate manual assistive-technology verification.

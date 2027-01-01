@@ -44,3 +44,7 @@ The dedicated About page reuses the detail template and article sections. The ho
 The existing palette is unchanged: a semantic section-boundary alias (42 foundation tokens, eleven colour roles) distinguishes major page groups from subtle row separators. Tighter records and stronger headings improve scanning while preserving the 44px target. The layout catalogue now declares two viewport rules (600px and 700px) and three named, rem-based container rules (records at 50rem, references at 40rem and comparisons at 36rem). Content determines the grid; related navigation wraps intrinsically and one card fills its row. No layout animation, hidden overflow or viewport-only table assumption.
 
 The colour and typography examples now share the semantic reference-list composition: each label, sample, token and explanation belongs to one visibly separated row. Spacing samples are likewise grouped, with no nested decorative card family.
+
+## Layout standards
+
+The layout chapter now distinguishes page composition, viewport and container behaviour, interaction/motion, and acceptance criteria. The registry declares the existing 360px height query and CI checks that declaration against the actual styles. Rules are grounded in W3C WCAG 2.2 reflow, resize text, text spacing, focus not obscured, target size and reduced-motion guidance; the portfolio retains its stricter 44px standalone target. No new layout variants, palette colours or motion tokens.
