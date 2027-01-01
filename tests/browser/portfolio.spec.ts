@@ -538,10 +538,14 @@ test("foundation diagrams and live examples use the shared components and adapt 
   const reading=page.getByRole("group",{name:"Reading preview"});
   const readingText=page.locator(".ds-reading-preview p").first();
   const standard=await readingText.evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
-  await reading.getByRole("button",{name:"200% text"}).click();
-  expect(await readingText.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeCloseTo(standard*2);
+  const larger=reading.getByRole("button",{name:"200% text"});
+  await larger.click();
+  await expect(larger).toHaveAttribute("aria-pressed","true");
+  await expect.poll(()=>readingText.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeCloseTo(standard*2);
   await noPageOverflow(page);
-  await reading.getByRole("button",{name:"Text spacing"}).click();
-  expect(await readingText.evaluate(el=>parseFloat(getComputedStyle(el).letterSpacing))).toBeGreaterThan(0);
+  const spaced=reading.getByRole("button",{name:"Text spacing"});
+  await spaced.click();
+  await expect(spaced).toHaveAttribute("aria-pressed","true");
+  await expect.poll(()=>readingText.evaluate(el=>parseFloat(getComputedStyle(el).letterSpacing))).toBeGreaterThan(0);
   await noPageOverflow(page);
 });
