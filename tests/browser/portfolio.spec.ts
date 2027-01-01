@@ -476,6 +476,9 @@ test("layout standards are specific and linked to real compositions",async({page
   await expect(page.locator("dl[aria-label='Responsive acceptance criteria']")).toContainText("0.12em");
   const targets=page.locator(".ds-button:visible, .app-link:visible, .ds-primary-nav a:visible, .portfolio-footer__social:visible, .ds-disclosure summary:visible");
   expect(await targets.evaluateAll(els=>els.filter(el=>{const r=el.getBoundingClientRect();return r.width<44||r.height<44;}).map(el=>el.textContent))).toEqual([]);
+  await page.goto("/design-system/layout#responsive");
+  await expect(page.locator("#responsive-heading")).toBeFocused();
+  await expect.poll(()=>page.evaluate(()=>document.getElementById("responsive-heading")!.getBoundingClientRect().top>=document.querySelector(".portfolio-site__header")!.getBoundingClientRect().bottom-1)).toBeTruthy();
   await page.getByRole("link",{name:"article layout",exact:true}).click();
   await expect(page).toHaveURL(/\/experience\/relocation$/);
   await noPageOverflow(page);
