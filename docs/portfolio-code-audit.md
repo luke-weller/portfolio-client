@@ -48,3 +48,7 @@ The colour and typography examples now share the semantic reference-list composi
 ## Layout standards
 
 The layout chapter now distinguishes page composition, viewport and container behaviour, interaction/motion, and acceptance criteria. The registry declares the existing 360px height query and CI checks that declaration against the actual styles. Rules are grounded in W3C WCAG 2.2 reflow, resize text, text spacing, focus not obscured, target size and reduced-motion guidance; the portfolio retains its stricter 44px standalone target. No new layout variants, palette colours or motion tokens.
+
+## Visual-first layout foundations
+
+The standards chapter now opens each group with a reusable proportion diagram, actual responsive comparison, sizing/focus and motion controls, or text reflow example. The bars derive from the token registry; static diagrams are captioned and do not impersonate interactive controls. Shared atoms and molecules power the interactive samples, which respect system motion and are covered by browser assertions. Precise standards remain under labelled disclosures.
