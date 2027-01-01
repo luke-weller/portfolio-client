@@ -128,11 +128,11 @@ test("whole visitor journey uses visible navigation, keyboard and direct links",
   await page.goto("/");
   const nav=page.getByRole("navigation",{name:"Portfolio navigation"});
   await expect(nav.getByRole("link",{name:"Home"})).toHaveAttribute("aria-current","page");
-  const work=nav.getByRole("link",{name:"Work",exact:true});
+  const work=nav.getByRole("link",{name:"Projects",exact:true});
   await work.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/work$/);
-  await expect(page.getByRole("heading",{name:"Selected Work",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"My projects",exact:true})).toBeVisible();
   await expect(work).toHaveAttribute("aria-current","page");
   await page.locator("main > .card-list").getByRole("link",{name:"Making complex order progress understandable"}).click();
   await expect(page).toHaveURL(new RegExp(sample+"$"));
@@ -170,7 +170,7 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     await page.goto("/");
     await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
     const nav=page.getByRole("navigation",{name:"Portfolio navigation"});
-    await expect(nav.getByRole("link",{name:"Work",exact:true})).toBeVisible();
+    await expect(nav.getByRole("link",{name:"Projects",exact:true})).toBeVisible();
     await expect(nav.getByRole("link",{name:"Experience"})).toBeVisible();
     await expect(nav.getByRole("link",{name:"About"})).toBeVisible();
     const sizes=await nav.getByRole("link").evaluateAll(els=>els.map(el=>el.getBoundingClientRect().height));
@@ -234,7 +234,7 @@ test("production-shaped hostname hides fictional work but retains public style g
   await page.goto("http://portfolio-production.invalid/");
   await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
   await expect(page.getByText("Fictional example",{exact:true})).toHaveCount(0);
-  await expect(page.getByRole("navigation",{name:"Portfolio navigation"}).getByRole("link",{name:"Work",exact:true})).toHaveCount(0);
+  await expect(page.getByRole("navigation",{name:"Portfolio navigation"}).getByRole("link",{name:"Projects",exact:true})).toHaveCount(0);
   await expect(page.getByRole("link",{name:"Design library",exact:true})).toBeVisible();
   await page.goto("http://portfolio-production.invalid/design-system");
   await expect(page.getByRole("heading",{name:"Design library",exact:true})).toBeVisible();
@@ -366,7 +366,7 @@ test("sticky navigation and archive back-links work without hiding focused conte
   await page.getByRole("link",{name:"← All experience",exact:true}).click();
   await expect(page).toHaveURL(/\/experience$/);
   await page.goto(sample);
-  await page.getByRole("link",{name:"← Selected work",exact:true}).click();
+  await page.getByRole("link",{name:"← Projects",exact:true}).click();
   await expect(page).toHaveURL(/\/work$/);
   await page.goto("/#about");
   await page.addStyleTag({content:"html{font-size:200%!important}"});
