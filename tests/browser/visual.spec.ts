@@ -6,14 +6,12 @@ import path from "node:path";
 // A manually requested feature-branch preflight can capture review candidates
 // without failing for intentional design differences. PRs and protected branch
 // runs remain strict, with no automatic reference acceptance.
-const cases=[{name:"home",route:"/"},{name:"role-detail",route:"/experience/levrx-full-stack-engineer"},{name:"experience-archive",route:"/experience"},{name:"work-archive",route:"/work"},{name:"earlier-career",route:"/experience/earlier-career"},{name:"case-study",route:"/work/example-order-status"},{name:"style-guide-controls",route:"/design-system/atoms",section:"#atoms"},{name:"form-states",route:"/design-system/molecules",section:"#fields > .ds-panel"},{name:"library-directory",route:"/design-system"},{name:"form-workflow",route:"/design-system/organisms",section:"#form-workflow"},{name:"foundations-directory",route:"/design-system/foundations"}] as const;
+const cases=[{name:"home",route:"/"},{name:"role-detail",route:"/experience/levrx-full-stack-engineer"},{name:"experience-archive",route:"/experience"},{name:"work-archive",route:"/work"},{name:"earlier-career",route:"/experience/earlier-career"},{name:"case-study",route:"/work/example-order-status"},{name:"style-guide-controls",route:"/design-system/atoms",section:"#atoms"},{name:"form-states",route:"/design-system/molecules",section:"#fields > .ds-panel"},{name:"library-directory",route:"/design-system"},{name:"form-workflow",route:"/design-system/organisms",section:"#form-workflow"},{name:"foundations-directory",route:"/design-system/foundations"},{name:"colour-foundations",route:"/design-system/colours",section:"#colours"},{name:"typography-foundations",route:"/design-system/typography",section:"#typography"}] as const;
 for(const example of cases){
   test("visual reference "+example.name,async({page},info)=>{
     test.skip(info.project.name==="webkit-mobile","Image references use pinned Chromium; WebKit is covered by functional and accessibility tests.");
     await page.goto(example.route);
     await expect(page.getByRole("heading",{level:1})).toBeVisible();
-    // Disable the decorative pointer glow to make captures repeatable.
-    await page.addStyleTag({content:".App-body::before{display:none!important}"});
     await page.evaluate(async()=>{await document.fonts.ready;});
     const filename=example.name+".png";
     const baseline=path.join("tests/browser/__snapshots__",info.project.name,filename);

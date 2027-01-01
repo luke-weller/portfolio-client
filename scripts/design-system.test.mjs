@@ -73,14 +73,14 @@ test("critical foreground and control border pairs meet contrast targets",()=>{
   const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
   const lum=v=>v.map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4).reduce((a,n,i)=>a+n*[.2126,.7152,.0722][i],0);
   const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
-  const canvas=rgb(values["--bg-primary"]),hoverRaw=values["--surface-hover"].match(/[\d.]+/g).map(Number);
-  const hover=canvas.map((v,i)=>(hoverRaw[i]/255)*hoverRaw[3]+v*(1-hoverRaw[3]));
-  for(const key of ["--text-primary","--text-secondary","--text-muted","--accent","--status-success","--status-warning","--status-error"]){
-    assert.ok(contrast(rgb(values[key]),canvas)>=4.5,key+" on canvas");
-    assert.ok(contrast(rgb(values[key]),hover)>=4.5,key+" on hover");
+  const canvas=rgb(values["--bg-primary"]);
+  const composite=key=>{const raw=values[key].match(/[\d.]+/g).map(Number);return canvas.map((v,i)=>(raw[i]/255)*raw[3]+v*(1-raw[3]));};
+  const surfaces={canvas,hover:composite("--surface-hover"),card:composite("--surface-subtle"),accentSurface:composite("--accent-soft")};
+  for(const key of ["--text-primary","--text-secondary","--accent","--status-success","--status-warning","--status-error"]){
+    for(const [name,background] of Object.entries(surfaces))assert.ok(contrast(rgb(values[key]),background)>=4.5,key+" on "+name);
   }
-  assert.ok(contrast(rgb(values["--control-border"]),canvas)>=3);
-  assert.ok(contrast(rgb(values["--control-border"]),hover)>=3);
+  for(const name of ["canvas","hover","card"])assert.ok(contrast(rgb(values["--control-border"]),surfaces[name])>=3,"control edge on "+name);
+  assert.ok(contrast(canvas,rgb(values["--accent"]))>=4.5,"primary button text");
 });
 test("style guide consumes the authoritative token registry",()=>{
   const source=fs.readFileSync(root+"/pages/DesignSystemPage.tsx","utf8");
@@ -111,11 +111,16 @@ test("library reference content uses mobile-friendly directory and reference com
   assert.doesNotMatch(source,/<DataTable\b/);
 });
 
-test("editorial redesign retains the approved colour palette and uses shared compositions",()=>{
+test("simplified palette retains the approved navy and blue identity and shared compositions",()=>{
   const registry=JSON.parse(fs.readFileSync(root+"/foundations/token-registry.json","utf8"));
   return import("node:crypto").then(({createHash})=>{
     const digest=createHash("sha256").update(JSON.stringify(registry.tokens.filter(t=>t.group==="colour"))).digest("hex");
-    assert.equal(digest,"93bbd0c6b7937d90e816cd446df5af55921316a6a45f8364384d0b60501c28e7","Colour changes require an intentional brand decision.");
+    assert.equal(digest,"04fb169b5a686743702e0eeffaf2eae65ab33b7c8e6f29e06d018ec68b0c8069","Colour changes require an intentional brand decision.");
+    const values=Object.fromEntries(registry.tokens.map(t=>[t.name,t.value]));
+    assert.equal(values["--bg-primary"],"#0b1220");
+    assert.equal(values["--accent"],"#67d3ff");
+    assert.equal(registry.tokens.filter(t=>t.group==="colour").length,13);
+    assert.deepEqual(registry.tokens.filter(t=>t.group==="typography"&&t.name.startsWith("--type-")).map(t=>t.name).sort(),["--type-base","--type-emphasis","--type-section","--type-sm","--type-title"]);
     const profile=fs.readFileSync(root+"/organisms/ProfilePanel.tsx","utf8");
     assert.doesNotMatch(profile,/<SectionNavigation\b|<PrimaryNavigation\b/);
     const app=fs.readFileSync("src/App.tsx","utf8");

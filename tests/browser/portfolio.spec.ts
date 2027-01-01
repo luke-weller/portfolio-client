@@ -304,8 +304,8 @@ test("mobile-friendly library directory, chapter routes and backwards-compatible
   await page.getByRole("link",{name:"See the complete form workflow"}).click();
   await expect(page.getByRole("heading",{name:"Form workflow",exact:true})).toBeVisible();
   await page.goto("/design-system/colours");
-  await page.getByText("All supporting surface and decoration tokens",{exact:true}).click();
-  await expect(page.getByText("Surface hover",{exact:true})).toBeVisible();
+  await page.getByText("All supporting surface and border tokens",{exact:true}).click();
+  await expect(page.getByText("Interactive surface",{exact:true})).toBeVisible();
   await noPageOverflow(page);
 });
 

@@ -5,7 +5,7 @@
   max-width:var(--content-width);
 }
 .profile-intro__role {
-  color:var(--accent);
-  font-size:var(--type-lead);
+  color:var(--text-primary);
+  font-size:var(--type-emphasis);
   font-weight:600;
 }

@@ -67,3 +67,10 @@ The library is a six-entry directory: Foundations, Atoms, Molecules, Organisms, 
 Accessibility: a shared keyboard skip link targets the unique main landmark; native label associations, role/state announcements, form live-region feedback, heading hierarchy, text reflow and colour contrast are checked by automated browser tests. These checks do not constitute a manual screen-reader audit. Use VoiceOver/NVDA to confirm announcements, navigation and form recovery before claiming manual assistive-technology verification.
 
 When no manual-dispatch connection is available, a deliberate push to a feature/*-preflight branch runs the same candidate-only check and uploads reviewed-source candidates, without opening a PR. PRs never use that mode, even if their source branch has the preflight suffix.
+
+
+### Simplified visual foundations
+
+Owner requested a calmer, cleaner and accessible colour/type system. Preserve the exact navy canvas and cyan-blue accent, with two text levels, one standard surface and hover treatment, one decorative divider and distinct accessible control boundary. Keep the three semantic feedback colours and written status labels; use a shared neutral feedback background. Retire unused colours, ornamental pointer glow and its event listeners, redundant separator/background variants, and tiny or unused type sizes. The system font remains; five shared size roles are title, section, emphasis (lead/card titles), body and metadata. Use semibold headings and existing whitespace instead of decorative accent marks.
+
+The smaller palette and role-based typography are demonstrated in the Foundations library, and component usages adopt the actual tokens. Reference: [NN/g visual hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) and [W3C WCAG contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) / [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast). Check normal text combinations at 4.5:1, meaningful control boundaries at 3:1, reflow, focus, labelled states and manual visual review. No new fonts, dependencies, colour themes or production changes.
