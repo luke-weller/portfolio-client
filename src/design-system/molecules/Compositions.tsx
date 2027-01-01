@@ -6,7 +6,6 @@ export function TagList({values,label="Skills and technologies",className=""}: {
   return values.length ? <ul className={`ds-tag-list ${className}`} aria-label={label}>{values.map(value=><li key={value}><Tag>{value}</Tag></li>)}</ul> : null;
 }
 export function Actions({children,className=""}: {children:ReactNode;className?:string}) {return <div className={`ds-actions ${className}`}>{children}</div>;}
-export function Notice({children,tone="info"}:{children:ReactNode;tone?:"info"|"neutral"|"success"|"warning"|"error"}) {return <p className={`ds-notice ds-notice--${tone}`}>{children}</p>;}
 export function Panel({children,className=""}:{children:ReactNode;className?:string}) {return <div className={`ds-panel ${className}`}>{children}</div>;}
 export function Figure({src,alt,caption}:{src:string;alt:string;caption?:string}) {return <figure className="ds-figure"><img src={src} alt={alt} loading="lazy"/>{caption&&<figcaption><Text as="span" variant="meta">{caption}</Text></figcaption>}</figure>;}
 export function ContentSection({title,id,children,className="",headingLevel=2}:{title:string;id?:string;children:ReactNode;className?:string;headingLevel?:2|3}) {
