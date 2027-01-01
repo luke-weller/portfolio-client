@@ -32,13 +32,7 @@
   z-index: 1;
 }
 
-@media (hover: none), (pointer: coarse) {
-  .App-body::before {
-    display: none;
-  }
-}
-
-@media (max-width: 1024px) {
+@media (hover: none), (pointer: coarse), (max-width: 1024px) {
   .App-body::before {
     display: none;
   }

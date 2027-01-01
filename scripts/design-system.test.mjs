@@ -123,3 +123,15 @@ test("editorial redesign retains the approved colour palette and uses shared com
     assert.equal((template.match(/<PageHeader\b/g)||[]).length,2);
   });
 });
+
+test("responsive presentation and colour swatches have one shared rendering owner",()=>{
+  const read=file=>fs.readFileSync(path.join(root,file),"utf8");
+  for(const file of ["organisms/ResponsiveArchive.tsx","molecules/ResponsiveComparison.tsx"]){
+    const source=read(file);
+    assert.match(source,/<ResponsivePresentation\b/);
+    assert.doesNotMatch(source,/ds-responsive-table|ds-mobile-cards/);
+  }
+  const library=read("pages/DesignSystemPage.tsx");
+  assert.equal((library.match(/<ColourSwatches\b/g)||[]).length,2);
+  assert.doesNotMatch(library,/ds-swatch-grid|ds-swatch-colour/);
+});
