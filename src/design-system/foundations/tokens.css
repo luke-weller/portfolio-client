@@ -1,0 +1,72 @@
+:root {
+  color-scheme: dark;
+  color-scheme: only dark;
+  --bg-primary: #0b1220;
+  --text-primary: #cfd8e3;
+  --text-secondary: #a8b3c7;
+  --text-muted: #8693ab;
+  --surface-hover: rgba(39, 52, 74, 0.5);
+  --surface-border: rgba(148, 163, 184, 0.24);
+  --surface-shadow: rgba(2, 6, 23, 0.4);
+  --accent: #67d3ff;
+  --accent-soft: rgba(56, 189, 248, 0.18);
+  --cursor-x: 50vw;
+  --cursor-y: 50vh;
+  --spotlight-size: 760px;
+  --spotlight-opacity: 0;
+  /* Shared semantic foundations; preserve the authored dark palette. */
+  --surface-subtle: rgba(39, 52, 74, .25);
+  --border-subtle: rgba(148, 163, 184, .16);
+  --border-strong: rgba(148, 163, 184, .35);
+  --nav-hover: rgba(148, 163, 184, .10);
+  --nav-mobile-hover: rgba(148, 163, 184, .12);
+  --brand-glow-strong: rgba(83, 157, 244, .45);
+  --brand-glow-soft: rgba(49, 107, 181, .15);
+  --brand-shimmer: #69d7ff;
+  --brand-shimmer-light: #b8efff;
+  --brand-shimmer-shadow: rgba(64, 187, 255, .62);
+  --spotlight-inner: rgba(47, 78, 128, .28);
+  --spotlight-middle: rgba(47, 78, 128, .18);
+  --spotlight-outer: rgba(47, 78, 128, .08);
+  --status-success: #83d5ae;
+  --status-warning: #ffcf91;
+  --status-error: #ffaaaa;
+  --status-success-bg: rgba(30, 124, 77, .18);
+  --status-warning-bg: rgba(138, 83, 18, .18);
+  --status-error-bg: rgba(145, 42, 53, .18);
+  --focus-color: var(--accent);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  --type-xs: .75rem;
+  --type-sm: .875rem;
+  --type-base: 1rem;
+  --type-lead: 1.15rem;
+  --type-section: 1.25rem;
+  --type-title: clamp(2rem, 5vw, 3rem);
+  --line-tight: 1.15;
+  --line-copy: 1.7;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --radius-sm: .5rem;
+  --radius-md: .75rem;
+  --radius-pill: 999px;
+  --target-size: 44px;
+  --motion-fast: 180ms;
+  --max-width: 1280px;
+  --layout-pad-x: var(--space-24);
+  --layout-pad-y: var(--space-12);
+  --layout-gap: var(--space-8);
+  --left-ratio: .46;
+  --content-width: 760px;
+  --archive-width: 1100px;
+}
+
+
+@media (max-width:1200px) { :root { --layout-pad-x: var(--space-12); --layout-pad-y: var(--space-8); --layout-gap: var(--space-6); } }

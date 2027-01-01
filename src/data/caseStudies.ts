@@ -38,7 +38,7 @@ export type VisibleCaseStudy = CaseStudy | PreviewCaseStudy;
 // the fictional entries remain outside the approved public content list.
 export const isEditorialPreview = (hostname: string) =>
   hostname === "localhost" || hostname === "127.0.0.1" ||
-  /^(?:[0-9a-f]{8}|feature-4-product-engineer-preview)\.portfolio-client-6vk\.pages\.dev$/.test(hostname);
+  /^(?:[0-9a-f]{8}|feature-4-product-engineer-preview|feature-4-product-engineer-p)\.portfolio-client-6vk\.pages\.dev$/.test(hostname);
 
 export const showPreviewExamples = isEditorialPreview(window.location.hostname);
 export const visibleCaseStudies: readonly VisibleCaseStudy[] =
@@ -56,3 +56,5 @@ export const isSafeDemoUrl = (href: string) => {
 
 export const isSafeImagePath = (src: string) =>
   /^\/case-studies\/[a-zA-Z0-9/_-]+\.(png|jpg|jpeg|webp|svg)$/.test(src);
+
+export const studyCard=(study:VisibleCaseStudy)=>({period:study.status==="Illustrative"?"Fictional example":study.deliveredDate??study.category,title:study.title,location:study.status==="Illustrative"?study.focus:study.category,description:study.summary,href:`/work/${study.slug}`,tags:[...study.tags]});

@@ -1,0 +1,30 @@
+# Portfolio atomic design system
+
+One implementation, one theme, no parallel visual library. The route-level UI is inside this directory; application data and the route dispatcher are separate.
+
+## Structure
+- **foundations**: semantic colour, type, spacing (4px base), border, sizing, focus and motion tokens; global primitives and app-shell styling. Existing dark palette retained. Use tokens before adding local styling.
+- **atoms**: heading, text, link, button and tag primitives. Link handles external/internal treatment; Button uses semantic native disabled and selected states. Focus is visible and controls use a 44px project target.
+- **molecules**: portfolio card (shared by case studies and experience), tag list, actions, notices, panel, figure, section, filters, data table, related links.
+- **organisms**: card list, breadcrumbs/related navigation, profile navigation, step simulation.
+- **templates**: home layout, responsive archive and detail page. The archive uses the same item records for its desktop table and mobile cards. The detail template works for positions and case studies.
+- **pages**: home, selected work archive/detail, experience archive/detail and preview-only design library. Data is passed into these compositions; do not duplicate component behaviour or styles in pages.
+
+Dependency direction: foundations → atoms → molecules → organisms → templates → pages. Lower layers do not import higher layers. Native semantic elements are retained when an extra component would add no reusable behaviour (lists, table markup within the table molecule, landmarks, blockquote).
+
+## Usage and accessibility
+- Base spacing is 4px, role-based through the token scale. Use smaller gaps within related labels/controls and bigger gaps across groups; no claim that NN/g mandates this grid.
+- Prefer a Link for navigation, Button for an action. Cards have one link, not nested interactive elements; do not dim other cards on hover. Use actual labels and headings, and ensure focus does not get obscured by pinned navigation.
+- Shared states: normal/hover/focus-visible, disabled, busy, selected (aria-pressed), empty archive, informational/success/warning/error notice and end-of-simulation controls. The gallery demonstrates future-use status states; no artificial loading/error UI on a static route. Unknown slugs have a recoverable not-found page. A future async component must specify loading, error, success and empty states before introducing it.
+- Keep 44px target for standalone controls (project design choice, stronger than minimum WCAG 2.5.8 where applicable). Inline text links are distinct exceptions.
+- Verify light/dark contrast of any new theme, keyboard interaction, responsive overflow, reduced motion and actual rendered pages. A component gallery is an example and audit aid, not a substitute for page testing.
+- Extend role write-ups with optional structured details and caseStudySlugs on experience data. The stable slug defines the route; links to organisations remain separate. Real related work must be approved, and fictional example articles are never used as evidence.
+
+## Research
+- Brad Frost, [Atomic Design Methodology](https://atomicdesign.bradfrost.com/chapter-2/) — components and real pages developed together, not a waterfall.
+- React, [Thinking in React](https://react.dev/learn/thinking-in-react) — composition boundaries, data-driven components and state ownership.
+- Nielsen Norman Group, [Design Systems 101](https://www.nngroup.com/articles/design-systems-101/) — shared standards, component guidance and patterns.
+- W3C, [WCAG 2.2](https://www.w3.org/TR/WCAG22/) — accessible names, focus, keyboard use, target sizes, reflow and contrast. This implementation is not a claim of complete WCAG conformance.
+
+## Acceptance and adoption
+Home cards, archive links, case-study detail, experience detail, diagrams, filters and step controls use the same atoms/molecules/organisms/templates. The preview-only /design-system route demonstrates those actual imports. No new package, paid provider or separate framework. This refactor provides a package-ready boundary; cross-repository package adoption is a separate integration decision.

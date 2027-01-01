@@ -34,3 +34,5 @@ test('requires rendered content rather than SPA shell or a fallback route', () =
   assert.throws(() => verifyRoute('/', '<h1>Luke Weller</h1>'), /missing the Experience archive link/);
   assert.throws(() => verifyRoute('/experience', '<h1>Luke Weller</h1>'), /Experience Archive/);
 });
+
+import "./design-system.test.mjs";

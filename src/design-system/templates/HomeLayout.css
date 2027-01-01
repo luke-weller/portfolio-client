@@ -1,0 +1,27 @@
+.portfolio-layout {
+  width: min(100%, var(--max-width));
+  box-sizing: border-box;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: var(--layout-pad-y) var(--layout-pad-x);
+  display: grid;
+  grid-template-columns: minmax(260px, calc(100% * var(--left-ratio))) minmax(0, 1fr);
+  column-gap: var(--layout-gap);
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .portfolio-layout {
+    padding: var(--layout-pad-y) var(--layout-pad-x);
+    column-gap: var(--layout-gap);
+  }
+}
+
+@media (max-width: 1024px) {
+  .portfolio-layout {
+    grid-template-columns: 1fr;
+    padding: var(--space-5);
+    gap: var(--space-8);
+    min-height: auto;
+  }
+}

@@ -3,16 +3,16 @@ import type {
   SpotlightVarName,
   SpotlightVars,
 } from "./types/app";
-import "./App.css";
-import PortfolioLayout from "./components/portfolioLayout/PortfolioLayout";
-import WorkPage from "./components/workPage/WorkPage";
-import ExperiencePage from "./components/experiencePage/ExperiencePage";
+import "./design-system/foundations/app-shell.css";
+import HomePage from "./design-system/pages/HomePage";
+import {WorkArchive, CaseStudyDetail} from "./design-system/pages/WorkPage";
+import {ExperienceArchive, ExperienceDetail} from "./design-system/pages/ExperiencePage";
+import {DesignSystemPage} from "./design-system/pages/DesignSystemPage";
+import {DetailTemplate, Link} from "./design-system";
+import {showPreviewExamples} from "./data/caseStudies";
 
 function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
-  const isExperienceArchiveRoute = currentPath === "/experience";
-  const isWorkRoute = currentPath === "/work" || currentPath.startsWith("/work/");
-  const isStandaloneRoute = isExperienceArchiveRoute || isWorkRoute;
   useEffect(() => {
     const root = document.documentElement;
     let rafId: number | null = null;
@@ -70,19 +70,15 @@ function App() {
     };
   }, []);
 
-  if (isStandaloneRoute) {
-    return (
-      <div className="App-body">
-        {isWorkRoute ? (currentPath === "/work" ? <WorkPage /> : <WorkPage slug={currentPath.slice(6)} />) : <ExperiencePage />}
-      </div>
-    );
-  }
-
-  return (
-    <div className="App-body">
-      <PortfolioLayout />
-    </div>
-  );
+  let page;
+  if (currentPath === "/") page = <HomePage />;
+  else if (currentPath === "/work") page = <WorkArchive />;
+  else if (currentPath.startsWith("/work/")) page = <CaseStudyDetail slug={currentPath.slice(6)} />;
+  else if (currentPath === "/experience") page = <ExperienceArchive />;
+  else if (currentPath.startsWith("/experience/")) page = <ExperienceDetail slug={currentPath.slice(12)} />;
+  else if (currentPath === "/design-system" && showPreviewExamples) page = <DesignSystemPage />;
+  else page = <DetailTemplate links={[{href:"/",label:"← Luke Weller"}]} title="Page not found"><Link href="/">Return home</Link></DetailTemplate>;
+  return <div className="App-body">{page}</div>;
 }
 
 export default App;

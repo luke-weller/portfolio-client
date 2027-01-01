@@ -1,0 +1,19 @@
+import type { ReactNode } from "react";
+import { Button, Heading, Text, Tag } from "../atoms/Primitives";
+import Link from "../atoms/Link";
+export function TagList({values,label="Skills and technologies",className=""}: {values:readonly string[];label?:string;className?:string}) {
+  return values.length ? <ul className={`ds-tag-list ${className}`} aria-label={label}>{values.map(value=><li key={value}><Tag>{value}</Tag></li>)}</ul> : null;
+}
+export function Actions({children,className=""}: {children:ReactNode;className?:string}) {return <div className={`ds-actions ${className}`}>{children}</div>;}
+export function Notice({children,tone="info"}:{children:ReactNode;tone?:"info"|"neutral"|"success"|"warning"|"error"}) {return <p className={`ds-notice ds-notice--${tone}`}>{children}</p>;}
+export function Panel({children,className=""}:{children:ReactNode;className?:string}) {return <div className={`ds-panel ${className}`}>{children}</div>;}
+export function Figure({src,alt,caption}:{src:string;alt:string;caption?:string}) {return <figure className="ds-figure"><img src={src} alt={alt} loading="lazy"/>{caption&&<figcaption><Text as="span" variant="meta">{caption}</Text></figcaption>}</figure>;}
+export function ContentSection({title,id,children,className=""}:{title:string;id?:string;children:ReactNode;className?:string}) {
+  return <section id={id} className={`ds-section ${className}`} aria-labelledby={id?`${id}-heading`:undefined}><Heading id={id?`${id}-heading`:undefined}>{title}</Heading>{children}</section>;
+}
+export function FilterGroup<T extends string>({label,values,value,onChange}:{label:string;values:readonly T[];value:T;onChange:(value:T)=>void}) {return <div className="ds-actions" role="group" aria-label={label}>{values.map(option=><Button key={option} aria-pressed={value===option} onClick={()=>onChange(option)}>{option}</Button>)}</div>;}
+export type TableRow={key:string;cells:readonly ReactNode[]};
+export function DataTable({label,headers,rows,rowHeaders=false}:{label:string;headers:readonly string[];rows:readonly TableRow[];rowHeaders?:boolean}) {
+  return <div className="ds-table-wrap"><table className="ds-table" aria-label={label}><thead><tr>{headers.map(header=><th key={header} scope="col">{header}</th>)}</tr></thead><tbody>{rows.map(row=><tr key={row.key}>{row.cells.map((cell,i)=>rowHeaders&&i===0?<th scope="row" key={i}>{cell}</th>:<td key={i}>{cell}</td>)}</tr>)}</tbody></table></div>;
+}
+export function RelatedLink({label,title,href}:{label:string;title:string;href:string}) {return <Panel><Text variant="meta">{label}</Text><Link href={href}>{title}</Link></Panel>;}

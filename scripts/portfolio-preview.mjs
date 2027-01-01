@@ -32,7 +32,7 @@ export function cloudflarePreview(checks, sha) {
 export function verifyRoute(route, html) {
   const headings = [...html.matchAll(/<h[12](?:\s[^>]*)?>([\s\S]*?)<\/h[12]>/gi)]
     .map(match => match[1].replace(/<[^>]+>/g, '').trim());
-  const expected = { '/': 'Luke Weller', '/experience': 'Experience Archive', '/work': 'Selected Work' }[route];
+  const expected = { '/': 'Luke Weller', '/experience': 'Experience Archive', '/work': 'Selected Work', '/experience/levrx-full-stack-engineer': 'Full Stack Engineer', '/design-system': 'Design library' }[route];
   if (!expected || !headings.includes(expected)) {
     throw new Error('Missing rendered heading on ' + route + ': ' + expected);
   }
@@ -84,6 +84,8 @@ function checkRenderedPreview() {
   }
   const home = read('/');
   read('/experience');
+  read('/experience/levrx-full-stack-engineer');
+  read('/design-system');
   if (/href=["']#work["']/i.test(home) || /href=["']\/work["']/i.test(home)) read('/work');
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, 'Verified preview: ' + origin + '\n\nCommit: ' + process.env.HEAD_SHA + '\n');
 }
