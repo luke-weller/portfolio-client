@@ -1,0 +1,7 @@
+# Browser and visual references
+
+Run the static and token checks, build, and browser suite using the pinned dev dependencies. The required CI check uses standard Ubuntu 24.04 runners, pinned Chromium/WebKit engines, read-only repository permissions, reduced motion and a loopback server. A production-shaped hostname is intercepted locally and never hits the real site.
+
+Initial visual references were visually inspected from GitHub Actions run 53170609170, commit 03e98fddd7ae716d1653338b6ab6aa11bdbb5315, artifact 18414406212 (ZIP SHA-256 67928008748700aa4172fc15cffcb743a0f969884f4295095134568d34a31a05). They represent synthetic case-study fixtures and existing public-safe content at 1365px desktop and 320px small-phone sizes. No customer data or private work is included. The reference images are exact CI captures; future runs must compare against them. The pointer glow is suppressed only during capture to avoid location-dependent image differences.
+
+Do not automatically update images after a failed run. Inspect the candidate, actual screenshot and diff, explain the intentional design change, and review the new image before replacing the reference. A missing reference or unintended pixel difference fails Checks. WebKit covers behaviour and accessibility rather than image matching. Screenshot consistency relies on the pinned Chromium version and runner; a runner upgrade may require a deliberate re-baseline. Physical-device VoiceOver and human accessibility review are still needed for conformance claims.

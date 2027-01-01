@@ -20,7 +20,7 @@ test("home → role → archive, with a recoverable unknown role",async({page})=
   await expect(page.getByRole("link",{name:/Visit Levrx/})).toBeVisible();
   await page.getByRole("link",{name:"All experience",exact:true}).click();
   await expect(page.getByRole("heading",{name:"Experience Archive"})).toBeVisible();
-  await expect(page.getByRole("heading",{name:"Education"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Education",exact:true})).toBeVisible();
   await page.goto("/experience/unknown-role");
   await expect(page.getByRole("heading",{name:"Experience not found"})).toBeVisible();
 });
