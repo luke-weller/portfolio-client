@@ -5,7 +5,7 @@ import {ArchiveTemplate,ContentSection,Heading,Text,Button,Link,TagList,Actions,
 
 const choices=["All","Professional","Personal"] as const;
 const swatches=registry.tokens.filter(token=>token.group==="colour");
-const coreColours=swatches.filter(token=>["--bg-primary","--text-primary","--text-secondary","--text-muted","--accent","--control-border","--focus-color"].includes(token.name)||token.name.startsWith("--status-")&&!token.name.endsWith("-bg"));
+const coreColours=swatches.filter(token=>["--bg-primary","--text-primary","--text-secondary","--text-muted","--accent","--control-border","--focus-color"].includes(token.name)||(token.name.startsWith("--status-")&&!token.name.endsWith("-bg")));
 const spacings=registry.tokens.filter(token=>token.group==="spacing");
 const chapters=[
   {id:"colours",label:"Colour",description:"Palette, semantic roles and contrast.",group:"Foundations"},

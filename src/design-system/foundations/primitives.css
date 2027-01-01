@@ -35,6 +35,7 @@
 .ds-table td { color:var(--text-secondary); }
 .ds-table td p { margin:var(--space-2) 0 0; }
 .ds-table tbody tr:hover td { background:var(--surface-subtle); }
+.ds-responsive-table { min-width:0; max-width:100%; }
 .ds-responsive-table .ds-table { min-width: 36rem; }
 .ds-mobile-cards { display:none; }
 .ds-related-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-3); }

@@ -9,7 +9,7 @@ const libraryRoutes=["colours","spacing","typography","layout","atoms","states",
 const pageRoutes=["/","/experience",detail,"/work",sample,"/design-system",...libraryRoutes];
 const noPageOverflow=async(page:Page)=>{
   const widths=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:window.innerWidth}));
-  expect(widths.scroll).toBeLessThanOrEqual(widths.viewport+1);
+  expect(widths.scroll,page.url()+" page width").toBeLessThanOrEqual(widths.viewport+1);
 };
 
 test("home → role → archive, with a recoverable unknown role",async({page})=>{
@@ -72,14 +72,14 @@ test("style guide navigates and changes real component state",async({page})=>{
 });
 
 test("reflow across all page types and at 200% text size",async({page})=>{
-  test.setTimeout(75_000);
+  test.setTimeout(120_000);
   for(const route of pageRoutes){
     await page.goto(route);
     await expect(page.getByRole("heading",{level:1})).toBeVisible();
     await noPageOverflow(page);
   }
   // Enlarged text, not claimed as a physical-device browser-zoom test.
-  for(const route of ["/",detail,"/design-system","/design-system/states","/design-system/layout"]){
+  for(const route of ["/",detail,"/design-system",...libraryRoutes]){
     await page.goto(route);
     await page.addStyleTag({content:"html { font-size: 200% !important; }"});
     await noPageOverflow(page);
