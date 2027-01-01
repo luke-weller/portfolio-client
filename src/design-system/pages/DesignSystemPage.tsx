@@ -4,8 +4,8 @@ import registry from "../foundations/token-registry.json";
 import {ArchiveTemplate,ContentSection,Heading,Text,Button,Link,Tag,Input,Select,Textarea,ChoiceInput,TagList,Actions,Notice,Panel,FilterGroup,PortfolioCard,StepSimulation,RelatedLink,Field,Choice,FormStateExample,CardSection,ArticleSection,ReferenceList,DirectoryList,Disclosure,ColourSwatches} from "../index";
 
 const choices=["All","Professional","Personal"] as const;
-const swatches=registry.tokens.filter(token=>token.group==="colour");
-const coreColours=swatches.filter(token=>["--bg-primary","--text-primary","--text-secondary","--accent","--control-border","--focus-color"].includes(token.name)||(token.name.startsWith("--status-")&&!token.name.endsWith("-bg")));
+const swatches=registry.tokens.filter(token=>token.group==="colour"&&token.name!=="--focus-color");
+const coreColours=swatches.filter(token=>["--bg-primary","--text-primary","--text-secondary","--accent","--control-border"].includes(token.name)||(token.name.startsWith("--status-")&&!token.name.endsWith("-bg")));
 const spacings=registry.tokens.filter(token=>token.group==="spacing");
 const chapters=[
   {id:"foundations",label:"Foundations",description:"Colour, typography, spacing, layout, responsiveness and motion.",parent:null},
@@ -52,7 +52,7 @@ export function DesignSystemPage({section=""}:{section?:string}) {
       <Text>Guidance: <Link href="https://atomicdesign.bradfrost.com/chapter-2/" variant="inline" showArrow={false}>Atomic Design</Link>, <Link href="https://www.nngroup.com/articles/aesthetic-minimalist-design/" variant="inline" showArrow={false}>minimalist design</Link> and <Link href="https://www.w3.org/WAI/tutorials/page-structure/" variant="inline" showArrow={false}>accessible page structure</Link>.</Text>
     </ContentSection>,
     colours:<ContentSection id="colours" title="Colour tokens">
-      <Text>Use the existing navy canvas, two text levels and one blue accent. Use that accent for interaction, not decorative emphasis. Reserve green, amber and red for meaningful feedback; status always has a text label.</Text>
+      <Text>Use the existing navy canvas, two text levels and one blue accent. Use that accent for interaction, not decorative emphasis. Reserve green, amber and red for meaningful feedback; status always has a text label. Keyboard focus reuses the accent through the focus colour alias. Non-interactive tags use the neutral surface.</Text>
       <Panel><ColourSwatches tokens={coreColours}/></Panel>
       <Disclosure label="All supporting surface and border tokens"><Panel><ColourSwatches tokens={swatches.filter(token=>!coreColours.includes(token))}/></Panel></Disclosure>
     </ContentSection>,

@@ -12,7 +12,7 @@
 .ds-button:hover:not(:disabled), .ds-button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .ds-button--primary:hover:not(:disabled), .ds-button--primary:focus-visible { background: var(--text-primary); color: var(--bg-primary); }
 .ds-button:disabled { color: var(--text-secondary); cursor: default; }
-.ds-tag { display: inline-block; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); font-size: var(--type-sm); color: var(--accent); background: var(--accent-soft); }
+.ds-tag { display: inline-block; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); font-size: var(--type-sm); color: var(--text-secondary); background: var(--surface-subtle); }
 .ds-tag-list { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: var(--space-3) 0 0; }
 .ds-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .ds-notice { padding: var(--space-3) var(--space-4); border-left: 2px solid var(--accent); border-radius: var(--space-1); background: var(--accent-soft); font-size: var(--type-sm); color: var(--text-primary); }

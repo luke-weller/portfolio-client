@@ -115,7 +115,7 @@ test("simplified palette retains the approved navy and blue identity and shared 
   const registry=JSON.parse(fs.readFileSync(root+"/foundations/token-registry.json","utf8"));
   return import("node:crypto").then(({createHash})=>{
     const digest=createHash("sha256").update(JSON.stringify(registry.tokens.filter(t=>t.group==="colour"))).digest("hex");
-    assert.equal(digest,"c5711e3a66460b2f54ca92f6e2fc5abbffcdf0d8197da13fd59c6cbdbf1ea864","Colour changes require an intentional brand decision.");
+    assert.equal(digest,"04fb169b5a686743702e0eeffaf2eae65ab33b7c8e6f29e06d018ec68b0c8069","Colour changes require an intentional brand decision.");
     const values=Object.fromEntries(registry.tokens.map(t=>[t.name,t.value]));
     assert.equal(values["--bg-primary"],"#0b1220");
     assert.equal(values["--accent"],"#67d3ff");

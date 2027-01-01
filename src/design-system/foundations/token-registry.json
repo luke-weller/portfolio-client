@@ -47,7 +47,7 @@
       "value": "rgba(56, 189, 248, 0.18)",
       "group": "colour",
       "label": "Accent surface",
-      "usage": "Selected controls, information and tags."
+      "usage": "Selected controls and information surfaces."
     },
     {
       "name": "--surface-subtle",
