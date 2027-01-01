@@ -44,3 +44,13 @@ Decisions:
 - Verify the end-to-end route from home to work, case study, experience, earlier career and contact in the existing Playwright projects, including keyboard navigation, direct routes, old fragments, reflow and accessibility. The first case-study tile remains visible on a 320px phone; no marketing surveys or invented human usability results are claimed.
 
 Owner approved the exact revised first-person career narrative for this design pass. The home About section links directly to the five career destinations; the detail pages retain brief introductions and meaningful story headings. Earlier Career places the story before the complete historic list. Contextual inline links use structured text and the shared Link/Text composition, not another narrative-specific interface. The public copy contains no additional outcome metrics, client identities or confidential project details.
+
+### Experience-page role detail
+
+Expanded the work narrative while keeping the previously approved career story and compact archive cards. Public employer role descriptions informed the scope and vocabulary; they do not establish the person's historical duties or specific achievements. The additions rely on already documented responsibilities, tools and employment history, with general role context distinguished from individual contribution. No customer names, internal systems, new metrics, or unsupported project claims were added.
+
+Research references (comparable roles, not proof of individual work):
+- [Levrx software developer job description](https://levrx.com/wp-content/uploads/2024/09/Job-Description-Software-Developer-java-mid-level.pdf): full lifecycle, desktop/mobile development, integration and testing.
+- [Netcompany services](https://netcompany.com/services/) and [IT consulting perspective](https://netcompany.com/starting-out-in-it-consulting/): client requirements, integration, collaborative delivery.
+- [Flight Centre Group web design role](https://careers.fctgcareers.com/en/job/533392/web-designer-rsa): design systems, behavioural research and optimisation; contemporary comparable scope, not Luke's historical tools.
+- [Flight Centre Business Travel business development](https://careers.fctgcareers.com/en/job/533915/fcbt-business-development-manager-london-uk) and [travel consultant](https://careers.fctgcareers.com/cw/en/job/533224/travel-sales-consultant-bromley-uk): relationship-based sales, travel planning and service.

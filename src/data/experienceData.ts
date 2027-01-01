@@ -41,6 +41,14 @@ export const experienceData: readonly ExperienceEntry[] = [
         ]
       },
       {
+        "heading": "What the work involves",
+        "paragraphs": [
+          "The engineering role spans the life of a feature, from understanding what the product needs through implementation, testing and support. In healthcare, the job is not just about displaying information. The service needs reliable data and workflows behind the scenes, and the interface needs to explain what that means for the person using it.",
+          "My work spans backend services, database-backed workflows, third-party integrations and webhooks, alongside the web and mobile applications. Configurable status tracking is an example: I have to think about the events driving a process, how they are represented in software and how to communicate progress clearly.",
+          "I particularly enjoy working with Product to turn a business requirement into something practical. I want to understand the intended experience before deciding how to build it, then work through the implementation myself."
+        ]
+      },
+      {
         "heading": "The kind of engineer I want to be",
         "paragraphs": [
           [
@@ -85,6 +93,13 @@ export const experienceData: readonly ExperienceEntry[] = [
         ]
       },
       {
+        "heading": "What development consulting looked like",
+        "paragraphs": [
+          "The consulting model means delivering software within a client's existing requirements and technology, with a shared responsibility for the system rather than an isolated design. Working in international agile teams gave me experience in collaborative delivery and the need for software to make sense to the engineers maintaining it as well as to the people using it.",
+          "My remit spanned frontend and backend development. On the frontend I worked with React; on the backend I had experience with C# and .NET as well as Node.js. The wider engineering environment included AWS and Azure. It was an opportunity to see how the different layers of a production system fit together."
+        ]
+      },
+      {
         "heading": "Learning through delivery",
         "paragraphs": [
           "In London, I worked with international agile teams to deliver frontend and backend software for European clients. I had the opportunity to work with technologies including .NET, C#, React, Node.js, AWS and Azure, learning to work through requirements within the constraints of a real production system.",
@@ -119,6 +134,13 @@ export const experienceData: readonly ExperienceEntry[] = [
         ]
       },
       {
+        "heading": "Research, design and experimentation",
+        "paragraphs": [
+          "The work combined user research with practical interface design in Sketch. On mobile, the challenge was to communicate a lot of information in limited space without making an already complicated travel decision harder. The redesign needed to accommodate recurring interactions and patterns across the experience.",
+          "Atomic design gave me a way to break the interface into reusable pieces and think about how they assemble into larger journeys. Accessibility and A/B testing were also part of the work: comparing design approaches and considering how an interaction works, rather than relying on how it looks in isolation."
+        ]
+      },
+      {
         "heading": "Looking beyond individual screens",
         "paragraphs": [
           "I led mobile redesign initiatives using user research, experimentation and atomic design. The work was as much about making interactions and patterns consistent as it was about redesigning individual journeys. By treating components as reusable pieces and considering accessibility, we could build a more coherent design system.",
@@ -148,6 +170,13 @@ export const experienceData: readonly ExperienceEntry[] = [
         "paragraphs": [
           "Corporate travel was a different challenge from selling holidays. I managed relationships with small and medium-sized businesses whose annual travel spend ranged from £2,000 to £500,000. I worked with businesses to understand their needs, build suitable itineraries, generate leads and compete for new accounts.",
           "The business question was never just which flight to book. It was how to make repeated travel decisions work within an organisation's budget, requirements and the realities of its day-to-day operation. That meant listening, asking questions and balancing what the traveller needed with what the business needed."
+        ]
+      },
+      {
+        "heading": "The commercial work",
+        "paragraphs": [
+          "My role combined looking after existing business relationships with developing new ones. That involved discussing requirements with companies, shaping travel options around their needs, finding prospective customers and preparing bids for new accounts.",
+          "There is a distinction between the person using a service and the organisation buying it. A traveller might value convenience or flexibility, while the business also needs predictable costs and a service that supports its people. Account management required understanding both sides of that relationship."
         ]
       },
       {
@@ -312,6 +341,7 @@ export const earlierCareer: ExperienceEntry = {
           },
           ", where I could start turning what I understood about customers and businesses into better digital experiences."
         ],
+        "In leisure travel, I worked with customers in-store, by telephone and through digital channels, selling tailored flights and package holidays against sales targets. That was a practical introduction to the journey from initial enquiry to purchase. Earlier, at MidKent College, I supported social content, search visibility and campaigns, which gave me a different view of how customers discover an organisation.",
         "Looking back, I wouldn't swap that background for a career spent entirely in software. It's a big part of why I want to work in that space between the business, design and engineering, where I can help understand the problem and build the answer."
       ]
     }
