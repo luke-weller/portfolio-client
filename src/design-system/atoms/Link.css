@@ -1,6 +1,7 @@
 .app-link {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
+  min-height: var(--target-size);
   gap: 0.35rem;
   color: var(--text-primary);
   text-decoration: none;
@@ -26,3 +27,5 @@
 .app-link--internal:focus-visible .app-link__arrow {
   transform: translateX(3px);
 }
+
+.ds-inline-link { text-decoration:underline; text-underline-offset:.18em; text-decoration-thickness: .08em; }

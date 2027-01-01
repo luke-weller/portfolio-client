@@ -53,3 +53,37 @@ test("no orphaned TypeScript source modules",()=>{
   walk("src/index.tsx");
   assert.deepEqual(tsFiles.filter(f=>!visited.has(f)),[]);
 });
+
+test("lower atomic layers do not depend on portfolio-specific content",()=>{
+  for(const layer of ["atoms","molecules","organisms","templates"]){
+    for(const file of list(path.join(root,layer)).filter(f=>f.endsWith(".tsx"))){
+      const content=fs.readFileSync(file,"utf8");
+      for(const m of content.matchAll(/from\s+["']([^"']+)["']/g)){
+        if(m[1].startsWith(".")){
+          const target=path.normalize(path.join(path.dirname(file),m[1]));
+          assert.ok(!target.startsWith("src/data/"),file+" imports business content");
+        }
+      }
+    }
+  }
+});
+test("critical foreground and control border pairs meet contrast targets",()=>{
+  const {tokens}=JSON.parse(fs.readFileSync(root+"/foundations/token-registry.json","utf8"));
+  const values=Object.fromEntries(tokens.map(x=>[x.name,x.value]));
+  const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+  const lum=v=>v.map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4).reduce((a,n,i)=>a+n*[.2126,.7152,.0722][i],0);
+  const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+  const canvas=rgb(values["--bg-primary"]),hoverRaw=values["--surface-hover"].match(/[\d.]+/g).map(Number);
+  const hover=canvas.map((v,i)=>(hoverRaw[i]/255)*hoverRaw[3]+v*(1-hoverRaw[3]));
+  for(const key of ["--text-primary","--text-secondary","--text-muted","--accent","--status-success","--status-warning","--status-error"]){
+    assert.ok(contrast(rgb(values[key]),canvas)>=4.5,key+" on canvas");
+    assert.ok(contrast(rgb(values[key]),hover)>=4.5,key+" on hover");
+  }
+  assert.ok(contrast(rgb(values["--control-border"]),canvas)>=3);
+  assert.ok(contrast(rgb(values["--control-border"]),hover)>=3);
+});
+test("style guide consumes the authoritative token registry",()=>{
+  const source=fs.readFileSync(root+"/pages/DesignSystemPage.tsx","utf8");
+  assert.match(source,/import registry from ["']\.\.\/foundations\/token-registry\.json["']/);
+  assert.match(source,/registry\.tokens\.filter/);
+});

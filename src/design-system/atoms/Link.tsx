@@ -9,7 +9,7 @@ type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
 };
 export default function Link({href,kind="auto",className="",showArrow=true,variant="text",children,...props}: Readonly<LinkProps>) {
   const external=kind==="external" || (kind==="auto" && /^(https?:)?\/\//.test(href));
-  const styled=variant==="text" ? `app-link app-link--${external?"external":"internal"}` : variant==="primary" || variant==="secondary" ? `ds-button ds-button--${variant}` : "";
+  const styled=variant==="text" ? `app-link app-link--${external?"external":"internal"}` : variant==="primary" || variant==="secondary" ? `ds-button ds-button--${variant}` : variant==="inline" ? "ds-inline-link" : "";
   return <a {...props} href={href} className={`${styled} ${className}`.trim()} target={external?"_blank":undefined} rel={external?"noreferrer":undefined}>
     {variant==="text" ? <span>{children}</span> : children}
     {showArrow && <span className="app-link__arrow" aria-hidden="true">{external?"↗":"→"}</span>}

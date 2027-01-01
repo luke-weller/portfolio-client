@@ -10,12 +10,12 @@ body,
 #root {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
   min-height: 100%;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--sticky-nav-offset, 0px);
 }
 
 body {
@@ -47,8 +47,7 @@ a:focus-visible {
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: var(--font-mono);
 }
 
 

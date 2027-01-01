@@ -1,3 +1,4 @@
+/* Generated from token-registry.json. Edit the registry, not this file. */
 :root {
   color-scheme: dark;
   color-scheme: only dark;
@@ -14,7 +15,6 @@
   --cursor-y: 50vh;
   --spotlight-size: 760px;
   --spotlight-opacity: 0;
-  /* Shared semantic foundations; preserve the authored dark palette. */
   --surface-subtle: rgba(39, 52, 74, .25);
   --border-subtle: rgba(148, 163, 184, .16);
   --border-strong: rgba(148, 163, 184, .35);
@@ -66,7 +66,10 @@
   --left-ratio: .46;
   --content-width: 760px;
   --archive-width: 1100px;
+  --control-border: #61748d;
+  --font-mono: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
 }
-
 
 @media (max-width:1200px) { :root { --layout-pad-x: var(--space-12); --layout-pad-y: var(--space-8); --layout-gap: var(--space-6); } }

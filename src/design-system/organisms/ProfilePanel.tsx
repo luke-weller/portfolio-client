@@ -1,58 +1,19 @@
-import { type MouseEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type MouseEvent, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type {
   NavSection,
-  PortfolioSectionId,
   SocialLink,
 } from "../../types/portfolio";
 import "./ProfilePanel.css";
-import {Heading,Text,Button} from "../atoms/Primitives";
+import {Heading,Text} from "../atoms/Primitives";
 import Link from "../atoms/Link";
-import {Actions} from "../molecules/Compositions";
-import { showPreviewExamples, visibleCaseStudies } from "../../data/caseStudies";
 
-const navSections: readonly NavSection[] = [
-  ...(visibleCaseStudies.length ? [{ id: "work" as const, label: "Selected Work" }] : []),
-  { id: "about", label: "About" },
-  { id: "experience", label: "Work Experience" },
-];
-
-function isNavSectionId(value: string): value is PortfolioSectionId {
-  return navSections.some((section) => section.id === value);
-}
-
-const socialLinks = [
-  {
-    platform: "linkedin",
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/wellerluke/",
-    icon: (
-      <svg viewBox="0 0 16 16" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146z"
-        />
-        <path
-          style={{ fill: "var(--bg-primary)" }}
-          d="M4.943 6.194H2.542V14h2.4V6.194zm.157-2.413c0-.807-.605-1.462-1.358-1.462S2.385 2.974 2.385 3.78c0 .806.605 1.461 1.357 1.461S5.1 4.587 5.1 3.78zM13.615 9.507c0-2.344-1.25-3.434-2.92-3.434a2.53 2.53 0 0 0-2.306 1.27h-.032V6.194H5.96c.031.761 0 7.806 0 7.806h2.4V9.64c0-.233.017-.466.086-.632.188-.465.617-.947 1.338-.947.944 0 1.322.715 1.322 1.763V14h2.4V9.507z"
-        />
-      </svg>
-    ),
-  },
-  {
-    platform: "github",
-    name: "GitHub",
-    href: "https://github.com/luke-weller",
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.1c-3.34.73-4.04-1.42-4.04-1.42-.54-1.37-1.33-1.74-1.33-1.74-1.08-.74.08-.72.08-.72 1.2.08 1.82 1.23 1.82 1.23 1.05 1.81 2.76 1.29 3.43.99.11-.77.41-1.29.74-1.58-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.16 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.64.25 2.86.12 3.16.77.84 1.24 1.9 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.42.37.8 1.1.8 2.22v3.28c0 .32.22.69.82.58A12 12 0 0 0 12 .5z" />
-      </svg>
-    ),
-  },
-] as const satisfies readonly SocialLink[];
-
-function ProfilePanel() {
+export type ProfilePanelProps = {
+  name:string; title:string; summary:string; sections:readonly NavSection[];
+  actions?:ReactNode; socialLinks:readonly SocialLink[]; footer?:ReactNode;
+};
+function ProfilePanel({name,title,summary,sections:navSections,actions,socialLinks,footer}:ProfilePanelProps) {
   const [activeSection, setActiveSection] =
-    useState<PortfolioSectionId>(navSections[0]?.id ?? "about");
+    useState<string>(navSections[0]?.id ?? "");
   const [isMobileNavPinned, setIsMobileNavPinned] = useState(false);
   const navSentinelRef = useRef<HTMLDivElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
@@ -97,11 +58,11 @@ function ProfilePanel() {
         ? navRef.current?.getBoundingClientRect().height ?? 0
         : 0;
       const marker = globalThis.scrollY + Math.max(140, navHeight + 40);
-      let nextActive: PortfolioSectionId = navSections[0]?.id ?? "about";
+      let nextActive = navSections[0]?.id ?? "";
 
       for (const section of sections) {
         const top = section.getBoundingClientRect().top + globalThis.scrollY;
-        if (top <= marker && isNavSectionId(section.id)) {
+        if (top <= marker && navSections.some(item=>item.id===section.id)) {
           nextActive = section.id;
         } else {
           break;
@@ -119,7 +80,7 @@ function ProfilePanel() {
       globalThis.removeEventListener("scroll", syncActiveSection);
       globalThis.removeEventListener("resize", syncActiveSection);
     };
-  }, []);
+  }, [navSections]);
 
   useEffect(() => {
     const getPinOffset = () => {
@@ -140,7 +101,8 @@ function ProfilePanel() {
         return;
       }
 
-      const shouldPin = sentinel.getBoundingClientRect().top <= getPinOffset();
+      const navHeight=navRef.current?.getBoundingClientRect().height ?? 0;
+      const shouldPin = navHeight < window.innerHeight * .4 && sentinel.getBoundingClientRect().top <= getPinOffset();
       setIsMobileNavPinned((current) =>
         current === shouldPin ? current : shouldPin,
       );
@@ -156,9 +118,40 @@ function ProfilePanel() {
     };
   }, []);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    const updateInset = () => {
+      const nav = navRef.current;
+      if (!nav || !isMobileNavPinned || window.innerWidth > 1024) {
+        root.style.removeProperty("--sticky-nav-offset");
+        return;
+      }
+      root.style.setProperty("--sticky-nav-offset", Math.ceil(nav.getBoundingClientRect().bottom + 8) + "px");
+    };
+    const focusVisible = (event:FocusEvent) => {
+      const nav=navRef.current, target=event.target;
+      if (!nav || !isMobileNavPinned || !(target instanceof HTMLElement) || nav.contains(target)) return;
+      if (target.getBoundingClientRect().top < nav.getBoundingClientRect().bottom + 4) {
+        target.scrollIntoView({block:"center",inline:"nearest",behavior:"auto"});
+      }
+    };
+    updateInset();
+    const focused=document.activeElement;
+    if(isMobileNavPinned&&focused instanceof HTMLElement&&focused.closest(".right-pane")&&focused.getBoundingClientRect().top<(navRef.current?.getBoundingClientRect().bottom??0)){
+      focused.scrollIntoView({block:"center",behavior:"auto"});
+    }
+    window.addEventListener("resize",updateInset);
+    document.addEventListener("focusin",focusVisible);
+    return ()=>{
+      root.style.removeProperty("--sticky-nav-offset");
+      window.removeEventListener("resize",updateInset);
+      document.removeEventListener("focusin",focusVisible);
+    };
+  },[isMobileNavPinned]);
+
   const handleNavClick = (
     event: MouseEvent<HTMLAnchorElement>,
-    sectionId: PortfolioSectionId,
+    sectionId: string,
   ) => {
     event.preventDefault();
     setActiveSection(sectionId);
@@ -169,11 +162,12 @@ function ProfilePanel() {
     }
 
     const reducedMotion = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    section.focus({preventScroll:true});
     section.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
     globalThis.history.replaceState(
       null,
       "",
-      `${globalThis.location.pathname}${globalThis.location.search}`,
+      `${globalThis.location.pathname}${globalThis.location.search}#${sectionId}`,
     );
   };
 
@@ -181,20 +175,11 @@ function ProfilePanel() {
     <aside className="left-pane">
       <div className="left-pane__content">
         <Heading level={1} variant="title" className="left-pane__name">
-          <span className="left-pane__name-text">Luke Weller</span>
+          <span className="left-pane__name-text">{name}</span>
         </Heading>
-        <Heading level={2} className="left-pane__title">Product-minded Software Engineer</Heading>
-        <Text className="left-pane__summary">
-          I turn complex business problems into intuitive, reliable software, bringing together product thinking, UX design and AI-assisted full-stack development.
-        </Text>
-
-        <Actions className="left-pane__actions">
-          <Link variant="primary" href="https://www.linkedin.com/in/wellerluke/">Connect on LinkedIn</Link>
-          {showPreviewExamples && <>
-            <Button disabled aria-describedby="resume-preview-note">Download résumé</Button>
-            <Text variant="meta" id="resume-preview-note" className="left-pane__action-note">Preview only · résumé awaiting approval</Text>
-          </>}
-        </Actions>
+        <Heading level={2} className="left-pane__title">{title}</Heading>
+        <Text className="left-pane__summary">{summary}</Text>
+        {actions}
         <div className="left-pane__nav-sentinel" ref={navSentinelRef} aria-hidden="true" />
         <div
           className={`left-pane__nav-overlay${isMobileNavPinned ? " left-pane__nav-overlay--active" : ""}`}
@@ -240,7 +225,7 @@ function ProfilePanel() {
             </li>
           ))}
         </ul>
-        <Link href="/design-system">Design library</Link>
+        {footer}
       </div>
     </aside>
   );

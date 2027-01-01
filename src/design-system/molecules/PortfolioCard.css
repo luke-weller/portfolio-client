@@ -63,7 +63,8 @@
 .portfolio-card__title-tail {
   display: inline-flex;
   align-items: baseline;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap:anywhere;
 }
 
 .portfolio-card__location {

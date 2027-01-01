@@ -28,3 +28,10 @@ Dependency direction: foundations → atoms → molecules → organisms → temp
 
 ## Acceptance and adoption
 Home cards, archive links, case-study detail, experience detail, diagrams, filters and step controls use the same atoms/molecules/organisms/templates. The public /design-system route demonstrates those actual imports. Automated checks prohibit orphaned TypeScript source modules, reversed layer imports and bypassing shared controls. TypeScript rejects unused locals and parameters. No new package, paid provider or separate framework. This refactor provides a package-ready boundary; cross-repository package adoption is a separate integration decision.
+
+## Hardening pass and continuous verification
+The token registry is the authoritative data source for generated CSS and the public style guide. Update the registry and run yarn tokens:generate; CI rejects stale generated CSS. Colour roles explicitly separate decorative borders from control-identifying boundaries, and component usage guidance appears beside the live examples. The page-level profile data is passed into a generic navigation/profile organism.
+
+The existing required Checks job runs the token-drift and architecture checks, strict TypeScript, immutable build, then desktop/small-phone Chromium and mobile WebKit browser tests. Browser assertions cover reflow, text enlargement, focus, navigation, role and synthetic case-study routes, style-guide interactions and automated accessibility. Automated WCAG checks complement rather than replace human/assistive-technology testing.
+
+Visual references are stored only after a reviewed capture from the pinned runner/browser. Missing or changed references fail CI; no CI job auto-accepts screenshots. Failure evidence is retained for three days. Browser tests run against a local built site and a synthetic production-shaped hostname; no real production requests, powered services, secrets, schedules, paid runners or permission changes.

@@ -1,5 +1,5 @@
 /* Shared atoms and compositional patterns. Page CSS lays out instances only. */
-:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 3px; }
+:focus-visible { outline: var(--focus-ring-width) solid var(--focus-color); outline-offset: var(--focus-ring-offset); }
 .ds-heading { margin: 0; color: var(--text-primary); }
 .ds-heading--title { font-size: var(--type-title); line-height: var(--line-tight); }
 .ds-heading--section { font-size: var(--type-section); line-height: 1.4; }
@@ -7,7 +7,7 @@
 .ds-text { color: var(--text-secondary); line-height: var(--line-copy); margin: 0; }
 .ds-text--meta { color: var(--text-muted); font-size: var(--type-sm); }
 .ds-text--lead { font-size: var(--type-lead); }
-.ds-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--target-size); padding: var(--space-2) var(--space-4); background: transparent; color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font: inherit; font-size: var(--type-sm); font-weight: 600; text-decoration: none; cursor: pointer; }
+.ds-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--target-size); padding: var(--space-2) var(--space-4); background: transparent; color: var(--text-primary); border: 1px solid var(--control-border); border-radius: var(--radius-sm); font: inherit; font-size: var(--type-sm); font-weight: 600; text-decoration: none; cursor: pointer; }
 .ds-button--primary { background: var(--accent); border-color: var(--accent); color: var(--bg-primary); }
 .ds-button:hover:not(:disabled), .ds-button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .ds-button--primary:hover:not(:disabled), .ds-button--primary:focus-visible { background: var(--text-primary); color: var(--bg-primary); }
@@ -72,3 +72,16 @@
 .ds-archive > .ds-mobile-cards + .ds-section {
   margin-top: var(--space-6);
 }
+
+.ds-section-index { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2) var(--space-4); padding:var(--space-3) 0; border-bottom:1px solid var(--surface-border); margin-bottom:var(--space-6); }
+.ds-section-index a { min-height:var(--target-size); align-items:center; }
+.ds-token-name { font-family:var(--font-mono); overflow-wrap:anywhere; }
+.ds-token-table { overflow-wrap:anywhere; }
+
+/* Narrow layouts and text enlargement must reflow, not hide overflow. */
+.ds-heading, .ds-text, .ds-notice, .ds-token-name { overflow-wrap:anywhere; }
+.ds-archive, .ds-detail, .ds-panel, .ds-table-wrap, .ds-actions, .ds-swatch-grid, .ds-spacing-grid { min-width:0; max-width:100%; }
+.ds-swatch-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)); }
+.ds-spacing-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr)); }
+.ds-button { white-space:normal; overflow-wrap:anywhere; max-width:100%; }
+.ds-section-index a { overflow-wrap:anywhere; }

@@ -1,0 +1,132 @@
+import {test,expect,type Page} from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import fs from "node:fs";
+import path from "node:path";
+
+const detail="/experience/levrx-full-stack-engineer";
+const sample="/work/example-order-status";
+const pageRoutes=["/","/experience",detail,"/work",sample,"/design-system"];
+const noPageOverflow=async(page:Page)=>{
+  const widths=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:window.innerWidth}));
+  expect(widths.scroll).toBeLessThanOrEqual(widths.viewport+1);
+};
+
+test("home → role → archive, with a recoverable unknown role",async({page})=>{
+  await page.goto("/");
+  await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
+  await page.getByRole("link",{name:/Full Stack Engineer · Levrx Technology Inc/}).click();
+  await expect(page).toHaveURL(new RegExp(detail+"$"));
+  await expect(page.getByRole("heading",{name:"Full Stack Engineer",exact:true})).toBeVisible();
+  await expect(page.getByRole("link",{name:/Visit Levrx/})).toBeVisible();
+  await page.getByRole("link",{name:"All experience",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Experience Archive"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Education"})).toBeVisible();
+  await page.goto("/experience/unknown-role");
+  await expect(page.getByRole("heading",{name:"Experience not found"})).toBeVisible();
+});
+
+test("all 18 experience routes render from archive data",async({page},testInfo)=>{
+  await page.goto("/experience");
+  const hrefs=await page.locator("tbody a[href^='/experience/']").evaluateAll(els=>els.map(el=>el.getAttribute("href")!));
+  expect(hrefs).toHaveLength(18);
+  expect(new Set(hrefs).size).toBe(18);
+  const routes=testInfo.project.name==="chromium-desktop"?hrefs:hrefs.slice(0,3);
+  for(const href of routes){
+    await page.goto(href);
+    await expect(page.getByRole("heading",{level:1})).not.toHaveText("Experience not found");
+    await expect(page.getByRole("heading",{name:"Overview"})).toBeVisible();
+    await noPageOverflow(page);
+  }
+});
+
+test("case study walkthrough, reset and disabled boundary states",async({page})=>{
+  await page.goto(sample);
+  await expect(page.getByText("Fictional example · editorial preview")).toBeVisible();
+  const next=page.getByRole("button",{name:"Next",exact:true});
+  const back=page.getByRole("button",{name:"Back",exact:true});
+  await expect(back).toBeDisabled();
+  const figure=page.getByRole("img",{name:/Fictional order received/});
+  await figure.scrollIntoViewIfNeeded();
+  await expect.poll(()=>figure.evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);
+  for(let index=2;index<=4;index++){await next.click();await expect(page.getByText("Step "+index+" of 4",{exact:true})).toBeVisible();}
+  await expect(next).toBeDisabled();
+  await page.getByRole("button",{name:"Reset",exact:true}).click();
+  await expect(back).toBeDisabled();
+  await expect(page.getByText("Step 1 of 4",{exact:true})).toBeVisible();
+});
+
+test("style guide navigates and changes real component state",async({page})=>{
+  await page.goto("/design-system");
+  await expect(page.getByRole("heading",{name:"Design library",exact:true})).toBeVisible();
+  await page.getByRole("navigation",{name:"On this page"}).getByRole("link",{name:"Atoms",exact:true}).click();
+  await expect(page).toHaveURL(/#atoms$/);
+  await page.getByRole("button",{name:"Primary action",exact:true}).click();
+  await expect(page.getByText("Sample interaction: Primary action selected")).toBeVisible();
+  await expect(page.getByRole("button",{name:"Loading…"})).toBeDisabled();
+  await page.getByRole("button",{name:"Professional",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Professional",exact:true})).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByText("Selected filter: Professional")).toBeVisible();
+});
+
+test("reflow across all page types and at 200% text size",async({page})=>{
+  for(const route of pageRoutes){
+    await page.goto(route);
+    await expect(page.getByRole("heading",{level:1})).toBeVisible();
+    await noPageOverflow(page);
+  }
+  // Enlarged text, not claimed as a physical-device browser-zoom test.
+  for(const route of ["/",detail,"/design-system"]){
+    await page.goto(route);
+    await page.addStyleTag({content:"html { font-size: 200% !important; }"});
+    await noPageOverflow(page);
+  }
+});
+
+test("keyboard navigation and focus remain visible beside pinned navigation",async({page})=>{
+  await page.goto("/");
+  const nav=page.getByRole("navigation",{name:"Section navigation"});
+  await nav.getByRole("link",{name:"Work Experience",exact:true}).focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#experience$/);
+  await expect(page.locator("#experience")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link",{name:/Full Stack Engineer · Levrx/})).toBeFocused();
+  const visible=await page.evaluate(()=>{
+    const target=document.activeElement as HTMLElement,sticky=document.querySelector(".left-pane__nav--pinned");
+    const top=target.getBoundingClientRect().top;
+    return !sticky||top>=sticky.getBoundingClientRect().bottom-1;
+  });
+  expect(visible).toBeTruthy();
+});
+
+test("automated WCAG A/AA accessibility checks across actual routes",async({page})=>{
+  test.setTimeout(90_000);
+  for(const route of pageRoutes){
+    await page.goto(route);
+    await expect(page.getByRole("heading",{level:1})).toBeVisible();
+    const results=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze();
+    expect(results.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),route).toEqual([]);
+  }
+});
+
+test("production-shaped hostname hides fictional work but retains public style guide",async({page})=>{
+  // Serve exact built assets in a reserved, synthetic hostname. No live
+  // domain requests, credentials, or production writes.
+  const root=path.resolve("build");
+  const mime:Record<string,string>={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".svg":"image/svg+xml"};
+  await page.route("http://portfolio-production.invalid/**",async route=>{
+    const pathname=new URL(route.request().url()).pathname;
+    let file=path.resolve(root,"."+pathname);
+    if(file!==root&&!file.startsWith(root+path.sep))return route.abort();
+    if(!fs.existsSync(file)||!fs.statSync(file).isFile())file=path.join(root,"index.html");
+    await route.fulfill({path:file,contentType:mime[path.extname(file)]??"application/octet-stream"});
+  });
+  await page.goto("http://portfolio-production.invalid/");
+  await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
+  await expect(page.getByText("Fictional example",{exact:true})).toHaveCount(0);
+  await expect(page.getByRole("link",{name:"Design library",exact:true})).toBeVisible();
+  await page.goto("http://portfolio-production.invalid/design-system");
+  await expect(page.getByRole("heading",{name:"Design library",exact:true})).toBeVisible();
+  await page.goto("http://portfolio-production.invalid/work/example-order-status");
+  await expect(page.getByRole("heading",{name:"Case study not found"})).toBeVisible();
+});

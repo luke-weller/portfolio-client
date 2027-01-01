@@ -423,3 +423,4 @@
 
 .left-pane__actions { margin-top: var(--space-1); }
 .left-pane__action-note { width:100%; font-size:var(--type-xs); }
+.left-pane__social-link { min-width: var(--target-size); min-height: var(--target-size); justify-content:center; align-items:center; }
