@@ -9,7 +9,7 @@ import {visibleCaseStudies} from "./data/caseStudies";
 
 const navigationLinks=[
   {href:"/",label:"Home"},
-  ...(visibleCaseStudies.length?[{href:"/work",label:"Work"}]:[]),
+  ...(visibleCaseStudies.length?[{href:"/work",label:"Projects"}]:[]),
   {href:"/experience",label:"Experience"},
   {href:"/about",label:"About"}
 ];

@@ -8,18 +8,18 @@ export function WorkArchive() {
   const [category,setCategory]=useState<typeof categories[number]>("All");
   const showFilters=visibleCaseStudies.length>=6;
   const studies=filterCaseStudies(visibleCaseStudies,showFilters?category:"All");
-  return <ArchiveTemplate title="Selected Work" intro="Case studies from my professional and personal work.">
-    {showFilters&&<FilterGroup label="Filter selected work" values={categories} value={category} onChange={setCategory}/>}
+  return <ArchiveTemplate title="My projects" intro="Case studies from my professional and personal work.">
+    {showFilters&&<FilterGroup label="Filter projects" values={categories} value={category} onChange={setCategory}/>}
     {studies.length?<CardList items={studies.map(studyCard)} headingLevel={2}/>:<Text role="status">No case studies to display yet.</Text>}
   </ArchiveTemplate>;
 }
 
 export function CaseStudyDetail({slug}:{slug:string}) {
   const study=findCaseStudy(slug);
-  if(!study)return <DetailTemplate title="Case study not found" intro="The requested work is not available."><Link href="/work">Browse selected work</Link></DetailTemplate>;
+  if(!study)return <DetailTemplate title="Case study not found" intro="The requested work is not available."><Link href="/work">Browse projects</Link></DetailTemplate>;
 
   const meta=study.status==="Illustrative"?"Fictional example":`${study.category} · ${study.status}`;
-  return <DetailTemplate back={{href:"/work",label:"← Selected work"}} title={study.title} meta={meta} intro={study.summary}>
+  return <DetailTemplate back={{href:"/work",label:"← Projects"}} title={study.title} meta={meta} intro={study.summary}>
     {study.sections.map((section,index) => <ArticleSection key={index} id={`section-${index}`} content={{
       ...section,
       images:(section.images??[]).filter(image=>isSafeImagePath(image.src)&&image.alt.trim())
