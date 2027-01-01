@@ -47,35 +47,14 @@
       "value": "rgba(56, 189, 248, 0.18)",
       "group": "colour",
       "label": "Accent surface",
-      "usage": "Selected controls and information surfaces."
+      "usage": "Selected filter controls."
     },
     {
       "name": "--surface-subtle",
       "value": "rgba(39, 52, 74, .25)",
       "group": "colour",
       "label": "Surface",
-      "usage": "Cards, neutral feedback and inactive control surfaces."
-    },
-    {
-      "name": "--status-success",
-      "value": "#83d5ae",
-      "group": "colour",
-      "label": "Success",
-      "usage": "Positive status with a text label."
-    },
-    {
-      "name": "--status-warning",
-      "value": "#ffcf91",
-      "group": "colour",
-      "label": "Warning",
-      "usage": "Attention status with a text label."
-    },
-    {
-      "name": "--status-error",
-      "value": "#ffaaaa",
-      "group": "colour",
-      "label": "Error",
-      "usage": "Error status with a text label."
+      "usage": "Neutral records, tags and inactive controls."
     },
     {
       "name": "--focus-color",
@@ -114,7 +93,7 @@
     },
     {
       "name": "--type-section",
-      "value": "1.5rem",
+      "value": "1.625rem",
       "group": "typography",
       "label": "Section heading",
       "usage": "Section-level headings."
@@ -271,7 +250,7 @@
       "value": "#61748d",
       "group": "colour",
       "label": "Control boundary",
-      "usage": "Visible boundaries for form inputs and secondary controls."
+      "usage": "Visible boundaries for buttons, link controls and token samples."
     },
     {
       "name": "--font-mono",

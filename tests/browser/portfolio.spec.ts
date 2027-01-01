@@ -84,6 +84,7 @@ test("case study walkthrough, reset and disabled boundary states",async({page})=
   await page.getByRole("button",{name:"Reset",exact:true}).click();
   await expect(back).toBeDisabled();
   await expect(page.getByText("Step 1 of 4",{exact:true})).toBeVisible();
+  await expect(page.locator("[aria-live=polite]").filter({hasText:"Step 1 of 4"})).toBeVisible();
 });
 
 test("style guide navigates and changes real component state",async({page})=>{
@@ -93,7 +94,8 @@ test("style guide navigates and changes real component state",async({page})=>{
   await expect(page).toHaveURL(/\/design-system\/atoms$/);
   await page.getByRole("button",{name:"Primary action",exact:true}).click();
   await expect(page.getByText("Sample interaction: Primary action selected")).toBeVisible();
-  await expect(page.getByRole("button",{name:"Loading…"})).toBeDisabled();
+  await expect(page.getByRole("button",{name:"Unavailable"})).toBeDisabled();
+  await expect(page.getByRole("button",{name:"Disabled primary"})).toBeDisabled();
   await page.getByRole("link",{name:"All library sections",exact:true}).click();
   await page.getByRole("link",{name:/Molecules/}).click();
   await page.getByRole("button",{name:"Professional",exact:true}).click();
@@ -135,12 +137,14 @@ test("whole visitor journey uses visible navigation, keyboard and direct links",
   await expect(page.getByRole("heading",{name:"Experience",exact:true})).toBeVisible();
   await nav.getByRole("link",{name:"About",exact:true}).click();
   await expect(page).toHaveURL(/#about$/);
-  await expect(page.locator("#about")).toBeFocused();
+  await expect(page.locator("#about-heading")).toBeFocused();
+  expect(await page.locator("#about").evaluate(el=>getComputedStyle(el).outlineStyle)).toBe("none");
+  expect(await page.locator("#about-heading").evaluate(el=>getComputedStyle(el).outlineStyle)).toBe("none");
   await expect(nav.getByRole("link",{name:"About",exact:true})).toHaveAttribute("aria-current","location");
   expect(await nav.evaluate(el=>getComputedStyle(el).position)).not.toBe("fixed");
   for(const fragment of ["work","experience"]){
     await page.goto("/#"+fragment);
-    await expect(page.locator("#"+fragment)).toBeFocused();
+    await expect(page.locator("#"+fragment+"-heading")).toBeFocused();
   }
   await nav.getByRole("link",{name:"Home",exact:true}).click();
   await expect(page).toHaveURL(/\/$/);
@@ -169,12 +173,13 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     await expect(page.getByRole("button",{name:"Download résumé"})).toHaveCount(0);
     const work=page.locator("#work .card-list");
     const columns=await work.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
+    expect(columns).toBe(1);
+    const recordColumns=await work.locator(".portfolio-card").first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
+    expect(recordColumns).toBe(width>=900?2:1);
     if(width<=390){
-      expect(columns).toBe(1);
       expect(await page.locator("#work-heading").evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(490);
       expect(await page.locator("#work .portfolio-card").first().evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(620);
     }
-    if(width>=1365)expect(columns).toBe(3);
     expect(await page.locator("#work-heading").evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(900);
     await noPageOverflow(page);
     await page.goto("/experience");
@@ -223,57 +228,6 @@ test("production-shaped hostname hides fictional work but retains public style g
   await expect(page.getByRole("heading",{name:"Case study not found"})).toBeVisible();
 });
 
-test("shared field states, accessible validation, save, failure and recovery",async({page})=>{
-  await page.goto("/design-system/molecules");
-  const states=page.locator("#fields");
-  const error=states.getByRole("textbox",{name:"Required field with error"});
-  await expect(error).toHaveAttribute("aria-invalid","true");
-  await expect(error).toHaveAccessibleDescription(/Enter a title/);
-  const warning=states.getByRole("textbox",{name:"Warning field"});
-  await expect(warning).not.toHaveAttribute("aria-invalid","true");
-  await expect(warning).toHaveAccessibleDescription(/Review the wording/);
-  await expect(states.getByRole("textbox",{name:"Read-only field"})).toHaveAttribute("readonly","");
-  await expect(states.getByRole("textbox",{name:"Disabled field"})).toBeDisabled();
-  const category=states.getByRole("combobox",{name:"Category"});
-  await category.selectOption("professional");
-  await expect(category).toHaveValue("professional");
-  await page.goto("/design-system/organisms#form-workflow");
-  const form=page.getByRole("form",{name:"Example project form"});
-  const title=form.getByRole("textbox",{name:"Project title (required)"});
-  await form.getByRole("button",{name:"Save example"}).click();
-  await expect(title).toHaveAttribute("aria-invalid","true");
-  await expect(title).toBeFocused();
-  await title.fill("Example project");
-  await expect(title).not.toHaveAttribute("aria-invalid","true");
-  await form.getByRole("radio",{name:"Professional"}).check();
-  await expect(form.getByRole("radio",{name:"Personal"})).not.toBeChecked();
-  await form.getByRole("textbox",{name:"Notes"}).fill("Keep my text");
-  await form.getByRole("checkbox",{name:"Simulate a save error"}).check();
-  await form.getByRole("button",{name:"Save example"}).click();
-  await expect(form.getByRole("button",{name:"Saving…"})).toBeDisabled();
-  await expect(form.getByRole("button",{name:"Saving…"})).toHaveAttribute("aria-busy","true");
-  await expect(form.locator("[aria-live=polite][aria-atomic=true]")).toContainText("The simulated save failed");
-  await expect(form.getByText(/The simulated save failed/)).toBeVisible();
-  await expect(title).toHaveValue("Example project");
-  await expect(form.getByRole("textbox",{name:"Notes"})).toHaveValue("Keep my text");
-  await form.getByRole("checkbox",{name:"Simulate a save error"}).uncheck();
-  await form.getByRole("button",{name:"Save example"}).click();
-  await expect(form.locator("[aria-live=polite][aria-atomic=true]")).toContainText("Example saved locally");
-  await expect(form.getByText(/Example saved locally/)).toBeVisible();
-  await form.getByRole("button",{name:"Reset example"}).click();
-  await expect(title).toHaveValue("");
-  await expect(form.getByRole("radio",{name:"Personal"})).toBeChecked();
-  await expect(form.getByText(/Example saved locally/)).toHaveCount(0);
-  await page.goto("/design-system/atoms");
-  const actions=page.locator("#atoms");
-  const toggle=actions.getByRole("button",{name:"Toggle selection"});
-  await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-pressed","true");
-  await expect(actions.getByRole("button",{name:"Disabled primary"})).toBeDisabled();
-  await noPageOverflow(page);
-});
-
-
 test("mobile-friendly library directory, chapter routes and backwards-compatible deep links",async({page})=>{
   test.setTimeout(75_000);
   await page.goto("/design-system");
@@ -299,10 +253,8 @@ test("mobile-friendly library directory, chapter routes and backwards-compatible
   }
   await page.goto("/design-system#states");
   await expect(page.getByRole("heading",{name:"Molecules",exact:true})).toBeVisible();
-  await expect(page).toHaveURL(/\/design-system\/molecules#fields$/);
-  await expect(page.getByRole("heading",{name:"Fields and choices"})).toBeVisible();
-  await page.getByRole("link",{name:"See the complete form workflow"}).click();
-  await expect(page.getByRole("heading",{name:"Form workflow",exact:true})).toBeVisible();
+  await expect(page).toHaveURL(/\/design-system\/molecules#record-states$/);
+  await expect(page.getByRole("heading",{name:"Record states",exact:true})).toBeVisible();
   await page.goto("/design-system/colours");
   await page.getByText("All supporting surface and border tokens",{exact:true}).click();
   await expect(page.getByText("Interactive surface",{exact:true})).toBeVisible();
@@ -321,7 +273,7 @@ test("card title is a matching link and the whole record is clickable",async({pa
 });
 
 
-test("keyboard can bypass repeated navigation; landmarks and native control names remain accessible",async({page})=>{
+test("keyboard can bypass repeated navigation; landmarks and actual button states remain accessible",async({page})=>{
   await page.goto("/");
   await page.keyboard.press("Tab");
   const skip=page.getByRole("link",{name:"Skip to main content",exact:true});
@@ -330,8 +282,38 @@ test("keyboard can bypass repeated navigation; landmarks and native control name
   await expect(page.getByRole("main")).toBeFocused();
   await expect(page.getByRole("navigation",{name:"Portfolio navigation"})).toHaveCount(1);
   await page.goto("/design-system/atoms");
-  await expect(page.getByRole("textbox",{name:"Text input",exact:true})).toHaveValue("Example text");
-  await expect(page.getByRole("textbox",{name:"Disabled input",exact:true})).toBeDisabled();
-  await expect(page.getByRole("checkbox",{name:"Native checkbox",exact:true})).toBeChecked();
-  await expect(page.getByRole("radio",{name:"Native radio",exact:true})).toBeChecked();
+  await expect(page.getByRole("button",{name:"Primary action",exact:true})).toBeEnabled();
+  await expect(page.getByRole("button",{name:"Disabled primary",exact:true})).toBeDisabled();
+  for(const route of libraryRoutes){
+    await page.goto(route);
+    await expect(page.locator("main form, main input, main textarea, main select")).toHaveCount(0);
+  }
+});
+
+
+test("work and experience use one record pattern, with single separators and a single persistent keyboard focus ring",async({page})=>{
+  await page.goto("/");
+  for(const section of ["work","experience"]){
+    const list=page.locator("#"+section+" .card-list");
+    await expect(list).toBeVisible();
+    const borders=await list.locator(":scope > li").evaluateAll(items=>items.map(el=>({top:getComputedStyle(el).borderTopWidth,bottom:getComputedStyle(el).borderBottomWidth})));
+    expect(borders[0]).toEqual({top:"0px",bottom:"0px"});
+    expect(borders.slice(1).every(x=>x.top==="1px"&&x.bottom==="0px")).toBeTruthy();
+  }
+  const cards=page.locator("#work .portfolio-card");
+  await cards.nth(0).getByRole("link").focus();
+  await page.keyboard.press("Tab");
+  const focused=cards.nth(1).getByRole("link");
+  await expect(focused).toBeFocused();
+  expect(await focused.evaluate(el=>getComputedStyle(el).outlineStyle)).toBe("none");
+  expect(await focused.evaluate(el=>getComputedStyle(el,"::after").outlineStyle)).toBe("solid");
+  await page.waitForTimeout(900);
+  expect(await focused.evaluate(el=>getComputedStyle(el,"::after").outlineStyle)).toBe("solid");
+  await page.goto("/#about");
+  await expect(page.locator("#about-heading")).toBeFocused();
+  expect(await page.locator("#about").evaluate(el=>getComputedStyle(el).outlineStyle)).toBe("none");
+  await page.goto("/work");
+  const first=page.locator("main > .card-list > li").first();
+  await expect(first).toBeVisible();
+  expect(await first.evaluate(el=>getComputedStyle(el).borderTopWidth)).toBe("0px");
 });

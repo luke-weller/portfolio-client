@@ -10,15 +10,12 @@
   --accent: #67d3ff;
   --accent-soft: rgba(56, 189, 248, 0.18);
   --surface-subtle: rgba(39, 52, 74, .25);
-  --status-success: #83d5ae;
-  --status-warning: #ffcf91;
-  --status-error: #ffaaaa;
   --focus-color: var(--accent);
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   --type-sm: .875rem;
   --type-base: 1rem;
   --type-emphasis: 1.125rem;
-  --type-section: 1.5rem;
+  --type-section: 1.625rem;
   --type-title: clamp(2rem, 5vw, 3rem);
   --line-tight: 1.15;
   --line-copy: 1.7;
