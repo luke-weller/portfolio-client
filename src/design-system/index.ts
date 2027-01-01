@@ -1,8 +1,8 @@
 // Route-level consumers use this explicit public surface; lower layers import directly.
 export {default as Link} from "./atoms/Link";
-export {Heading, Text, Button, Tag} from "./atoms/Primitives";
+export {Heading, Text, Button} from "./atoms/Primitives";
 export {BrandIcon} from "./atoms/BrandIcon";
-export {TagList, Actions, Panel, ContentSection, FilterGroup, RelatedLink, LinkedParagraph} from "./molecules/Compositions";
+export {MetadataList, Actions, Panel, ContentSection, FilterGroup, RelatedLink, LinkedParagraph} from "./molecules/Compositions";
 export {default as PortfolioCard} from "./molecules/PortfolioCard";
 export {ReferenceList, DirectoryList, Disclosure, ColourSwatches} from "./molecules/ReferenceList";
 export {default as CardList} from "./organisms/CardList";

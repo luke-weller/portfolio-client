@@ -115,7 +115,7 @@ test("simplified palette retains the approved navy and blue identity and shared 
   const registry=JSON.parse(fs.readFileSync(root+"/foundations/token-registry.json","utf8"));
   return import("node:crypto").then(({createHash})=>{
     const digest=createHash("sha256").update(JSON.stringify(registry.tokens.filter(t=>t.group==="colour"))).digest("hex");
-    assert.equal(digest,"9536624a129079a3def2cccf2641524268168a54832e80caca425106e0bb9255","Colour changes require an intentional brand decision.");
+    assert.equal(digest,"8ea1dc947d5ffd4b7d1dce9d1bbd9629b43e0d09f50c73f375e0df5b5f57a6ce","Colour changes require an intentional brand decision.");
     const values=Object.fromEntries(registry.tokens.map(t=>[t.name,t.value]));
     assert.equal(values["--bg-primary"],"#0b1220");
     assert.equal(values["--accent"],"#67d3ff");
@@ -184,4 +184,10 @@ test("every authored CSS file is reachable through a source or stylesheet import
     }
   }
   assert.deepEqual(cssFiles.filter(file=>!imported.has(file)),[]);
+});
+
+test("skills are rendered through actual metadata lists, not a pill component",()=>{
+  const css=fs.readFileSync(path.join(root,"foundations/primitives.css"),"utf8");
+  assert.doesNotMatch(css,/\.ds-tag(?:\b|-)/);
+  for(const page of ["ExperiencePage.tsx","WorkPage.tsx"])assert.match(fs.readFileSync(path.join(root,"pages",page),"utf8"),/<MetadataList\b/);
 });

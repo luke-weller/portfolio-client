@@ -10,7 +10,7 @@ type CaseStudy = {
   focus: string;
   deliveredDate?: string;
   lastReviewed: string;
-  tags: readonly string[];
+  methods: readonly string[];
   sections: readonly ArticleContent[];
   demo?: { kind: "live"; href: string; label: string } | {
     kind: "simulation";

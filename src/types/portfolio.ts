@@ -27,5 +27,4 @@ export type PortfolioCard = {
   location?: string;
   description?: string;
   href?: string;
-  tags?: readonly string[];
 };

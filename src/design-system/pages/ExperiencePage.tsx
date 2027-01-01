@@ -2,7 +2,7 @@ import {useEffect} from "react";
 import {educationData} from "../../data/educationData";
 import {experienceDirectory,experienceCard,findExperience,experienceTitle,canonicalExperienceSlug,earlierExperienceData,earlierCareer,relocation} from "../../data/experienceData";
 import {caseStudies,studyCard} from "../../data/caseStudies";
-import {ArchiveTemplate,CardList,DetailTemplate,Link,Text,TagList,ContentSection,RelatedLink,RelatedNavigation,CardSection,ArticleSection,ReferenceList} from "../index";
+import {ArchiveTemplate,CardList,DetailTemplate,Link,Text,MetadataList,ContentSection,RelatedLink,RelatedNavigation,CardSection,ArticleSection,ReferenceList} from "../index";
 
 export function ExperienceArchive() {
   return <ArchiveTemplate title="Experience" intro="Explore my career across business, user experience and software engineering.">
@@ -47,8 +47,8 @@ export function ExperienceDetail({slug}:{slug:string}) {
     intro={entry.teaser ?? entry.description ?? entry.location ?? "Additional details are not yet available."}>
     {entry.details?.map((section,i)=><ArticleSection id={`experience-section-${i}`} content={section} key={i}/>)}
     {related.length>0&&<CardSection id="related-work" title="Related selected work" items={related.map(studyCard)}/>}
-    {(entry.tags?.length||entry.href)?<ContentSection id="role-context" title="Skills and company">
-      {entry.tags?.length?<TagList values={entry.tags}/>:null}
+    {(entry.skills?.length||entry.href)?<ContentSection id="role-context" title="Skills and company">
+      {entry.skills?.length?<MetadataList label="Skills and technologies" values={entry.skills}/>:null}
       {entry.href&&<Link href={entry.href}>Visit {company||"organisation"}</Link>}
     </ContentSection>:null}
     {(newer||older)&&<RelatedNavigation>

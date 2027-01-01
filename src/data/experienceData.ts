@@ -3,6 +3,7 @@ import type { PortfolioCard, ArticleContent } from "../types/portfolio";
 type ExperienceEntry = PortfolioCard & {
   slug: string;
   featured?: boolean;
+  skills?: readonly string[];
   teaser?: string;
   details?: readonly ArticleContent[];
   caseStudySlugs?: readonly string[];
@@ -17,7 +18,7 @@ const experienceData: readonly ExperienceEntry[] = [
     title: "Full Stack Engineer · Levrx Technology Inc.",
     location: "Troy, New York, USA",
     href: "https://levrx.com",
-    tags: [
+    skills: [
       "Java",
       "Spring Boot",
       "MySQL",
@@ -77,7 +78,7 @@ const experienceData: readonly ExperienceEntry[] = [
     title: "Software Developer Consultant · Netcompany",
     location: "London, England",
     href: "https://netcompany.com",
-    tags: [".NET", "C#", "React", "Node.js", "AWS", "Azure"],
+    skills: [".NET", "C#", "React", "Node.js", "AWS", "Azure"],
     details: [
       {
         "heading": "Moving from design into engineering",
@@ -117,7 +118,7 @@ const experienceData: readonly ExperienceEntry[] = [
     title: "UX Designer · Flight Centre Travel Group",
     location: "London, England",
     href: "https://www.flightcentre.co.uk",
-    tags: ["UX/UI", "Sketch", "A/B Testing", "Design Systems", "WCAG"],
+    skills: ["UX/UI", "Sketch", "A/B Testing", "Design Systems", "WCAG"],
     details: [
       {
         "heading": "From travel consultant to designer",
@@ -158,7 +159,7 @@ const experienceData: readonly ExperienceEntry[] = [
     title: "Corporate Account Manager · Flight Centre Travel Group",
     location: "London, England",
     href: "https://www.flightcentre.co.uk/business/about-us",
-    tags: [
+    skills: [
       "B2B Sales",
       "Account Management",
       "Lead Generation",

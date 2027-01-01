@@ -1,17 +1,19 @@
 import type {ReactNode} from "react";
 import type {ParagraphContent} from "../../types/portfolio";
-import {Button, Heading, Tag, Text} from "../atoms/Primitives";
+import {Button, Heading, Text} from "../atoms/Primitives";
 import Link from "../atoms/Link";
 
-export function TagList({values, label="Skills and technologies", className=""}: {
+/** A readable, noninteractive metadata list that keeps native list semantics. */
+export function MetadataList({values, label}: {
   values: readonly string[];
-  label?: string;
-  className?: string;
+  label: string;
 }) {
   if (!values.length) return null;
   return (
-    <ul className={`ds-tag-list ${className}`} aria-label={label}>
-      {values.map(value => <li key={value}><Tag>{value}</Tag></li>)}
+    <ul className="ds-metadata-list" role="list" aria-label={label}>
+      {values.map((value,index) => <li key={value}>
+        {value}{index < values.length - 1 && <span aria-hidden="true"> · </span>}
+      </li>)}
     </ul>
   );
 }

@@ -27,3 +27,6 @@ The owner asked the code and design library to represent what the portfolio actu
 Source tests establish atomic layer direction, import reachability, token and breakpoint consistency, asset references, no unused form family, actual palette/type roles and contrast. Browser checks cover real journeys, keyboard focus, current/selected states, step walkthrough announcements, mobile and desktop reflow, text enlargement, automated WCAG checks and reviewed visual references. Automated checks do not imply manual VoiceOver/NVDA certification.
 
 The developer-facing gallery mirrors the actual reusable components; the molecule and organism inventories are progressively disclosed rather than adding unrelated demo pages. Reassess genuinely needed additions when real case studies or persistent services arrive.
+
+
+Follow-up visual feedback replaced skill/method pills with one noninteractive, wrapping metadata list, retired the unused tag atom and pill-radius token, and moved skills out of compact card records. The destination-highlight duration is now an actual shared motion token, contextual link padding has an accurate role name, and the layout chapter presents the real breakpoints before the progressively disclosed technical token reference.

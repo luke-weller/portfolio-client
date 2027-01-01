@@ -1,6 +1,6 @@
 import {useEffect,useState} from "react";
 import registry from "../foundations/token-registry.json";
-import {ArchiveTemplate,ContentSection,Heading,Text,Button,Link,Tag,BrandIcon,TagList,Actions,Panel,FilterGroup,PortfolioCard,StepSimulation,RelatedLink,CardSection,ArticleSection,ReferenceList,DirectoryList,Disclosure,ColourSwatches} from "../index";
+import {ArchiveTemplate,ContentSection,Heading,Text,Button,Link,BrandIcon,MetadataList,Actions,Panel,FilterGroup,PortfolioCard,StepSimulation,RelatedLink,CardSection,ArticleSection,ReferenceList,DirectoryList,Disclosure,ColourSwatches} from "../index";
 
 const choices=["All","Professional","Personal"] as const;
 const swatches=registry.tokens.filter(token=>token.group==="colour"&&token.name!=="--focus-color");
@@ -8,7 +8,7 @@ const coreColours=swatches.filter(token=>["--bg-primary","--text-primary","--tex
 const spacings=registry.tokens.filter(token=>token.group==="spacing");
 const moleculeInventory=[
   {key:"record",label:"PortfolioCard",description:"Work, experience and education records."},
-  {key:"tags",label:"TagList",description:"Skills, methods and record tags."},
+  {key:"metadata",label:"MetadataList",description:"Plain-text skills and methods, with wrapping separators."},
   {key:"actions",label:"Actions",description:"Profile contact and walkthrough controls."},
   {key:"panel",label:"Panel",description:"Walkthrough, live demo and library example surfaces."},
   {key:"figure",label:"Figure",description:"Case-study images and captions."},
@@ -30,8 +30,8 @@ const organismInventory=[
 ];
 const chapters=[
   {id:"foundations",label:"Foundations",description:"Colour, typography, spacing, layout, responsiveness and motion.",parent:null},
-  {id:"atoms",label:"Atoms",description:"Text, icons, buttons, links and tags.",parent:null},
-  {id:"molecules",label:"Molecules",description:"Records, labels, filters and shared compositions.",parent:null},
+  {id:"atoms",label:"Atoms",description:"Text, icons, buttons and links.",parent:null},
+  {id:"molecules",label:"Molecules",description:"Records, metadata, filters and shared compositions.",parent:null},
   {id:"organisms",label:"Organisms",description:"Collections, articles, navigation and interactive walkthroughs.",parent:null},
   {id:"templates",label:"Templates",description:"Shared responsive layout and page structure.",parent:null},
   {id:"pages",label:"Pages",description:"Real portfolio examples built from the templates.",parent:null},
@@ -73,15 +73,15 @@ export function DesignSystemPage({section=""}:{section?:string}) {
       <Text>Guidance: <Link href="https://atomicdesign.bradfrost.com/chapter-2/" variant="inline" showArrow={false}>Atomic Design</Link>, <Link href="https://www.nngroup.com/articles/aesthetic-minimalist-design/" variant="inline" showArrow={false}>minimalist design</Link> and <Link href="https://www.w3.org/WAI/tutorials/page-structure/" variant="inline" showArrow={false}>accessible page structure</Link>.</Text>
     </ContentSection>,
     colours:<ContentSection id="colours" title="Colour tokens">
-      <Text>Use the existing navy canvas, two text levels and one blue accent. Use that accent for interaction, not decorative emphasis. Keep status labels as text; add new semantic colours only when a real feature requires them. Keyboard focus reuses the accent through the focus colour alias. Non-interactive tags use the neutral surface.</Text>
+      <Text>Use the existing navy canvas, two text levels and one blue accent. Use that accent for interaction, not decorative emphasis. Keep status labels as text; add new semantic colours only when a real feature requires them. Keyboard focus reuses the accent through the focus colour alias. Skills and methods are plain metadata, not interactive controls.</Text>
       <Panel><ColourSwatches tokens={coreColours}/></Panel>
       <Disclosure label="All supporting surface and border tokens"><Panel><ColourSwatches tokens={swatches.filter(token=>!coreColours.includes(token))}/></Panel></Disclosure>
     </ContentSection>,
     spacing:<ContentSection id="spacing" title="4px base"><Panel><div className="ds-spacing-grid">{spacings.map(token=><div key={token.name}><span className="ds-space-example" style={{width:`var(${token.name})`}} aria-hidden="true"/><Text variant="meta">{token.label}</Text><Text variant="meta" className="ds-token-name">{token.name}</Text></div>)}</div><Text>Use closer spacing within a related group and larger gaps between separate sections so proximity communicates structure. Keep the same spacing for equivalent components. The scale assumes a default 16px root font size. Standalone interactive controls use a 44px target.</Text></Panel></ContentSection>,
     layout:<ContentSection id="layout" title="Responsive behaviour">
       <Panel><Heading level={3} variant="item">Layout and responsive composition</Heading><Text>Use the shared fluid page gutter and section rhythm. The site shell is capped at 1280px, archives at 1100px, and detailed articles at 760px. Collections use the available width, stacking on narrow screens rather than forcing a table or horizontal scrolling. Keep reading order unchanged when layouts reflow.</Text><Text>Use the 44px standalone control target, visible focus ring and existing surface radii. Motion is decorative and must respect reduced-motion preferences.</Text></Panel>
-      <Panel><Heading level={3} variant="item">Layout, motion and sizing tokens</Heading><TokenList groups={["layout","motion"]} label="Layout and motion tokens"/></Panel>
       <Panel><Heading level={3} variant="item">Breakpoints</Heading><ReferenceList label="Responsive breakpoints" entries={registry.breakpoints.map(bp=>({key:bp.name,label:bp.name,value:`${bp.maxWidth}px and below`,description:bp.usage}))}/></Panel>
+      <Disclosure label="Layout, motion and sizing tokens"><Panel><TokenList groups={["layout","motion"]} label="Layout and motion tokens"/></Panel></Disclosure>
     </ContentSection>,
     typography:<ContentSection id="typography" title="Five size roles"><Panel>
       <Text variant="meta">Page title · --type-title (fluid)</Text><Heading level={3} variant="title">Product-minded Software Engineer</Heading>
@@ -90,7 +90,7 @@ export function DesignSystemPage({section=""}:{section?:string}) {
       <Text variant="meta">Lead and card title · --type-emphasis</Text><Text variant="lead">Introduce the problem and why it matters.</Text>
       <Text variant="meta">Body · --type-base / --line-copy</Text><Text>Readable body copy uses one system font; rely on size, weight and spacing rather than a different font or colour.</Text>
       <Text variant="meta">Supporting metadata · --type-sm</Text><Text variant="meta">2024–Present · Location</Text>
-      <Text variant="meta">Small labels · --type-sm</Text><TagList values={["Product discovery", "UX design", "Engineering"]}/>
+      <Text variant="meta">Small labels · --type-sm</Text><Text variant="meta">Product discovery · UX design · Engineering</Text>
       <Text variant="meta">Inline link</Text><Text>See the <Link href="/experience" variant="inline" showArrow={false}>experience archive</Link> for an example.</Text>
       <Disclosure label="Font and type token registry"><TokenList groups={["typography"]} label="Typography tokens"/></Disclosure>
     </Panel></ContentSection>,
@@ -99,13 +99,13 @@ export function DesignSystemPage({section=""}:{section?:string}) {
       <Text role="status" variant="meta">Sample interaction: {sampleAction}</Text><Text>Hover or focus a control, press Tab to see its focus indicator, or select an available button to change the example state.</Text>
     </Panel>
       <Text>Selected is reserved for the filter group's toggle buttons in Molecules. Links never have a disabled state.</Text>
-      <Panel><Heading level={3} variant="item">Text and tags</Heading><Text>Use Heading and Text for semantic type and Tag for a short, non-interactive label.</Text><Text as="div"><Tag>Engineering</Tag></Text><Text><BrandIcon platform="github"/> GitHub · <BrandIcon platform="linkedin"/> LinkedIn</Text><Text>Decorative icons are hidden from screen readers; icon-only links need an accessible name.</Text><Link href="/design-system/typography">Typography foundations</Link></Panel>
+      <Panel><Heading level={3} variant="item">Text and icons</Heading><Text>Use Heading and Text for semantic type and clear reading order.</Text><Text><BrandIcon platform="github"/> GitHub · <BrandIcon platform="linkedin"/> LinkedIn</Text><Text>Decorative icons are hidden from screen readers; icon-only links need an accessible name.</Text><Link href="/design-system/typography">Typography foundations</Link></Panel>
     </ContentSection>,
     molecules:<ContentSection id="molecules" title="Shared compositions">
-      <Panel><Text>Combine atoms for one purpose. Use the same record for experience and work; use text labels for meaningful status.</Text><TagList values={["Design","Engineering","Research"]}/><Actions><Link href="/experience">View experience</Link><Link href="/work" variant="secondary">View work</Link></Actions><FilterGroup label="Example filters" values={choices} value={selection} onChange={setSelection}/><Text role="status" variant="meta">Selected filter: {selection}</Text></Panel>
+      <Panel><Text>Combine atoms for one purpose. Use the same record for experience and work; use text labels for meaningful status.</Text><MetadataList label="Example skills" values={["Design","Engineering","Research"]}/><Actions><Link href="/experience">View experience</Link><Link href="/work" variant="secondary">View work</Link></Actions><FilterGroup label="Example filters" values={choices} value={selection} onChange={setSelection}/><Text role="status" variant="meta">Selected filter: {selection}</Text></Panel>
       <ContentSection id="record-states" title="Record states" headingLevel={3}>
-        <Text>Work, experience and education use the same record. Optional metadata and tags are content, not new visual styles. A connected record has one title link and a full-record target. Hover is a subtle surface on pointer devices; keyboard focus has one persistent outline; pressing has a temporary surface. There is no selected state for a link that navigates to another page. Non-interactive records have no arrow or focus target.</Text>
-        <PortfolioCard period="Example role" title="Product discovery workshop" description="The same record used for experience and selected work." href="/experience" tags={["UX","Engineering"]}/>
+        <Text>Work, experience and education use the same record. Optional metadata and descriptions are content, not new visual styles. A connected record has one title link and a full-record target. Hover is a subtle surface on pointer devices; keyboard focus has one persistent outline; pressing has a temporary surface. There is no selected state for a link that navigates to another page. Non-interactive records have no arrow or focus target.</Text>
+        <PortfolioCard period="Example role" title="Product discovery workshop" description="The same record used for experience and selected work." href="/experience"/>
         <PortfolioCard period="Non-interactive" title="Plain information" description="No action is available."/>
       </ContentSection>
       <Disclosure label="Actual molecule inventory"><ReferenceList label="Molecules in use" entries={moleculeInventory}/></Disclosure>

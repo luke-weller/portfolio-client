@@ -2,10 +2,9 @@ import {useId} from "react";
 import "./PortfolioCard.css";
 import Link from "../atoms/Link";
 import {Heading,Text} from "../atoms/Primitives";
-import {TagList} from "./Compositions";
 import type {PortfolioCard} from "../../types/portfolio";
 
-function PortfolioCardComponent({period,title,location,description,href,tags=[],headingLevel=3}:Readonly<PortfolioCard & {headingLevel?:2|3|4}>) {
+function PortfolioCardComponent({period,title,location,description,href,headingLevel=3}:Readonly<PortfolioCard & {headingLevel?:2|3|4}>) {
   const id=useId();
   const interactive=Boolean(href);
   const className=`portfolio-card${interactive?" portfolio-card--interactive":" portfolio-card--inactive"}`;
@@ -21,7 +20,6 @@ function PortfolioCardComponent({period,title,location,description,href,tags=[],
       {location&&<Text variant="meta">{location}</Text>}
     </div>
     {description&&<Text className="portfolio-card__description">{description}</Text>}
-    <TagList values={tags} className="portfolio-card__tags"/>
   </article>;
 }
 export default PortfolioCardComponent;

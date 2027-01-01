@@ -35,7 +35,7 @@ test("four featured roles and one earlier-career page preserve the full history"
   await page.goto("/");
   const cards=page.locator("#experience .portfolio-card");
   await expect(cards).toHaveCount(4);
-  await expect(cards.locator(".portfolio-card__tags")).toHaveCount(0);
+  await expect(cards.locator(".ds-metadata-list")).toHaveCount(0);
   await expect(cards.getByRole("link",{name:"Earlier Career",exact:true})).toHaveCount(0);
   await page.getByRole("link",{name:"See full experience",exact:true}).click();
   await expect(page.getByRole("heading",{name:"Experience",exact:true})).toBeVisible();
@@ -174,7 +174,7 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     const sectionBounds=await page.locator(".portfolio-main > section").evaluateAll(items=>items.map(el=>({space:getComputedStyle(el).paddingTop,border:getComputedStyle(el).borderTopStyle})));
     expect(sectionBounds.slice(1).every(x=>x.border==="solid"&&parseFloat(x.space)>=24)).toBeTruthy();
     await expect(page.getByText(/Editorial preview:/)).toHaveCount(0);
-    await expect(page.locator("#work .portfolio-card__tags")).toHaveCount(0);
+    await expect(page.locator("#work .ds-metadata-list")).toHaveCount(0);
     await expect(page.getByRole("button",{name:"Download résumé"})).toHaveCount(0);
     const work=page.locator("#work .card-list");
     const columns=await work.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
@@ -321,4 +321,19 @@ test("work and experience use one record pattern, with single separators and a s
   const first=page.locator("main > .card-list > li").first();
   await expect(first).toBeVisible();
   expect(await first.evaluate(el=>getComputedStyle(el).borderTopWidth)).toBe("0px");
+});
+
+
+test("skills and case-study methods use one plain-text accessible list",async({page})=>{
+  await page.goto(detail);
+  const skills=page.getByRole("list",{name:"Skills and technologies"});
+  await expect(skills).toBeVisible();
+  await expect(skills.getByRole("listitem").filter({hasText:"Java"})).toBeVisible();
+  expect(await skills.getByRole("listitem").first().evaluate(el=>getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+  await page.goto(sample);
+  await expect(page.getByRole("list",{name:"Methods and technologies"})).toBeVisible();
+  await expect(page.locator(".ds-tag, .ds-tag-list")).toHaveCount(0);
+  await page.goto("/design-system/layout");
+  await page.getByText("Layout, motion and sizing tokens",{exact:true}).click();
+  await expect(page.getByText("Related link padding",{exact:true})).toBeVisible();
 });

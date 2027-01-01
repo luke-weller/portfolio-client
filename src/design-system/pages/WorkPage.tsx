@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {visibleCaseStudies,findCaseStudy,filterCaseStudies,isSafeDemoUrl,isSafeImagePath,studyCard} from "../../data/caseStudies";
-import {ArchiveTemplate,CardList,DetailTemplate,Link,Text,TagList,FilterGroup,ArticleSection,StepSimulation,Panel,Heading,ContentSection} from "../index";
+import {ArchiveTemplate,CardList,DetailTemplate,Link,Text,MetadataList,FilterGroup,ArticleSection,StepSimulation,Panel,Heading,ContentSection} from "../index";
 
 const categories=["All","Professional","Personal"] as const;
 
@@ -28,7 +28,7 @@ export function CaseStudyDetail({slug}:{slug:string}) {
     {study.demo?.kind==="live"&&isSafeDemoUrl(study.demo.href)&&<Panel><Heading>Try it yourself</Heading><Link href={study.demo.href}>{study.demo.label}</Link></Panel>}
     <ContentSection id="methods" title="Focus and methods">
       <Text>{study.focus}</Text>
-      <TagList values={study.tags}/>
+      <MetadataList label="Methods and technologies" values={study.methods}/>
       {study.status!=="Illustrative"&&<Text variant="meta">Last reviewed: {study.lastReviewed}</Text>}
     </ContentSection>
     <Link href="/work">All selected work</Link>
