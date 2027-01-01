@@ -12,8 +12,6 @@ for(const example of cases){
     test.skip(info.project.name==="webkit-mobile","Image references use pinned Chromium; WebKit is covered by functional and accessibility tests.");
     await page.goto(example.route);
     await expect(page.getByRole("heading",{level:1})).toBeVisible();
-    // Disable the decorative pointer glow to make captures repeatable.
-    await page.addStyleTag({content:".App-body::before{display:none!important}"});
     await page.evaluate(async()=>{await document.fonts.ready;});
     const filename=example.name+".png";
     const baseline=path.join("tests/browser/__snapshots__",info.project.name,filename);

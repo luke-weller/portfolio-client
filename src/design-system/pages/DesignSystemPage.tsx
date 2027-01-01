@@ -5,7 +5,7 @@ import {ArchiveTemplate,ContentSection,Heading,Text,Button,Link,Tag,Input,Select
 
 const choices=["All","Professional","Personal"] as const;
 const swatches=registry.tokens.filter(token=>token.group==="colour");
-const coreColours=swatches.filter(token=>["--bg-primary","--text-primary","--text-secondary","--text-muted","--accent","--control-border","--focus-color"].includes(token.name)||(token.name.startsWith("--status-")&&!token.name.endsWith("-bg")));
+const coreColours=swatches.filter(token=>["--bg-primary","--text-primary","--text-secondary","--accent","--control-border","--focus-color"].includes(token.name)||(token.name.startsWith("--status-")&&!token.name.endsWith("-bg")));
 const spacings=registry.tokens.filter(token=>token.group==="spacing");
 const chapters=[
   {id:"foundations",label:"Foundations",description:"Colour, typography, spacing, layout, responsiveness and motion.",parent:null},
@@ -52,9 +52,9 @@ export function DesignSystemPage({section=""}:{section?:string}) {
       <Text>Guidance: <Link href="https://atomicdesign.bradfrost.com/chapter-2/" variant="inline" showArrow={false}>Atomic Design</Link>, <Link href="https://www.nngroup.com/articles/aesthetic-minimalist-design/" variant="inline" showArrow={false}>minimalist design</Link> and <Link href="https://www.w3.org/WAI/tutorials/page-structure/" variant="inline" showArrow={false}>accessible page structure</Link>.</Text>
     </ContentSection>,
     colours:<ContentSection id="colours" title="Colour tokens">
-      <Text>Use semantic roles, not raw colour values, when styling components. Status must also have a text label.</Text>
+      <Text>Use the existing navy canvas, two text levels and one blue accent. Use that accent for interaction, not decorative emphasis. Reserve green, amber and red for meaningful feedback; status always has a text label.</Text>
       <Panel><ColourSwatches tokens={coreColours}/></Panel>
-      <Disclosure label="All supporting surface and decoration tokens"><Panel><ColourSwatches tokens={swatches.filter(token=>!coreColours.includes(token))}/></Panel></Disclosure>
+      <Disclosure label="All supporting surface and border tokens"><Panel><ColourSwatches tokens={swatches.filter(token=>!coreColours.includes(token))}/></Panel></Disclosure>
     </ContentSection>,
     spacing:<ContentSection id="spacing" title="4px base"><Panel><div className="ds-spacing-grid">{spacings.map(token=><div key={token.name}><span className="ds-space-example" style={{width:`var(${token.name})`}} aria-hidden="true"/><Text variant="meta">{token.label}</Text><Text variant="meta" className="ds-token-name">{token.name}</Text></div>)}</div><Text>Use closer spacing within a related group and larger gaps between separate sections so proximity communicates structure. Keep the same spacing for equivalent components. The scale assumes a default 16px root font size. Standalone interactive controls use a 44px target.</Text></Panel></ContentSection>,
     layout:<ContentSection id="layout" title="Responsive behaviour">
@@ -62,14 +62,14 @@ export function DesignSystemPage({section=""}:{section?:string}) {
       <Panel><Heading level={3} variant="item">Layout, motion and sizing tokens</Heading><TokenList groups={["layout","motion"]} label="Layout and motion tokens"/></Panel>
       <Panel><Heading level={3} variant="item">Breakpoints</Heading><ReferenceList label="Responsive breakpoints" entries={registry.breakpoints.map(bp=>({key:bp.name,label:bp.name,value:`${bp.maxWidth}px and below`,description:bp.usage}))}/></Panel>
     </ContentSection>,
-    typography:<ContentSection id="typography" title="Type examples"><Panel>
-      <Text variant="meta">Page title · --type-title</Text><Heading level={3} variant="title">Product-minded Software Engineer</Heading>
+    typography:<ContentSection id="typography" title="Five size roles"><Panel>
+      <Text variant="meta">Page title · --type-title (fluid)</Text><Heading level={3} variant="title">Product-minded Software Engineer</Heading>
       <Text variant="meta">Section heading · --type-section</Text><Heading level={3}>Selected Work</Heading>
       <Text variant="meta">Item heading · --type-base</Text><Heading level={3} variant="item">A clearly defined problem</Heading>
-      <Text variant="meta">Lead · --type-lead</Text><Text variant="lead">Introduce the problem and why it matters.</Text>
-      <Text variant="meta">Body · --type-base / --line-copy</Text><Text>Readable, natural body copy using the global system font stack and a comfortable line length.</Text>
+      <Text variant="meta">Lead and card title · --type-emphasis</Text><Text variant="lead">Introduce the problem and why it matters.</Text>
+      <Text variant="meta">Body · --type-base / --line-copy</Text><Text>Readable body copy uses one system font; rely on size, weight and spacing rather than a different font or colour.</Text>
       <Text variant="meta">Supporting metadata · --type-sm</Text><Text variant="meta">2024–Present · Location</Text>
-      <Text variant="meta">Small labels · --type-xs</Text><TagList values={["Product discovery", "UX design", "Engineering"]}/>
+      <Text variant="meta">Small labels · --type-sm</Text><TagList values={["Product discovery", "UX design", "Engineering"]}/>
       <Text variant="meta">Inline link</Text><Text>See the <Link href="/experience" variant="inline" showArrow={false}>experience archive</Link> for an example.</Text>
       <Disclosure label="Font and type token registry"><TokenList groups={["typography"]} label="Typography tokens"/></Disclosure>
     </Panel></ContentSection>,
