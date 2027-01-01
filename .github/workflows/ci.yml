@@ -14,7 +14,11 @@ jobs:
   checks:
     name: Checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # Official release-matched browser image, pinned to Microsoft's immutable OCI index.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --ipc=host
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -22,12 +26,41 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version-file: .nvmrc
+      - name: Validate release branch
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        env:
+          RELEASE_SOURCE: ${{ github.event.pull_request.head.ref }}
+          RELEASE_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [ "$RELEASE_SOURCE" != "develop" ] || [ "$RELEASE_REPOSITORY" != "$GITHUB_REPOSITORY" ]; then
+            echo "Release PRs must promote this repository's develop branch to main."
+            exit 1
+          fi
       - run: corepack enable
       - run: yarn install --immutable
+      - run: yarn tokens:check
+      - run: yarn test:design
       - run: yarn tsc --noEmit
+      - run: yarn tsc --noEmit -p tsconfig.browser.json
       - run: yarn build
         env:
           CI: 'true'
+      - name: Verify pinned browser test engines
+        run: |
+          yarn playwright --version
+          node -e 'const fs=require("node:fs"); const {chromium,webkit}=require("playwright-core"); for(const browser of [chromium,webkit]) { const path=browser.executablePath(); if(!fs.existsSync(path)) throw Error("Missing pinned browser: "+path); }'
+      - name: Browser, accessibility and visual regression checks
+        run: yarn test:browser
+        env:
+          CI: 'true'
+      - name: Preserve failure evidence
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portfolio-browser-evidence
+          path: test-results/
+          retention-days: 3
+          if-no-files-found: ignore
   secrets:
     name: Secret scan
     runs-on: ubuntu-24.04

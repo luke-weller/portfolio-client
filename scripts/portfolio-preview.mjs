@@ -1,9 +1,10 @@
 import { appendFileSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 
 const hostPattern = /^[0-9a-f]{8}\.portfolio-client-6vk\.pages\.dev$/;
+const accessHost='lukeweller.cloudflareaccess.com';
+const expectedHeadings={ '/': 'Luke Weller', '/experience': 'Experience Archive', '/work': 'Selected Work', '/experience/levrx-full-stack-engineer': 'Full Stack Engineer', '/design-system': 'Design library', '/design-system/states': 'Forms and states' };
 export function previewOrigin(value) {
   const url = new URL(value);
   if (url.protocol !== 'https:' || !hostPattern.test(url.hostname) ||
@@ -32,7 +33,7 @@ export function cloudflarePreview(checks, sha) {
 export function verifyRoute(route, html) {
   const headings = [...html.matchAll(/<h[12](?:\s[^>]*)?>([\s\S]*?)<\/h[12]>/gi)]
     .map(match => match[1].replace(/<[^>]+>/g, '').trim());
-  const expected = { '/': 'Luke Weller', '/experience': 'Experience Archive', '/work': 'Selected Work' }[route];
+  const expected = expectedHeadings[route];
   if (!expected || !headings.includes(expected)) {
     throw new Error('Missing rendered heading on ' + route + ': ' + expected);
   }
@@ -67,31 +68,65 @@ async function resolvePreview() {
   throw new Error('No completed Cloudflare preview for ' + HEAD_SHA + ' within four minutes');
 }
 
-function checkRenderedPreview() {
-  const origin = previewOrigin(process.env.PREVIEW_URL ?? '');
-  const chrome = process.env.CHROME_BIN || 'google-chrome';
-  function read(route) {
-    const result = spawnSync(chrome, ['--headless=new', '--disable-background-networking', '--disable-dev-shm-usage', '--dump-dom', origin + route], {
-      encoding: 'utf8', timeout: 30_000, maxBuffer: 4 * 1024 * 1024,
-      env: { ...process.env, GH_TOKEN: '', GITHUB_TOKEN: '' }
+export function isPortfolioAccessRedirect(status,location) {
+  if(![301,302,303,307,308].includes(status)||!location)return false;
+  try {const url=new URL(location);return url.protocol==='https:'&&url.hostname===accessHost&&!url.username&&!url.password&&url.port==='';}
+  catch{return false;}
+}
+
+async function checkRenderedPreview() {
+  const origin=previewOrigin(process.env.PREVIEW_URL??'');
+  const clientId=process.env.PORTFOLIO_ACCESS_CLIENT_ID;
+  const clientSecret=process.env.PORTFOLIO_ACCESS_CLIENT_SECRET;
+  const requireAuth=process.env.PORTFOLIO_PREVIEW_AUTH_REQUIRED==='true';
+  const probe=await fetch(origin,{redirect:'manual',signal:AbortSignal.timeout(10_000)});
+  const gated=isPortfolioAccessRedirect(probe.status,probe.headers.get('location'));
+  await probe.body?.cancel();
+  let accessHeaders={};
+  if(gated) {
+    if(!clientId||!clientSecret)throw Error('Private preview requires the configured CI Access service credential.');
+    accessHeaders={'CF-Access-Client-Id':clientId,'CF-Access-Client-Secret':clientSecret};
+    const authorized=await fetch(origin,{headers:accessHeaders,redirect:'manual',signal:AbortSignal.timeout(10_000)});
+    const ok=authorized.ok;
+    await authorized.body?.cancel();
+    if(!ok)throw Error('Preview authentication failed. Check the scoped Access service credential and policy.');
+  }else if(requireAuth)throw Error('Preview must require Access authentication; refusing to accept a public deployment.');
+  else if(!probe.ok)throw Error('Preview returned HTTP '+probe.status+'; refusing cross-origin redirects.');
+  // Browser binaries are release-matched in the official CI image. No token is
+  // put in a URL, browser storage, logs or arbitrary outbound requests.
+  const {chromium}=await import('playwright-core');
+  const browser=await chromium.launch();
+  try {
+    const context=await browser.newContext({reducedMotion:'reduce'});
+    await context.route('**/*',async route=>{
+      const request=route.request();
+      if(new URL(request.url()).origin!==origin)return route.abort();
+      await route.continue({headers:{...request.headers(),...accessHeaders}});
     });
-    if (result.error || result.status !== 0) {
-      throw new Error('Chrome failed on ' + route + ': ' + (result.error?.code ?? result.status));
+    const page=await context.newPage();
+    async function read(route) {
+      const response=await page.goto(origin+route,{waitUntil:'domcontentloaded',timeout:30_000});
+      if(!response?.ok()||new URL(page.url()).origin!==origin)throw Error('Preview did not render '+route);
+      await page.getByRole('heading',{level:1,name:expectedHeadings[route],exact:true}).waitFor({state:'visible',timeout:10_000});
+      const html=await page.content();
+      verifyRoute(route,html);
+      console.log('Rendered '+route);
+      return html;
     }
-    verifyRoute(route, result.stdout);
-    console.log('Rendered ' + route);
-    return result.stdout;
-  }
-  const home = read('/');
-  read('/experience');
-  if (/href=["']#work["']/i.test(home) || /href=["']\/work["']/i.test(home)) read('/work');
-  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, 'Verified preview: ' + origin + '\n\nCommit: ' + process.env.HEAD_SHA + '\n');
+    const home=await read('/');
+    await read('/experience');
+    await read('/experience/levrx-full-stack-engineer');
+    await read('/design-system');
+    await read('/design-system/states');
+    if(/href=["']#work["']/i.test(home)||/href=["']\/work["']/i.test(home))await read('/work');
+    if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,'Verified preview: '+origin+'\n\nCommit: '+process.env.HEAD_SHA+'\n');
+  }finally {await browser.close();}
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     if (process.argv[2] === 'resolve') await resolvePreview();
-    else if (process.argv[2] === 'render') checkRenderedPreview();
+    else if (process.argv[2] === 'render') await checkRenderedPreview();
     else throw new Error('Expected resolve or render');
   } catch (error) {
     console.error(error.message);

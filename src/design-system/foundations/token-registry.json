@@ -1,0 +1,515 @@
+{
+  "tokens": [
+    {
+      "name": "--bg-primary",
+      "value": "#0b1220",
+      "group": "colour",
+      "label": "Canvas",
+      "usage": "Default page and component background."
+    },
+    {
+      "name": "--text-primary",
+      "value": "#cfd8e3",
+      "group": "colour",
+      "label": "Primary text",
+      "usage": "Headings, high-priority text and navigation."
+    },
+    {
+      "name": "--text-secondary",
+      "value": "#a8b3c7",
+      "group": "colour",
+      "label": "Secondary text",
+      "usage": "Body copy and supporting content."
+    },
+    {
+      "name": "--text-muted",
+      "value": "#8693ab",
+      "group": "colour",
+      "label": "Muted text",
+      "usage": "Metadata, captions and low-emphasis labels."
+    },
+    {
+      "name": "--surface-hover",
+      "value": "rgba(39, 52, 74, 0.5)",
+      "group": "colour",
+      "label": "Surface hover",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--surface-border",
+      "value": "rgba(148, 163, 184, 0.24)",
+      "group": "colour",
+      "label": "Decorative border",
+      "usage": "Subtle separation; not the required boundary of a control."
+    },
+    {
+      "name": "--surface-shadow",
+      "value": "rgba(2, 6, 23, 0.4)",
+      "group": "colour",
+      "label": "Surface shadow",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--accent",
+      "value": "#67d3ff",
+      "group": "colour",
+      "label": "Accent",
+      "usage": "Primary actions, interactive emphasis and focus."
+    },
+    {
+      "name": "--accent-soft",
+      "value": "rgba(56, 189, 248, 0.18)",
+      "group": "colour",
+      "label": "Accent surface",
+      "usage": "Low-emphasis tag and information surfaces."
+    },
+    {
+      "name": "--cursor-x",
+      "value": "50vw",
+      "group": "motion",
+      "label": "Cursor x",
+      "usage": "Shared motion foundation."
+    },
+    {
+      "name": "--cursor-y",
+      "value": "50vh",
+      "group": "motion",
+      "label": "Cursor y",
+      "usage": "Shared motion foundation."
+    },
+    {
+      "name": "--spotlight-size",
+      "value": "760px",
+      "group": "motion",
+      "label": "Spotlight size",
+      "usage": "Shared motion foundation."
+    },
+    {
+      "name": "--spotlight-opacity",
+      "value": "0",
+      "group": "motion",
+      "label": "Spotlight opacity",
+      "usage": "Shared motion foundation."
+    },
+    {
+      "name": "--surface-subtle",
+      "value": "rgba(39, 52, 74, .25)",
+      "group": "colour",
+      "label": "Surface subtle",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--border-subtle",
+      "value": "rgba(148, 163, 184, .16)",
+      "group": "colour",
+      "label": "Border subtle",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--border-strong",
+      "value": "rgba(148, 163, 184, .35)",
+      "group": "colour",
+      "label": "Strong decorative border",
+      "usage": "Separates panels; use control border for identifying controls."
+    },
+    {
+      "name": "--nav-hover",
+      "value": "rgba(148, 163, 184, .10)",
+      "group": "colour",
+      "label": "Nav hover",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--nav-mobile-hover",
+      "value": "rgba(148, 163, 184, .12)",
+      "group": "colour",
+      "label": "Nav mobile hover",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--brand-glow-strong",
+      "value": "rgba(83, 157, 244, .45)",
+      "group": "colour",
+      "label": "Brand glow strong",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--brand-glow-soft",
+      "value": "rgba(49, 107, 181, .15)",
+      "group": "colour",
+      "label": "Brand glow soft",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--brand-shimmer",
+      "value": "#69d7ff",
+      "group": "colour",
+      "label": "Brand shimmer",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--brand-shimmer-light",
+      "value": "#b8efff",
+      "group": "colour",
+      "label": "Brand shimmer light",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--brand-shimmer-shadow",
+      "value": "rgba(64, 187, 255, .62)",
+      "group": "colour",
+      "label": "Brand shimmer shadow",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--spotlight-inner",
+      "value": "rgba(47, 78, 128, .28)",
+      "group": "colour",
+      "label": "Spotlight inner",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--spotlight-middle",
+      "value": "rgba(47, 78, 128, .18)",
+      "group": "colour",
+      "label": "Spotlight middle",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--spotlight-outer",
+      "value": "rgba(47, 78, 128, .08)",
+      "group": "colour",
+      "label": "Spotlight outer",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--status-success",
+      "value": "#83d5ae",
+      "group": "colour",
+      "label": "Success",
+      "usage": "Positive status with a text label."
+    },
+    {
+      "name": "--status-warning",
+      "value": "#ffcf91",
+      "group": "colour",
+      "label": "Warning",
+      "usage": "Attention status with a text label."
+    },
+    {
+      "name": "--status-error",
+      "value": "#ffaaaa",
+      "group": "colour",
+      "label": "Error",
+      "usage": "Error status with a text label."
+    },
+    {
+      "name": "--status-success-bg",
+      "value": "rgba(30, 124, 77, .18)",
+      "group": "colour",
+      "label": "Status success bg",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--status-warning-bg",
+      "value": "rgba(138, 83, 18, .18)",
+      "group": "colour",
+      "label": "Status warning bg",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--status-error-bg",
+      "value": "rgba(145, 42, 53, .18)",
+      "group": "colour",
+      "label": "Status error bg",
+      "usage": "Shared colour foundation."
+    },
+    {
+      "name": "--focus-color",
+      "value": "var(--accent)",
+      "group": "colour",
+      "label": "Focus indicator",
+      "usage": "Keyboard focus outline; aliases accent."
+    },
+    {
+      "name": "--font-sans",
+      "value": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+      "group": "typography",
+      "label": "System font stack",
+      "usage": "Default typography across the portfolio."
+    },
+    {
+      "name": "--type-xs",
+      "value": ".75rem",
+      "group": "typography",
+      "label": "Small labels",
+      "usage": "Tags and small table labels."
+    },
+    {
+      "name": "--type-sm",
+      "value": ".875rem",
+      "group": "typography",
+      "label": "Supporting text",
+      "usage": "Metadata, captions and controls."
+    },
+    {
+      "name": "--type-base",
+      "value": "1rem",
+      "group": "typography",
+      "label": "Body and item text",
+      "usage": "Default readable body and card headings."
+    },
+    {
+      "name": "--type-lead",
+      "value": "1.15rem",
+      "group": "typography",
+      "label": "Lead text",
+      "usage": "Introductory paragraphs."
+    },
+    {
+      "name": "--type-section",
+      "value": "1.5rem",
+      "group": "typography",
+      "label": "Section heading",
+      "usage": "Section-level headings."
+    },
+    {
+      "name": "--type-title",
+      "value": "clamp(2rem, 5vw, 3rem)",
+      "group": "typography",
+      "label": "Page title",
+      "usage": "Responsive article and archive title."
+    },
+    {
+      "name": "--line-tight",
+      "value": "1.15",
+      "group": "typography",
+      "label": "Tight line height",
+      "usage": "Large headings."
+    },
+    {
+      "name": "--line-copy",
+      "value": "1.7",
+      "group": "typography",
+      "label": "Body line height",
+      "usage": "Long-form readable content."
+    },
+    {
+      "name": "--space-1",
+      "value": ".25rem",
+      "group": "spacing",
+      "label": "4px nominal",
+      "usage": "4px spacing scale at a 16px root font size."
+    },
+    {
+      "name": "--space-2",
+      "value": ".5rem",
+      "group": "spacing",
+      "label": "8px nominal",
+      "usage": "4px spacing scale at a 16px root font size."
+    },
+    {
+      "name": "--space-3",
+      "value": ".75rem",
+      "group": "spacing",
+      "label": "12px nominal",
+      "usage": "4px spacing scale at a 16px root font size."
+    },
+    {
+      "name": "--space-4",
+      "value": "1rem",
+      "group": "spacing",
+      "label": "16px nominal",
+      "usage": "4px spacing scale at a 16px root font size."
+    },
+    {
+      "name": "--space-5",
+      "value": "1.25rem",
+      "group": "spacing",
+      "label": "20px nominal",
+      "usage": "4px spacing scale at a 16px root font size."
+    },
+    {
+      "name": "--space-6",
+      "value": "1.5rem",
+      "group": "spacing",
+      "label": "24px nominal",
+      "usage": "4px spacing scale at a 16px root font size."
+    },
+    {
+      "name": "--space-8",
+      "value": "2rem",
+      "group": "spacing",
+      "label": "32px nominal",
+      "usage": "4px spacing scale at a 16px root font size."
+    },
+    {
+      "name": "--space-12",
+      "value": "3rem",
+      "group": "spacing",
+      "label": "48px nominal",
+      "usage": "4px spacing scale at a 16px root font size."
+    },
+    {
+      "name": "--space-16",
+      "value": "4rem",
+      "group": "spacing",
+      "label": "64px nominal",
+      "usage": "4px spacing scale at a 16px root font size."
+    },
+    {
+      "name": "--space-24",
+      "value": "6rem",
+      "group": "spacing",
+      "label": "96px nominal",
+      "usage": "4px spacing scale at a 16px root font size."
+    },
+    {
+      "name": "--radius-sm",
+      "value": ".5rem",
+      "group": "layout",
+      "label": "Radius sm",
+      "usage": "Shared layout foundation."
+    },
+    {
+      "name": "--radius-md",
+      "value": ".75rem",
+      "group": "layout",
+      "label": "Radius md",
+      "usage": "Shared layout foundation."
+    },
+    {
+      "name": "--radius-pill",
+      "value": "999px",
+      "group": "layout",
+      "label": "Radius pill",
+      "usage": "Shared layout foundation."
+    },
+    {
+      "name": "--target-size",
+      "value": "44px",
+      "group": "layout",
+      "label": "Control target",
+      "usage": "Minimum 44 CSS px for standalone interactive controls."
+    },
+    {
+      "name": "--motion-fast",
+      "value": "180ms",
+      "group": "motion",
+      "label": "Quick transition",
+      "usage": "Nonessential hover and focus-adjacent motion."
+    },
+    {
+      "name": "--max-width",
+      "value": "1280px",
+      "group": "layout",
+      "label": "Max width",
+      "usage": "Shared layout foundation."
+    },
+    {
+      "name": "--content-width",
+      "value": "760px",
+      "group": "layout",
+      "label": "Content width",
+      "usage": "Shared layout foundation."
+    },
+    {
+      "name": "--archive-width",
+      "value": "1100px",
+      "group": "layout",
+      "label": "Archive width",
+      "usage": "Shared layout foundation."
+    },
+    {
+      "name": "--control-border",
+      "value": "#61748d",
+      "group": "colour",
+      "label": "Control border",
+      "usage": "Use when the boundary identifies a control; at least 3:1 against the normal canvas and hover surface."
+    },
+    {
+      "name": "--font-mono",
+      "value": "source-code-pro, Menlo, Monaco, Consolas, \"Courier New\", monospace",
+      "group": "typography",
+      "label": "Monospace font stack",
+      "usage": "Code and token names."
+    },
+    {
+      "name": "--focus-ring-width",
+      "value": "2px",
+      "group": "layout",
+      "label": "Focus ring width",
+      "usage": "Visible outline on keyboard focus."
+    },
+    {
+      "name": "--focus-ring-offset",
+      "value": "3px",
+      "group": "layout",
+      "label": "Focus ring offset",
+      "usage": "Separates focus from a component border."
+    },
+    {
+      "name": "--page-gutter",
+      "value": "clamp(var(--space-4),4vw,var(--space-12))",
+      "group": "layout",
+      "label": "Page gutter",
+      "usage": "Responsive outer whitespace shared by portfolio pages."
+    },
+    {
+      "name": "--section-gap",
+      "value": "clamp(var(--space-8),3.5vw,var(--space-12))",
+      "group": "layout",
+      "label": "Section rhythm",
+      "usage": "Separation between major content groups."
+    },
+    {
+      "name": "--card-pad",
+      "value": "clamp(var(--space-4),2.5vw,var(--space-6))",
+      "group": "layout",
+      "label": "Card padding",
+      "usage": "Consistent internal space for self-contained records."
+    },
+    {
+      "name": "--type-hero",
+      "value": "clamp(2.6rem,6vw,4.25rem)",
+      "group": "typography",
+      "label": "Hero title",
+      "usage": "Prominent identity heading for the introduction."
+    },
+    {
+      "name": "--type-card-title",
+      "value": "1.125rem",
+      "group": "typography",
+      "label": "Card title",
+      "usage": "Primary scan point of a portfolio record."
+    }
+  ],
+  "breakpoints": [
+    {
+      "name": "compact",
+      "maxWidth": 700,
+      "usage": "Stack reference rows and related navigation."
+    },
+    {
+      "name": "small",
+      "maxWidth": 768,
+      "usage": "Use stacked cards and full-width content."
+    },
+    {
+      "name": "wide-content",
+      "maxWidth": 899,
+      "usage": "Use stacked archive/paired comparison cards and a single-column introduction where needed."
+    },
+    {
+      "name": "tablet",
+      "maxWidth": 1024,
+      "usage": "Keep a compact, in-flow navigation and readable single-column layout where needed."
+    },
+    {
+      "name": "reduced-desktop",
+      "maxWidth": 1200,
+      "usage": "The fluid page gutter decreases as the available width decreases."
+    }
+  ],
+  "responsive": []
+}

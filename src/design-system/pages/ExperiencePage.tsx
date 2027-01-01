@@ -1,0 +1,30 @@
+import {portfolioHomeLink} from "../../data/profileData";
+import { educationData } from "../../data/educationData";
+import { experienceData, experienceCard, findExperience, experienceTitle } from "../../data/experienceData";
+import { caseStudies } from "../../data/caseStudies";
+import { ArchiveTemplate, ResponsiveArchive, DetailTemplate, Link, Text, TagList, ContentSection, RelatedLink, RelatedNavigation, CardSection, ArticleSection } from "../index";
+
+const links=[portfolioHomeLink,{href:"/experience",label:"All experience"}];
+export function ExperienceArchive() {
+  return <ArchiveTemplate links={[portfolioHomeLink]} title="Experience Archive" intro="Explore my career across business, user experience and software engineering.">
+    <ResponsiveArchive label="Work experience" headers={["Period","Role","Company","Location","Snapshot"]} cards={experienceData.map(experienceCard)} rows={experienceData.map(entry=>{
+      const {role,company}=experienceTitle(entry.title);
+      return {key:entry.slug,cells:[<Text variant="meta">{entry.period}</Text>,<Link href={`/experience/${entry.slug}`}>{role}</Link>,company,entry.location,entry.description ?? entry.location ?? "—"]};
+    })}/>
+    <CardSection id="education" title="Education" items={educationData}/>
+  </ArchiveTemplate>;
+}
+export function ExperienceDetail({slug}:{slug:string}) {
+  const entry=findExperience(slug);
+  if(!entry)return <DetailTemplate links={links} title="Experience not found" intro="This role is not available."><Link href="/experience">Browse experience</Link></DetailTemplate>;
+  const {role,company}=experienceTitle(entry.title);
+  const index=experienceData.findIndex(item=>item.slug===slug);
+  const newer=experienceData[index-1],older=experienceData[index+1];
+  const related=caseStudies.filter(study=>entry.caseStudySlugs?.includes(study.slug));
+  return <DetailTemplate links={links} title={role} meta={[entry.period,company,entry.location].filter(Boolean).join(" · ")} headerExtra={<>{entry.tags&&<TagList values={entry.tags}/>} {entry.href&&<Link href={entry.href}>Visit {company||"organisation"}</Link>}</>}>
+    <ContentSection id="overview" title="Overview"><Text>{entry.description ?? entry.location ?? "Additional details are not yet available."}</Text></ContentSection>
+    {entry.details?.map((section,i)=><ArticleSection id={`experience-section-${i}`} content={section} key={i}/>)}
+    {related.length>0&&<CardSection id="related-work" title="Related selected work" items={related.map(study=>({period:study.deliveredDate??study.category,title:study.title,description:study.summary,href:`/work/${study.slug}`,tags:[...study.tags]}))}/>}
+    {(newer||older)&&<RelatedNavigation>{newer&&<RelatedLink label="More recent role" title={newer.title} href={`/experience/${newer.slug}`}/>} {older&&<RelatedLink label="Earlier role" title={older.title} href={`/experience/${older.slug}`}/>}</RelatedNavigation>}
+  </DetailTemplate>;
+}

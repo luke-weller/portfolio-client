@@ -1,7 +1,14 @@
 import type { PortfolioCard } from "../types/portfolio";
 
-export const experienceData = [
+export type ExperienceEntry = PortfolioCard & {
+  slug: string;
+  details?: readonly {heading:string;paragraphs:readonly string[];bullets?:readonly string[]}[];
+  caseStudySlugs?: readonly string[];
+};
+
+export const experienceData: readonly ExperienceEntry[] = [
   {
+    slug: "levrx-full-stack-engineer",
     period: "2024 - Present",
     title: "Full Stack Engineer · Levrx Technology Inc.",
     location: "Troy, New York, USA",
@@ -19,11 +26,13 @@ export const experienceData = [
     ],
   },
   {
+    slug: "relocation",
     period: "2023 - 2024",
     title: "Career Break · Relocation",
     location: "From Canterbury, England to Saratoga Springs, NY, USA",
   },
   {
+    slug: "netcompany-software-developer-consultant",
     period: "2021 - 2023",
     title: "Software Developer Consultant · Netcompany",
     location: "London, England",
@@ -33,6 +42,7 @@ export const experienceData = [
     tags: [".NET", "C#", "React", "Node.js", "AWS", "Azure"],
   },
   {
+    slug: "flight-centre-ux-designer",
     period: "2018 - 2020",
     title: "UX Designer · Flight Centre Travel Group",
     location: "London, England",
@@ -42,6 +52,7 @@ export const experienceData = [
     tags: ["UX/UI", "Sketch", "A/B Testing", "Design Systems", "WCAG"],
   },
   {
+    slug: "flight-centre-corporate-account-manager",
     period: "2017 - 2018",
     title: "Corporate Account Manager · Flight Centre Travel Group",
     location: "London, England",
@@ -56,6 +67,7 @@ export const experienceData = [
     ],
   },
   {
+    slug: "flight-centre-international-travel-consultant",
     period: "2017",
     title: "International Travel Consultant · Flight Centre Travel Group",
     location: "London, England",
@@ -63,6 +75,7 @@ export const experienceData = [
       "Sold tailored flights and package holidays across in-store, phone, and digital channels while consistently exceeding sales KPIs.",
   },
   {
+    slug: "stafford-house-programme-coordinator",
     period: "2016",
     title:
       "Activity Programme Coordinator · Stafford House Study Holidays (UK)",
@@ -71,6 +84,7 @@ export const experienceData = [
       "Supported head-office operations by coordinating activity programmes and stock management for 10+ nationwide summer camps.",
   },
   {
+    slug: "fw-mansfield-despatch-administrator",
     period: "2016",
     title: "Despatch Administrator & Progress Tracker · F.W. Mansfield & Son",
     location: "Canterbury, England",
@@ -78,6 +92,7 @@ export const experienceData = [
       "Provided dispatch administration and progress tracking support for camp-related operations and logistics.",
   },
   {
+    slug: "xplore-centre-manager-suffolk",
     period: "2015",
     title: "Centre Manager · Xplore (Klub Group Ltd)",
     location: "Suffolk, England",
@@ -85,6 +100,7 @@ export const experienceData = [
       "Oversaw daily centre operations, staff performance, and logistical planning for a residential activity camp.",
   },
   {
+    slug: "nhs-health-advisor",
     period: "2014 - 2015",
     title: "Health Advisor (Evening and Weekend) · NHS England",
     location: "Ashford, England",
@@ -92,6 +108,7 @@ export const experienceData = [
       "Delivered telephone triage support to the public, following strict healthcare procedures under time pressure.",
   },
   {
+    slug: "xplore-centre-manager-reading",
     period: "2014",
     title: "Centre Manager · Xplore (Klub Group Ltd)",
     location: "Reading, England",
@@ -99,6 +116,7 @@ export const experienceData = [
       "Managed day-to-day camp delivery, team coordination, and activity operations during a seasonal assignment.",
   },
   {
+    slug: "midkent-digital-marketing-intern",
     period: "2014",
     title: "Voluntary Digital Marketing Intern · MidKent College",
     location: "Maidstone, England",
@@ -106,6 +124,7 @@ export const experienceData = [
       "Contributed to social content, SEO basics, and campaign support within the college's digital marketing function.",
   },
   {
+    slug: "the-mall-customer-service-advisor",
     period: "2014",
     title: "Customer Service Advisor (Weekend) · The Mall",
     location: "Maidstone, England",
@@ -113,6 +132,7 @@ export const experienceData = [
       "Ran information desk support, ticket and gift card services, and day-to-day banking tasks for the shopping centre.",
   },
   {
+    slug: "xplore-chief-instructor",
     period: "2013",
     title: "Chief Instructor (Team Leader) · Xplore (Klub Group Ltd)",
     location: "Suffolk, England",
@@ -120,6 +140,7 @@ export const experienceData = [
       "Led activity instructors, supported safety and first-aid readiness, and acted as first point of contact across operations.",
   },
   {
+    slug: "dfs-administrator",
     period: "2012 - 2013",
     title: "Administrator (Weekend) · DFS",
     location: "Maidstone, England",
@@ -127,6 +148,7 @@ export const experienceData = [
       "Handled sales administration, customer communications, finance application processing, and end-of-day banking.",
   },
   {
+    slug: "dovetail-customer-service-trainer",
     period: "2012",
     title: "Customer Service Advisor & Trainer · Dovetail Services",
     location: "Sittingbourne, England",
@@ -134,6 +156,7 @@ export const experienceData = [
       "Provided call-centre customer support, met quality and volume targets, and trained temporary staff during peak periods.",
   },
   {
+    slug: "safestyle-sales-executive",
     period: "2010",
     title: "Sales Executive · Safestyle UK",
     location: "Maidstone, England",
@@ -141,6 +164,7 @@ export const experienceData = [
       "Delivered door-to-door sales as part of a short-term assignment.",
   },
   {
+    slug: "kingswood-apprentice-instructor",
     period: "2010",
     title:
       "Apprentice Activities Instructor & TEFL Teacher · Kingswood Education and Adventure",
@@ -148,6 +172,18 @@ export const experienceData = [
     description:
       "Delivered English lessons, activities, and excursions for international students aged 7-17.",
   },
-] satisfies PortfolioCard[];
+];
 
 export const latestExperienceData = experienceData.slice(0, 5);
+
+export function experienceCard(entry: ExperienceEntry): PortfolioCard {
+  return {...entry, href: `/experience/${entry.slug}`};
+}
+export function findExperience(slug: string) {
+  return experienceData.find(entry=>entry.slug===slug);
+}
+export function experienceTitle(title:string) {
+  const separator=" · ";
+  const index=title.indexOf(separator);
+  return index<0?{role:title,company:""}:{role:title.slice(0,index),company:title.slice(index+separator.length)};
+}

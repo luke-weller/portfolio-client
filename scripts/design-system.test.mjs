@@ -1,0 +1,125 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+const root="src/design-system";
+const layers=["foundations","atoms","molecules","organisms","templates","pages"];
+const list=(dir)=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?list(path.join(dir,entry.name)):[path.join(dir,entry.name)]);
+test("all active UI components are in one atomic hierarchy",()=>{
+  for(const layer of layers) assert.ok(fs.statSync(path.join(root,layer)).isDirectory());
+  for(const file of list("src").filter(f=>f.endsWith(".tsx"))) assert.ok(file.startsWith(root+"/")||["src/index.tsx","src/App.tsx"].includes(file),file);
+});
+test("lower layers do not import higher layers or bypass link/button atoms",()=>{
+  for(let index=1;index<layers.length;index++){
+    for(const file of list(path.join(root,layers[index])).filter(f=>f.endsWith(".tsx"))){
+      const content=fs.readFileSync(file,"utf8");
+      for(const match of content.matchAll(/from\s+["']([^"']+)["']/g)){
+        if(!match[1].startsWith(".")) continue;
+        const target=path.normalize(path.join(path.dirname(file),match[1]));
+        const layer=layers.findIndex(n=>target.startsWith(root+"/"+n+"/"));
+        assert.ok(layer<0||layer<=index,`${file} imports higher layer ${target}`);
+        if(index<5) assert.notEqual(target,root+"/index",`${file} uses barrel from lower layer`);
+      }
+      if(index>1)assert.doesNotMatch(content,/<(?:a|button|input|select|textarea)(?:\s|>)/,`${file} uses unshared control`);
+    }
+  }
+});
+test("all experience entries have unique stable deep links",()=>{
+  const data=fs.readFileSync("src/data/experienceData.ts","utf8");
+  const slugs=[...data.matchAll(/slug: "([a-z0-9-]+)"/g)].map(m=>m[1]);
+  assert.equal(slugs.length,(data.match(/period: "/g)||[]).length);
+  assert.equal(new Set(slugs).size,slugs.length);
+  assert.ok(slugs.includes("levrx-full-stack-engineer"));
+});
+test("authored colour values live in foundations",()=>{
+  for(const file of list(root).filter(f=>f.endsWith(".css")&&!f.includes("/foundations/"))){
+    assert.doesNotMatch(fs.readFileSync(file,"utf8"),/#(?:[\da-f]{3}|[\da-f]{6}|[\da-f]{8})\b|rgba?\(/i,file);
+  }
+});
+
+test("no orphaned TypeScript source modules",()=>{
+  const tsFiles=list("src").filter(f=>/\.tsx?$/.test(f));
+  const visited=new Set();
+  function walk(file){
+    if(visited.has(file))return;
+    visited.add(file);
+    const source=fs.readFileSync(file,"utf8");
+    for(const m of source.matchAll(/(?:from\s+|import\s*)["'](\.[^"']+)["']/g)){
+      const target=path.normalize(path.join(path.dirname(file),m[1]));
+      const found=[target,target+".ts",target+".tsx",path.join(target,"index.ts"),path.join(target,"index.tsx")].find(f=>tsFiles.includes(f));
+      if(found)walk(found);
+    }
+  }
+  walk("src/index.tsx");
+  assert.deepEqual(tsFiles.filter(f=>!visited.has(f)),[]);
+});
+
+test("lower atomic layers do not depend on portfolio-specific content",()=>{
+  for(const layer of ["atoms","molecules","organisms","templates"]){
+    for(const file of list(path.join(root,layer)).filter(f=>f.endsWith(".tsx"))){
+      const content=fs.readFileSync(file,"utf8");
+      for(const m of content.matchAll(/from\s+["']([^"']+)["']/g)){
+        if(m[1].startsWith(".")){
+          const target=path.normalize(path.join(path.dirname(file),m[1]));
+          assert.ok(!target.startsWith("src/data/"),file+" imports business content");
+        }
+      }
+    }
+  }
+});
+test("critical foreground and control border pairs meet contrast targets",()=>{
+  const {tokens}=JSON.parse(fs.readFileSync(root+"/foundations/token-registry.json","utf8"));
+  const values=Object.fromEntries(tokens.map(x=>[x.name,x.value]));
+  const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+  const lum=v=>v.map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4).reduce((a,n,i)=>a+n*[.2126,.7152,.0722][i],0);
+  const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+  const canvas=rgb(values["--bg-primary"]),hoverRaw=values["--surface-hover"].match(/[\d.]+/g).map(Number);
+  const hover=canvas.map((v,i)=>(hoverRaw[i]/255)*hoverRaw[3]+v*(1-hoverRaw[3]));
+  for(const key of ["--text-primary","--text-secondary","--text-muted","--accent","--status-success","--status-warning","--status-error"]){
+    assert.ok(contrast(rgb(values[key]),canvas)>=4.5,key+" on canvas");
+    assert.ok(contrast(rgb(values[key]),hover)>=4.5,key+" on hover");
+  }
+  assert.ok(contrast(rgb(values["--control-border"]),canvas)>=3);
+  assert.ok(contrast(rgb(values["--control-border"]),hover)>=3);
+});
+test("style guide consumes the authoritative token registry",()=>{
+  const source=fs.readFileSync(root+"/pages/DesignSystemPage.tsx","utf8");
+  assert.match(source,/import registry from ["']\.\.\/foundations\/token-registry\.json["']/);
+  assert.match(source,/registry\.tokens\.filter/);
+});
+
+test("repeated card and article compositions stay in the shared organisms",()=>{
+  const pages=path.join(root,"pages");
+  for(const name of ["HomeContent.tsx","ExperiencePage.tsx"]){
+    const content=fs.readFileSync(path.join(pages,name),"utf8");
+    assert.match(content,/<CardSection\b/);
+    assert.doesNotMatch(content,/<CardList\b|<SectionFooterLink\b/);
+  }
+  for(const name of ["ExperiencePage.tsx","WorkPage.tsx"]){
+    const content=fs.readFileSync(path.join(pages,name),"utf8");
+    assert.match(content,/<ArticleSection\b/);
+    assert.doesNotMatch(content,/section\.paragraphs\.map/);
+    assert.match(content,/<ResponsiveArchive\b/);
+  }
+  assert.doesNotMatch(fs.readFileSync(root+"/templates/PageTemplates.tsx","utf8"),/Luke Weller|function ResponsiveArchive/);
+});
+
+test("library reference content uses mobile-friendly directory and reference compositions",()=>{
+  const source=fs.readFileSync(root+"/pages/DesignSystemPage.tsx","utf8");
+  assert.match(source,/<DirectoryList\b/);
+  assert.match(source,/<ReferenceList\b/);
+  assert.doesNotMatch(source,/<DataTable\b/);
+});
+
+test("editorial redesign retains the approved colour palette and uses shared compositions",()=>{
+  const registry=JSON.parse(fs.readFileSync(root+"/foundations/token-registry.json","utf8"));
+  return import("node:crypto").then(({createHash})=>{
+    const digest=createHash("sha256").update(JSON.stringify(registry.tokens.filter(t=>t.group==="colour"))).digest("hex");
+    assert.equal(digest,"434c61558ac2ed67bdd8268efa49af437a82c544d7f42eb6260b9744836c972e","Colour changes require an intentional brand decision.");
+    const profile=fs.readFileSync(root+"/organisms/ProfilePanel.tsx","utf8");
+    assert.match(profile,/<SectionNavigation\b/);
+    assert.doesNotMatch(profile,/isMobileNavPinned|navSentinelRef/);
+    const template=fs.readFileSync(root+"/templates/PageTemplates.tsx","utf8");
+    assert.equal((template.match(/<PageHeader\b/g)||[]).length,2);
+  });
+});

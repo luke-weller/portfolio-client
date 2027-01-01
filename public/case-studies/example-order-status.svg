@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title">
+<title id="title">Illustrative order progress workflow</title>
+<rect width="720" height="360" rx="18" fill="#111d30"/>
+<text x="32" y="38" fill="#67d3ff" font-family="system-ui,sans-serif" font-size="14" font-weight="700">ILLUSTRATIVE WORKFLOW</text>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#cfd8e3">
+<rect x="32" y="66" width="280" height="72" rx="10" fill="#192942" stroke="#536983"/><text x="50" y="93" font-weight="700">Source A</text><text x="50" y="117" fill="#a8b3c7">Order confirmed</text>
+<rect x="408" y="66" width="280" height="72" rx="10" fill="#192942" stroke="#536983"/><text x="426" y="93" font-weight="700">Source B</text><text x="426" y="117" fill="#a8b3c7">Carrier event</text>
+<path d="M172 138V165H360M548 138V165H360V188" fill="none" stroke="#67d3ff" stroke-width="2"/>
+<rect x="32" y="190" width="656" height="136" rx="12" fill="#0b1220" stroke="#536983"/>
+<text x="50" y="219" font-weight="700">Customer progress</text><path d="M118 255H602" stroke="#536983" stroke-width="3"/>
+<circle cx="118" cy="255" r="9" fill="#67d3ff"/><circle cx="360" cy="255" r="9" fill="#67d3ff"/><circle cx="602" cy="255" r="9" fill="#0b1220" stroke="#67d3ff" stroke-width="3"/>
+<text x="118" y="291" text-anchor="middle">Received</text><text x="360" y="291" text-anchor="middle">Preparing</text><text x="602" y="291" text-anchor="middle">Dispatched</text>
+</g></svg>

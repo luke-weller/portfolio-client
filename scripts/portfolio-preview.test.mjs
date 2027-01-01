@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cloudflarePreview, previewOrigin, verifyRoute } from './portfolio-preview.mjs';
+import { cloudflarePreview, previewOrigin, verifyRoute, isPortfolioAccessRedirect } from './portfolio-preview.mjs';
 
 const sha = 'a'.repeat(40);
 const preview = 'https://c76c95ff.portfolio-client-6vk.pages.dev';
@@ -30,7 +30,19 @@ test('requires rendered content rather than SPA shell or a fallback route', () =
   verifyRoute('/', '<h1>Luke Weller</h1><a href="/experience">Experience</a>');
   verifyRoute('/experience', '<h1 class="title">Experience Archive</h1>');
   verifyRoute('/work', '<h1>Selected Work</h1>');
+  verifyRoute('/design-system/states', '<h1>Forms and states</h1>');
   assert.throws(() => verifyRoute('/', '<div id="root"></div>'), /Missing rendered heading/);
   assert.throws(() => verifyRoute('/', '<h1>Luke Weller</h1>'), /missing the Experience archive link/);
   assert.throws(() => verifyRoute('/experience', '<h1>Luke Weller</h1>'), /Experience Archive/);
+});
+
+import "./design-system.test.mjs";
+
+
+test('recognizes only the configured Access login host; never forward credentials to an arbitrary redirect',()=>{
+  assert.equal(isPortfolioAccessRedirect(302,'https://lukeweller.cloudflareaccess.com/cdn-cgi/access/login'),true);
+  for(const url of ['https://lukeweller.cloudflareaccess.com.example.com/','http://lukeweller.cloudflareaccess.com/','https://other.cloudflareaccess.com/','https://example.org/','/login','https://user@lukeweller.cloudflareaccess.com/']){
+    assert.equal(isPortfolioAccessRedirect(302,url),false);
+  }
+  assert.equal(isPortfolioAccessRedirect(200,'https://lukeweller.cloudflareaccess.com/'),false);
 });
