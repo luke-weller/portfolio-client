@@ -151,7 +151,8 @@
   }
 
   .portfolio-card::before {
-    inset: 0 -0.65rem;
+    /* Keep the decorative focus/hover surface inside mobile gutters at enlarged text sizes. */
+    inset: 0;
   }
 }
 

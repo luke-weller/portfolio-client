@@ -1,5 +1,5 @@
 import {portfolioHomeLink} from "../../data/profileData";
-import {useState} from "react";
+import {useEffect,useState} from "react";
 import registry from "../foundations/token-registry.json";
 import {ArchiveTemplate,ContentSection,Heading,Text,Button,Link,TagList,Actions,Notice,Panel,FilterGroup,PortfolioCard,StepSimulation,RelatedLink,Field,Choice,FormStateExample,ResponsiveArchive,CardSection,ArticleSection,ReferenceList,DirectoryList,Disclosure} from "../index";
 
@@ -24,7 +24,13 @@ function TokenList({groups,label}:{groups:readonly string[];label:string}) {
   return <ReferenceList label={label} entries={registry.tokens.filter(token=>groups.includes(token.group)).map(token=>({key:token.name,label:token.label,value:<span className="ds-token-name">{token.name} · {token.value}</span>,description:token.usage}))}/>;
 }
 export function DesignSystemPage({section=""}:{section?:string}) {
-  const legacyHash=section?section:window.location.hash.slice(1);
+  const [hash,setHash]=useState(()=>window.location.hash.slice(1));
+  useEffect(()=>{
+    const updateHash=()=>setHash(window.location.hash.slice(1));
+    window.addEventListener("hashchange",updateHash);
+    return ()=>window.removeEventListener("hashchange",updateHash);
+  },[]);
+  const legacyHash=section||hash;
   const selectedId=legacyHash==="foundations"?"colours":legacyHash;
   const chapter=chapters.find(item=>item.id===selectedId);
   const [selection,setSelection]=useState<typeof choices[number]>("All");
