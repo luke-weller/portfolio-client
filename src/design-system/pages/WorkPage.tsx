@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {visibleCaseStudies,findCaseStudy,filterCaseStudies,isSafeDemoUrl,isSafeImagePath,studyCard} from "../../data/caseStudies";
-import {ArchiveTemplate,CardList,DetailTemplate,Link,Text,TagList,FilterGroup,ArticleSection,StepSimulation,Panel,Heading,ContentSection} from "../index";
+import {ArchiveTemplate,CardList,DetailTemplate,Link,Text,MetadataList,FilterGroup,ArticleSection,StepSimulation,Panel,Heading,ContentSection} from "../index";
 
 const categories=["All","Professional","Personal"] as const;
 
@@ -19,21 +19,17 @@ export function CaseStudyDetail({slug}:{slug:string}) {
   if(!study)return <DetailTemplate title="Case study not found" intro="The requested work is not available."><Link href="/work">Browse selected work</Link></DetailTemplate>;
 
   const meta=study.status==="Illustrative"?"Fictional example":`${study.category} · ${study.status}`;
-  return <DetailTemplate title={study.title} meta={meta} intro={study.summary}>
-    {study.sections.map((section,i)=><ArticleSection key={i} id={`section-${i}`} content={{
-      heading:section.heading,paragraphs:section.paragraphs,
-      ...(section.quote?{quote:section.quote}:{}),
-      ...(section.bullets?{bullets:section.bullets}:{}),
-      ...(section.comparison?{comparison:{headers:section.comparison.headers,rows:section.comparison.rows.map(([scenario,outcome])=>({key:scenario,cells:[scenario,outcome]}))}}:{}),
-      ...(section.images?{images:section.images.filter(image=>isSafeImagePath(image.src)&&image.alt.trim())}:{})
+  return <DetailTemplate back={{href:"/work",label:"← Selected work"}} title={study.title} meta={meta} intro={study.summary}>
+    {study.sections.map((section,index) => <ArticleSection key={index} id={`section-${index}`} content={{
+      ...section,
+      images:(section.images??[]).filter(image=>isSafeImagePath(image.src)&&image.alt.trim())
     }}/>)}
     {study.demo?.kind==="simulation"&&<StepSimulation steps={study.demo.steps}/>}
     {study.demo?.kind==="live"&&isSafeDemoUrl(study.demo.href)&&<Panel><Heading>Try it yourself</Heading><Link href={study.demo.href}>{study.demo.label}</Link></Panel>}
     <ContentSection id="methods" title="Focus and methods">
       <Text>{study.focus}</Text>
-      <TagList values={study.tags}/>
+      <MetadataList label="Methods and technologies" values={study.methods}/>
       {study.status!=="Illustrative"&&<Text variant="meta">Last reviewed: {study.lastReviewed}</Text>}
     </ContentSection>
-    <Link href="/work">All selected work</Link>
   </DetailTemplate>;
 }

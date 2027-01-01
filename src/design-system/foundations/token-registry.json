@@ -54,7 +54,7 @@
       "value": "rgba(39, 52, 74, .25)",
       "group": "colour",
       "label": "Surface",
-      "usage": "Neutral records, tags and inactive controls."
+      "usage": "Neutral record interaction and inactive control surfaces."
     },
     {
       "name": "--focus-color",
@@ -176,39 +176,18 @@
       "usage": "4px spacing scale at a 16px root font size."
     },
     {
-      "name": "--space-16",
-      "value": "4rem",
-      "group": "spacing",
-      "label": "64px nominal",
-      "usage": "4px spacing scale at a 16px root font size."
-    },
-    {
-      "name": "--space-24",
-      "value": "6rem",
-      "group": "spacing",
-      "label": "96px nominal",
-      "usage": "4px spacing scale at a 16px root font size."
-    },
-    {
       "name": "--radius-sm",
       "value": ".5rem",
       "group": "layout",
       "label": "Radius sm",
-      "usage": "Shared layout foundation."
+      "usage": "Buttons, focus rectangles and related compact controls."
     },
     {
       "name": "--radius-md",
       "value": ".75rem",
       "group": "layout",
       "label": "Radius md",
-      "usage": "Shared layout foundation."
-    },
-    {
-      "name": "--radius-pill",
-      "value": "999px",
-      "group": "layout",
-      "label": "Radius pill",
-      "usage": "Shared layout foundation."
+      "usage": "Content panels and figures."
     },
     {
       "name": "--target-size",
@@ -229,21 +208,21 @@
       "value": "1280px",
       "group": "layout",
       "label": "Max width",
-      "usage": "Shared layout foundation."
+      "usage": "Maximum site shell and homepage width."
     },
     {
       "name": "--content-width",
       "value": "760px",
       "group": "layout",
       "label": "Content width",
-      "usage": "Shared layout foundation."
+      "usage": "Readable detail and library column width."
     },
     {
       "name": "--archive-width",
       "value": "1100px",
       "group": "layout",
       "label": "Archive width",
-      "usage": "Shared layout foundation."
+      "usage": "Archive content width."
     },
     {
       "name": "--control-border",
@@ -288,38 +267,42 @@
       "usage": "Separation between major content groups."
     },
     {
-      "name": "--card-pad",
+      "name": "--related-link-pad",
       "value": "clamp(var(--space-4),2.5vw,var(--space-6))",
       "group": "layout",
-      "label": "Card padding",
-      "usage": "Consistent internal space for self-contained records."
+      "label": "Related link padding",
+      "usage": "Fluid internal spacing for contextual navigation links."
+    },
+    {
+      "name": "--motion-destination",
+      "value": "800ms",
+      "group": "motion",
+      "label": "Destination highlight",
+      "usage": "Short, noninteractive heading highlight; keyboard focus remains visible while a control is focused."
+    },
+    {
+      "name": "--nav-offset",
+      "value": "calc(var(--target-size) + var(--space-3))",
+      "group": "layout",
+      "label": "Sticky navigation offset",
+      "usage": "Initial scroll offset, replaced by the measured navigation height on each resize; disabled on very short viewports."
     }
   ],
   "breakpoints": [
     {
-      "name": "compact",
+      "name": "compact navigation",
+      "maxWidth": 600,
+      "usage": "Tighten primary navigation and give major sections comfortable separation."
+    },
+    {
+      "name": "compact references",
       "maxWidth": 700,
-      "usage": "Stack reference rows and related navigation."
+      "usage": "Stack reference rows and related navigation; reduce breadcrumb spacing."
     },
     {
-      "name": "small",
-      "maxWidth": 768,
-      "usage": "Use stacked cards and full-width content."
-    },
-    {
-      "name": "wide-content",
+      "name": "stacked records",
       "maxWidth": 899,
-      "usage": "Use stacked archive/paired comparison cards and a single-column introduction where needed."
-    },
-    {
-      "name": "tablet",
-      "maxWidth": 1024,
-      "usage": "Keep a compact, in-flow navigation and readable single-column layout where needed."
-    },
-    {
-      "name": "reduced-desktop",
-      "maxWidth": 1200,
-      "usage": "The fluid page gutter decreases as the available width decreases."
+      "usage": "Stack record title, metadata and description, and display paired comparison as reference rows. Wider views use two-column records and a semantic table."
     }
   ],
   "responsive": []

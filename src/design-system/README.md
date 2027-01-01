@@ -4,8 +4,8 @@ One implementation, one theme. The library demonstrates components used by the p
 
 ## Structure
 - **Foundations:** ten semantic colour tokens, five type sizes, system font, 4px spacing base, responsive content and archive widths, focus and motion. Preserve navy and blue, use two text levels, and reserve accent for navigation and interaction. Add status colours only when an actual feature needs them.
-- **Atoms:** heading, text, link, button, tag and brand icon. Use native semantic controls, sufficient contrast and visible keyboard focus.
-- **Molecules:** portfolio record, tags, actions, panels, figures, sections, filter group, related links, reference lists, responsive comparison and library directory/swatches/disclosure.
+- **Atoms:** heading, text, link, button and brand icon. Use native semantic controls, sufficient contrast and visible keyboard focus.
+- **Molecules:** portfolio record, plain metadata list, actions, panels, figures, sections, filter group, related links, reference lists, responsive comparison and library directory/swatches/disclosure.
 - **Organisms:** record collection and section, article, profile, navigation, footer and interactive step walkthrough.
 - **Templates:** site shell, home, archive and detail. Work, experience and education share a single responsive record layout.
 - **Pages:** portfolio and the six-layer public library.
@@ -27,3 +27,5 @@ Run token drift, architecture, immutable build, type and browser/accessibility c
 
 ## Guidance
 [Brad Frost: Atomic Design](https://atomicdesign.bradfrost.com/chapter-2/), [NN/g: Visual hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/), [W3C: WCAG 2.2](https://www.w3.org/TR/WCAG22/) and [portfolio UX redesign](../../docs/portfolio-ux-redesign.md).
+
+The [source adoption audit](../../docs/portfolio-code-audit.md) records the actual remaining conditional paths and the removal of unused rules. Automated checks now reject unused or undefined foundation tokens, stale breakpoint catalogues, unimported stylesheets and unreferenced case-study assets.

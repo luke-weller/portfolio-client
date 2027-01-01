@@ -1,6 +1,5 @@
-import ProfilePanel from "../organisms/ProfilePanel";
 import HomeContent from "./HomeContent";
-import {Actions,Link,HomeTemplate} from "../index";
+import {Actions,Link,HomeTemplate,ProfilePanel} from "../index";
 import {profileData} from "../../data/profileData";
 
 export default function HomePage() {

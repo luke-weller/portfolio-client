@@ -9,14 +9,24 @@
   margin-inline:auto;
   padding-inline:var(--page-gutter);
 }
-.portfolio-site__header {padding-top:var(--space-2);}
+/* Sticky, in-flow navigation is compact and never overlays target content. */
+.portfolio-site__header {
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:var(--bg-primary);
+  padding-top:var(--space-2);
+}
+@media (max-height:360px) {
+  .portfolio-site__header {position:static;}
+}
 .portfolio-site__footer {margin-top:var(--section-gap);}
 .portfolio-layout {
   width:min(100%,var(--max-width));
   margin-inline:auto;
   padding:var(--space-6) var(--page-gutter);
   display:grid;
-  gap:var(--space-6);
+  gap:var(--section-gap);
   align-content:start;
   min-width:0;
 }
@@ -30,12 +40,13 @@
   scroll-margin-top:var(--space-4);
   gap:var(--space-3);
 }
+.portfolio-main,
 .portfolio-main > .ds-section + .ds-section {
   border-top:1px solid var(--surface-border);
   padding-top:var(--space-6);
 }
 @media (max-width:600px) {
-  .portfolio-main > .ds-section + .ds-section {padding-top:var(--space-8);}
+  .portfolio-main, .portfolio-main > .ds-section + .ds-section {padding-top:var(--space-8);}
 }
 
 .portfolio-footer {
@@ -69,7 +80,7 @@
   color:var(--text-secondary);
 }
 .portfolio-footer__social svg {width:1.35rem;height:1.35rem;fill:currentColor;}
-.portfolio-footer__social:hover {background:var(--surface-hover);color:var(--accent);}
+@media (hover:hover) and (pointer:fine) {.portfolio-footer__social:hover {background:var(--surface-hover);color:var(--accent);}}
 .portfolio-footer__credits {max-width:65ch;overflow-wrap:anywhere;}
 
 /* The skip link is visible only when reached by keyboard navigation. */

@@ -2,31 +2,15 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--target-size);
-  gap: 0.35rem;
+  gap: var(--space-2);
   color: var(--text-primary);
   text-decoration: none;
   transition: color var(--motion-fast) ease;
 }
 
-.app-link__arrow {
-  display: inline-block;
-  transition: transform var(--motion-fast) ease;
-}
-
-.app-link:hover,
-.app-link:focus-visible {
-  color: var(--accent);
-}
-
-.app-link--external:hover .app-link__arrow,
-.app-link--external:focus-visible .app-link__arrow {
-  transform: translate(3px, -3px);
-}
-
-.app-link--internal:hover .app-link__arrow,
-.app-link--internal:focus-visible .app-link__arrow {
-  transform: translateX(3px);
-}
+.app-link__arrow {display:inline-block;}
+.app-link:focus-visible {color:var(--accent);}
+@media (hover:hover) and (pointer:fine) {.app-link:hover {color:var(--accent);}}
 
 .ds-inline-link { text-decoration:underline; text-underline-offset:.18em; text-decoration-thickness: .08em; }
 
