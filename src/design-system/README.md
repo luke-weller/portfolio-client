@@ -49,3 +49,6 @@ The public library uses a concise group directory and focused, directly linkable
 
 ## Editorial redesign
 The site template owns one visible primary navigation and shared footer. Home has a compact profile introduction followed by work, four role summaries and About. Work, experience and archive lists use the identical title-led card molecule; the collection controls the grid/list composition. PageHeader places the article introduction once, while paired comparisons stack through ResponsiveComparison. Colour roles are unchanged. The research decisions, acceptance targets and limitations are documented in [portfolio UX redesign](../../docs/portfolio-ux-redesign.md).
+
+
+The public library follows the code hierarchy: Foundations, Atoms, Molecules, Organisms, Templates, Pages. Foundation topics are nested under Foundations; state examples live with the nearest owning component. The layout guide documents the actual tokens, responsive breakpoints, widths, gutters, control sizing and focus rules. The site layout includes a keyboard skip link and one main landmark per page. Browser tests check native semantics, focus, labels, state and live feedback; a manual assistive-technology pass is still a separate verification step.

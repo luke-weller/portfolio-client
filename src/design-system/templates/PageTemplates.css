@@ -77,3 +77,10 @@
 .portfolio-footer__social svg {width:1.35rem;height:1.35rem;fill:currentColor;}
 .portfolio-footer__social:hover {background:var(--surface-hover);color:var(--accent);}
 .portfolio-footer__credits {max-width:65ch;overflow-wrap:anywhere;}
+
+/* The skip link is visible only when reached by keyboard navigation. */
+.ds-skip-link {
+  position:absolute;top:var(--space-2);left:var(--page-gutter);z-index:10;
+  clip-path:inset(50%);white-space:nowrap;
+}
+.ds-skip-link:focus {clip-path:none;background:var(--bg-primary);}
