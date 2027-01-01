@@ -1,14 +1,29 @@
+.portfolio-site {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+.portfolio-site > main {flex:1;}
+.portfolio-site__header,.portfolio-site__footer {
+  width:min(100%,var(--max-width));
+  margin-inline:auto;
+  padding-inline:var(--page-gutter);
+}
+.portfolio-site__header {padding-top:var(--space-2);}
+.portfolio-site__footer {margin-top:var(--section-gap);}
 .portfolio-layout {
   width:min(100%,var(--max-width));
   margin-inline:auto;
-  padding:var(--page-gutter) var(--page-gutter);
+  padding:var(--space-6) var(--page-gutter);
   display:grid;
-  gap:var(--section-gap);
+  gap:var(--space-6);
+  align-content:start;
   min-width:0;
 }
 .portfolio-main {
   display:grid;
   gap:var(--section-gap);
+  align-content:start;
   min-width:0;
 }
 .portfolio-main > .ds-section {

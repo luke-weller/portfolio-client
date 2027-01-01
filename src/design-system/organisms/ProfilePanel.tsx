@@ -1,27 +1,20 @@
 import type {ReactNode} from "react";
-import type {NavSection} from "../../types/portfolio";
 import {Heading,Text} from "../atoms/Primitives";
-import {SectionNavigation} from "./Navigation";
 import "./ProfilePanel.css";
 
-export type ProfilePanelProps = {
-  name:string; title:string; summary:string; sections:readonly NavSection[];
+type ProfilePanelProps={
+  name:string;
+  title:string;
+  summary:string;
   actions?:ReactNode;
 };
 
-/** Identity and decision-making cues occupy one compact, non-fixed introduction. */
-export default function ProfilePanel({name,title,summary,sections,actions}:ProfilePanelProps) {
+/** A short, content-led introduction; navigation belongs to the site shell. */
+export default function ProfilePanel({name,title,summary,actions}:ProfilePanelProps) {
   return <header className="profile-intro">
-    <div className="profile-intro__hero">
-      <div className="profile-intro__identity">
-        <Heading level={1} variant="title" className="profile-intro__name">{name}</Heading>
-        <Text className="profile-intro__role">{title}</Text>
-      </div>
-      <div className="profile-intro__context">
-        <Text>{summary}</Text>
-        {actions}
-      </div>
-    </div>
-    <SectionNavigation sections={sections}/>
+    <Heading level={1} variant="title">{name}</Heading>
+    <Text className="profile-intro__role">{title}</Text>
+    <Text>{summary}</Text>
+    {actions}
   </header>;
 }

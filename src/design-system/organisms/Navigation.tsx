@@ -1,36 +1,43 @@
-import {useEffect,useState,type MouseEvent,type ReactNode} from "react";
-import type {NavSection} from "../../types/portfolio";
+import {useEffect,useState,type ReactNode} from "react";
 import Link from "../atoms/Link";
 
-export function Breadcrumbs({links}:{links:readonly {href:string;label:string}[]}) {
-  return <nav className="ds-nav" aria-label="Page navigation"><ol>{links.map(link=><li key={link.href}><Link href={link.href} showArrow={false}>{link.label}</Link></li>)}</ol></nav>;
+type NavLink={href:string;label:string};
+
+export function Breadcrumbs({links}:{links:readonly NavLink[]}) {
+  return <nav className="ds-nav" aria-label="Page navigation">
+    <ol>{links.map(link=><li key={link.href}><Link href={link.href} showArrow={false}>{link.label}</Link></li>)}</ol>
+  </nav>;
 }
+
 export function RelatedNavigation({children}:{children:ReactNode}) {
   return <nav className="ds-related-nav" aria-label="Related experience">{children}</nav>;
 }
 
-/** Visible anchors in document flow: no overlay, fixed chrome or hidden menu. */
-export function SectionNavigation({sections}:{sections:readonly NavSection[]}) {
-  const [active,setActive]=useState(()=>window.location.hash.slice(1));
+/** One visible, ordinary link-based navigation across visitor pages. */
+export function PrimaryNavigation({links,currentPath}:{links:readonly NavLink[];currentPath:string}) {
+  const [hash,setHash]=useState(()=>window.location.hash);
   useEffect(()=>{
-    const update=()=>setActive(window.location.hash.slice(1));
+    const update=()=>{
+      setHash(window.location.hash);
+      // Keep direct and historical homepage fragments accessible after React renders.
+      if(currentPath!=="/"||!window.location.hash)return;
+      const target=document.getElementById(window.location.hash.slice(1));
+      if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start",behavior:"auto"});}
+    };
+    update();
     window.addEventListener("hashchange",update);
-    window.addEventListener("popstate",update);
-    return ()=>{window.removeEventListener("hashchange",update);window.removeEventListener("popstate",update);};
-  },[]);
-  function navigate(event:MouseEvent<HTMLAnchorElement>,id:string) {
-    if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-    const target=document.getElementById(id);
-    if(!target)return;
-    event.preventDefault();
-    if(window.location.hash!=="#"+id)window.history.pushState(null,"","#"+id);
-    setActive(id);
-    target.focus({preventScroll:true});
-    target.scrollIntoView({block:"start",behavior:"auto"});
-  }
-  return <nav className="ds-section-nav" aria-label="Section navigation">
-    <ul>{sections.map(({id,label})=><li key={id}>
-      <Link href={"#"+id} variant="bare" showArrow={false} aria-current={id===active?"location":undefined} onClick={event=>navigate(event,id)}>{label}</Link>
-    </li>)}</ul>
+    return ()=>window.removeEventListener("hashchange",update);
+  },[currentPath]);
+
+  return <nav className="ds-primary-nav" aria-label="Portfolio navigation">
+    <ul>{links.map(({href,label})=>{
+      const current=href.includes("#") ? href===currentPath+hash
+        : href==="/" ? currentPath==="/"&&!hash
+        : currentPath===href||currentPath.startsWith(href+"/");
+      return <li key={href}>
+        <Link href={href} variant="bare" showArrow={false}
+          aria-current={current?(href===currentPath?"page":"location"):undefined}>{label}</Link>
+      </li>;
+    })}</ul>
   </nav>;
 }

@@ -1,10 +1,10 @@
-import type { PortfolioCard } from "../types/portfolio";
+import type { PortfolioCard, ParagraphContent } from "../types/portfolio";
 
 export type ExperienceEntry = PortfolioCard & {
   slug: string;
   featured?: boolean;
   teaser?: string;
-  details?: readonly {heading:string;paragraphs:readonly string[];bullets?:readonly string[]}[];
+  details?: readonly {heading:string;paragraphs:readonly ParagraphContent[];bullets?:readonly string[]}[];
   caseStudySlugs?: readonly string[];
 };
 
@@ -16,7 +16,6 @@ export const experienceData: readonly ExperienceEntry[] = [
     period: "2024 - Present",
     title: "Full Stack Engineer · Levrx Technology Inc.",
     location: "Troy, New York, USA",
-    description: "Levrx brings pharmacy pricing, insurance information and medication options into a digital experience. My role sits across backend engineering and the web and mobile products that people use to navigate that information.",
     href: "https://levrx.com",
     tags: [
       "Java",
@@ -27,13 +26,42 @@ export const experienceData: readonly ExperienceEntry[] = [
       "React Native",
       "Typescript",
     ],
-    details: [{
-      heading: "Making complex healthcare workflows usable",
-      paragraphs: [
-        "One area I have worked on is configurable status tracking, alongside third-party integrations and webhooks. The challenge is to represent a process reliably behind the scenes and make its progress understandable on the interface. I work with Java, Spring Boot, MySQL and AWS on the backend, and React and React Native on the front end.",
-        "This is where my background in UX and business comes together with software engineering. I want to understand what the business and the people using the product need, then make the underlying system and the experience work together. That is the kind of product engineering I want to keep doing.",
-      ],
-    }],
+    details: [
+      {
+        "heading": "Making healthcare more understandable",
+        "paragraphs": [
+          "Levrx builds technology that helps people navigate prescription costs, insurance coverage and medication options. From an engineering perspective, that connection between complicated business processes and a simple experience is what makes the work interesting to me."
+        ]
+      },
+      {
+        "heading": "Connecting the pieces",
+        "paragraphs": [
+          "One of the most interesting pieces of work I've been involved in is configurable status tracking. Rather than treating progress as a label on a screen, I work on the systems that represent the process itself: the backend workflows, integrations and events that keep it up to date, as well as the web and mobile interfaces that help people understand what's happening.",
+          "I work across Java, Spring Boot, MySQL and AWS, alongside React and React Native. Being able to talk through the requirements with Product and then work across the stack means I can look at how the whole thing fits together, rather than seeing the interface and backend as two separate problems."
+        ]
+      },
+      {
+        "heading": "What the work involves",
+        "paragraphs": [
+          "The engineering role spans the life of a feature, from understanding what the product needs through implementation, testing and support. In healthcare, the job is not just about displaying information. The service needs reliable data and workflows behind the scenes, and the interface needs to explain what that means for the person using it.",
+          "My work spans backend services, database-backed workflows, third-party integrations and webhooks, alongside the web and mobile applications. Configurable status tracking is an example: I have to think about the events driving a process, how they are represented in software and how to communicate progress clearly.",
+          "I particularly enjoy working with Product to turn a business requirement into something practical. I want to understand the intended experience before deciding how to build it, then work through the implementation myself."
+        ]
+      },
+      {
+        "heading": "The kind of engineer I want to be",
+        "paragraphs": [
+          [
+            "My ",
+            {
+              "label": "background in UX",
+              "href": "/experience/flight-centre-ux-designer"
+            },
+            " means I still pay attention to how a workflow feels to the person using it. My development experience means I can also work through the technical constraints behind that experience. The work I find most rewarding brings those two sides together."
+          ]
+        ]
+      }
+    ],
   },
   {
     slug: "relocation",
@@ -48,16 +76,38 @@ export const experienceData: readonly ExperienceEntry[] = [
     period: "2021 - 2023",
     title: "Software Developer Consultant · Netcompany",
     location: "London, England",
-    description: "Netcompany delivers digital systems for organisations across Europe, including public and private sector services. In London, I worked as a software developer consultant, translating client requirements into software within international agile teams.",
     href: "https://netcompany.com",
     tags: [".NET", "C#", "React", "Node.js", "AWS", "Azure"],
-    details: [{
-      heading: "From design into full-stack engineering",
-      paragraphs: [
-        "My experience covered C# and .NET, React and Node.js, with work involving AWS and Azure. I gained experience in delivering production software as part of a team, where requirements, implementation decisions and maintainability all have to fit together.",
-        "Coming from UX, it gave me a deeper appreciation of how a design becomes a working service. I still care about the interface, but I also care about the code, data and reliability that make it possible.",
-      ],
-    }],
+    details: [
+      {
+        "heading": "Moving from design into engineering",
+        "paragraphs": [
+          [
+            "After ",
+            {
+              "label": "working in UX",
+              "href": "/experience/flight-centre-ux-designer"
+            },
+            ", I moved into software development at Netcompany, a digital technology consultancy working with organisations across Europe. I wanted to understand the other side of the products I had been designing: how they were built, maintained and delivered as working software."
+          ]
+        ]
+      },
+      {
+        "heading": "What development consulting looked like",
+        "paragraphs": [
+          "The consulting model means delivering software within a client's existing requirements and technology, with a shared responsibility for the system rather than an isolated design. Working in international agile teams gave me experience in collaborative delivery and the need for software to make sense to the engineers maintaining it as well as to the people using it.",
+          "My remit spanned frontend and backend development. On the frontend I worked with React; on the backend I had experience with C# and .NET as well as Node.js. The wider engineering environment included AWS and Azure. It was an opportunity to see how the different layers of a production system fit together."
+        ]
+      },
+      {
+        "heading": "Learning through delivery",
+        "paragraphs": [
+          "In London, I worked with international agile teams to deliver frontend and backend software for European clients. I had the opportunity to work with technologies including .NET, C#, React, Node.js, AWS and Azure, learning to work through requirements within the constraints of a real production system.",
+          "Consulting taught me to think beyond a design or a requirement in isolation. A solution has to fit the existing system, be maintainable by the next developer and genuinely serve the needs of the organisation paying for it.",
+          "That move from design to engineering was an important step for me. It meant I could bring an idea further than the design stage, without losing sight of the reason for building it."
+        ]
+      }
+    ],
   },
   {
     slug: "flight-centre-ux-designer",
@@ -66,16 +116,39 @@ export const experienceData: readonly ExperienceEntry[] = [
     period: "2018 - 2020",
     title: "UX Designer · Flight Centre Travel Group",
     location: "London, England",
-    description: "Flight Centre sells both leisure and corporate travel, where customers make complicated decisions about destinations, itineraries, dates and budgets. I had already worked directly with travellers and business customers at Flight Centre before moving into UX, which gave me a useful perspective on how those decisions are made.",
     href: "https://www.flightcentre.co.uk",
     tags: ["UX/UI", "Sketch", "A/B Testing", "Design Systems", "WCAG"],
-    details: [{
-      heading: "Designing for real travel decisions",
-      paragraphs: [
-        "As a UX designer, I led mobile redesign initiatives using user research, atomic design and experimentation. I worked on a more consistent design system, paying attention to accessible interactions and the way components fit together across the experience. My focus was on making journeys clearer and using testing to inform the design, rather than relying on visual preference alone.",
-        "That combination of research, commercial understanding and reusable design is still a big part of how I approach building software today.",
-      ],
-    }],
+    details: [
+      {
+        "heading": "From travel consultant to designer",
+        "paragraphs": [
+          [
+            "I didn't move into UX from outside the travel industry. I had already worked with leisure travellers and ",
+            {
+              "label": "managed corporate travel accounts",
+              "href": "/experience/flight-centre-corporate-account-manager"
+            },
+            " at Flight Centre. I'd spent time listening to what customers needed and seeing how much went into a seemingly straightforward travel decision: dates, budget, destination, preferences and the inevitable changes along the way."
+          ],
+          "That was a useful starting point for UX. I wasn't looking at the experience solely as a series of screens; I had a better idea of the real decisions people needed to make."
+        ]
+      },
+      {
+        "heading": "Research, design and experimentation",
+        "paragraphs": [
+          "The work combined user research with practical interface design in Sketch. On mobile, the challenge was to communicate a lot of information in limited space without making an already complicated travel decision harder. The redesign needed to accommodate recurring interactions and patterns across the experience.",
+          "Atomic design gave me a way to break the interface into reusable pieces and think about how they assemble into larger journeys. Accessibility and A/B testing were also part of the work: comparing design approaches and considering how an interaction works, rather than relying on how it looks in isolation."
+        ]
+      },
+      {
+        "heading": "Looking beyond individual screens",
+        "paragraphs": [
+          "I led mobile redesign initiatives using user research, experimentation and atomic design. The work was as much about making interactions and patterns consistent as it was about redesigning individual journeys. By treating components as reusable pieces and considering accessibility, we could build a more coherent design system.",
+          "Research and A/B testing were particularly valuable because they gave me a way to challenge my own assumptions. A design that I personally liked still needed to work for the people using it.",
+          "I brought that way of thinking with me into software engineering. Good design should be repeatable, testable and grounded in an understanding of what users actually need."
+        ]
+      }
+    ],
   },
   {
     slug: "flight-centre-corporate-account-manager",
@@ -84,7 +157,6 @@ export const experienceData: readonly ExperienceEntry[] = [
     period: "2017 - 2018",
     title: "Corporate Account Manager · Flight Centre Travel Group",
     location: "London, England",
-    description: "I moved into corporate travel, managing relationships with small and medium-sized businesses with annual travel spend ranging from £2,000 to £500,000. My role involved understanding travel requirements, developing itinerary strategies, generating leads and competing for new accounts.",
     href: "https://www.flightcentre.co.uk/business/about-us",
     tags: [
       "B2B Sales",
@@ -92,12 +164,28 @@ export const experienceData: readonly ExperienceEntry[] = [
       "Lead Generation",
       "Stakeholder Management",
     ],
-    details: [{
-      heading: "Understanding what businesses actually need",
-      paragraphs: [
-        "Travel was only part of the conversation. Businesses also needed a service that worked within their budget and the realities of how their teams operated. This role gave me direct experience of discussing requirements with decision-makers, weighing commercial trade-offs and building relationships. Those are skills I still draw on when talking to stakeholders about a software product.",
-      ],
-    }],
+    details: [
+      {
+        "heading": "Understanding the business behind a booking",
+        "paragraphs": [
+          "Corporate travel was a different challenge from selling holidays. I managed relationships with small and medium-sized businesses whose annual travel spend ranged from £2,000 to £500,000. I worked with businesses to understand their needs, build suitable itineraries, generate leads and compete for new accounts.",
+          "The business question was never just which flight to book. It was how to make repeated travel decisions work within an organisation's budget, requirements and the realities of its day-to-day operation. That meant listening, asking questions and balancing what the traveller needed with what the business needed."
+        ]
+      },
+      {
+        "heading": "The commercial work",
+        "paragraphs": [
+          "My role combined looking after existing business relationships with developing new ones. That involved discussing requirements with companies, shaping travel options around their needs, finding prospective customers and preparing bids for new accounts.",
+          "There is a distinction between the person using a service and the organisation buying it. A traveller might value convenience or flexibility, while the business also needs predictable costs and a service that supports its people. Account management required understanding both sides of that relationship."
+        ]
+      },
+      {
+        "heading": "Why that experience matters now",
+        "paragraphs": [
+          "One of the reasons I'm interested in product engineering is that I enjoy these conversations. Before deciding what to build, I want to understand what the business is trying to achieve and what the people involved actually need. My time in corporate account management helped develop that commercial perspective, well before I was writing software."
+        ]
+      }
+    ],
   },
   {
     slug: "flight-centre-international-travel-consultant",
@@ -216,6 +304,48 @@ export const earlierCareer: ExperienceEntry = {
   title: "Earlier Career",
   location: "England",
   description: "Customer service, team leadership, marketing and operations.",
+  details: [
+    {
+      "heading": "Before I became a software engineer",
+      "paragraphs": [
+        "I started my working life teaching English and running outdoor activities, not writing code. Over the following years I worked in customer service, healthcare, retail, sales, marketing and operations. I also moved into managing teams and centres. The jobs were very different, but they gave me a perspective that I still value: the people using a product, the people running the service and the business behind it all matter."
+      ]
+    },
+    {
+      "heading": "Learning to communicate",
+      "paragraphs": [
+        "At Kingswood, I taught English to international students aged seven to seventeen and led activities and excursions. Later, at Dovetail, I supported customers and helped train temporary call-centre staff during busy periods. In my out-of-hours healthcare role, listening carefully and following the right procedures mattered under pressure.",
+        "Those jobs made the importance of clear communication very tangible. People need to understand what they're being asked to do, know what will happen next and be able to get help when something goes wrong. That is just as relevant to an interface as it is to a conversation."
+      ]
+    },
+    {
+      "heading": "Seeing how a service works behind the scenes",
+      "paragraphs": [
+        "I went on to lead instructors at Xplore and then manage residential activity centres in Reading and Suffolk. Managing a centre involved the day-to-day experience of the children alongside the needs of the staff, schedules, resources and safety procedures. At Stafford House, I supported activity programmes and supplies for more than ten summer camps from its head office.",
+        "I also worked in despatch and progress tracking at Mansfields and supported retail administration at DFS. These roles exposed me to the work that is often invisible to a customer, but essential to delivering a good service. When I work on software today, I try to account for that wider operation rather than just the visible screen."
+      ]
+    },
+    {
+      "heading": "Finding my way into product",
+      "paragraphs": [
+        [
+          "Through retail, direct sales, digital marketing and travel, I had experience of how organisations attract customers, sell their services and support people after a purchase. At Flight Centre, I moved from leisure travel to ",
+          {
+            "label": "managing business accounts",
+            "href": "/experience/flight-centre-corporate-account-manager"
+          },
+          ". The next step was ",
+          {
+            "label": "UX design",
+            "href": "/experience/flight-centre-ux-designer"
+          },
+          ", where I could start turning what I understood about customers and businesses into better digital experiences."
+        ],
+        "In leisure travel, I worked with customers in-store, by telephone and through digital channels, selling tailored flights and package holidays against sales targets. That was a practical introduction to the journey from initial enquiry to purchase. Earlier, at MidKent College, I supported social content, search visibility and campaigns, which gave me a different view of how customers discover an organisation.",
+        "Looking back, I wouldn't swap that background for a career spent entirely in software. It's a big part of why I want to work in that space between the business, design and engineering, where I can help understand the problem and build the answer."
+      ]
+    }
+  ],
 };
 export const experienceDirectory = [...featuredExperienceData, earlierCareer];
 

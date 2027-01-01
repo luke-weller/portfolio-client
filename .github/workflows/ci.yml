@@ -53,6 +53,18 @@ jobs:
         run: yarn test:browser
         env:
           CI: 'true'
+          # Manual feature-branch preflight captures candidates without comparing
+          # intentionally changing designs to the old references. PRs and protected
+          # branches always compare the committed, reviewed visual baselines.
+          PORTFOLIO_VISUAL_CANDIDATES_ONLY: ${{ github.event_name == 'workflow_dispatch' && github.ref_type == 'branch' && github.ref_name != 'main' && github.ref_name != 'develop' && 'true' || 'false' }}
+      - name: Publish visual review candidates
+        if: success() && github.event_name == 'workflow_dispatch' && github.ref_type == 'branch' && github.ref_name != 'main' && github.ref_name != 'develop'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portfolio-visual-review-candidates
+          path: test-results/visual-candidates/
+          retention-days: 3
+          if-no-files-found: error
       - name: Preserve failure evidence
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -1,6 +1,7 @@
 import { visibleCaseStudies, studyCard } from "../../data/caseStudies";
-import { CardSection, Text, Link, ContentSection } from "../index";
-import { experienceDirectory, experienceCard } from "../../data/experienceData";
+import { CardSection, Link, ContentSection, LinkedParagraph } from "../index";
+import {profileData} from "../../data/profileData";
+import { experienceDirectory, experienceCard, earlierCareer } from "../../data/experienceData";
 
 function HomeContent() {
   const latestWork = [...visibleCaseStudies]
@@ -10,22 +11,12 @@ function HomeContent() {
   return (
     <>
       {latestWork.length > 0 && <CardSection id="work" title="Selected Work" layout="grid"
-        items={latestWork} action={{href:"/work",label:"See all selected work"}}/>}
+        items={latestWork} {...(visibleCaseStudies.length>latestWork.length?{action:{href:"/work",label:"See all selected work"}}:{})}/>}
 
-
-      <CardSection id="experience" title="Experience" items={experienceDirectory.map(experienceCard)} action={{href:"/experience",label:"See full experience"}}/>
+      <CardSection id="experience" title="Experience" items={experienceDirectory.filter(entry=>entry.slug!==earlierCareer.slug).map(experienceCard)} action={{href:"/experience",label:"See full experience"}}/>
 
       <ContentSection id="about" title="About">
-        <Text>
-          My background spans business, UX design and software engineering. I do my best work where those disciplines overlap: understanding the problem, designing the experience and building dependable software.
-        </Text>
-        <Text>
-          I currently build healthcare products at{" "}
-          <Link variant="inline" showArrow={false} href="/experience/levrx-full-stack-engineer">Levrx</Link>, working on configurable workflows, integrations and web and mobile experiences. Before that I built software at{" "}
-          <Link variant="inline" showArrow={false} href="/experience/netcompany-software-developer-consultant">Netcompany</Link>{" "}
-          and worked in <Link variant="inline" showArrow={false} href="/experience/flight-centre-ux-designer">UX design</Link>{" "}and <Link variant="inline" showArrow={false} href="/experience/flight-centre-corporate-account-manager">corporate account management</Link> at Flight Centre.
-        </Text>
-        <Text>Outside work, I love being a dad, travelling and picking up the guitar.</Text>
+        {profileData.about.map((paragraph,index)=><LinkedParagraph key={index} content={paragraph}/>)}
       </ContentSection>
     </>
   );
