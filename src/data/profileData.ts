@@ -2,7 +2,7 @@ import type {SocialPlatform,ParagraphContent} from "../types/portfolio";
 export const profileData={
   name:"Luke Weller",
   title:"Product-minded Software Engineer",
-  summary:"I turn complex business problems into intuitive, reliable software.",
+  summary:"I build intuitive, reliable software, using AI to spend more time solving the right problems.",
   about: [
     [
       "My career didn't start in software. I spent my early working years ",
@@ -35,6 +35,7 @@ export const profileData={
       },
       ". What I enjoy most is working close to the business: understanding the problem, working out what the experience should be, and then being able to build it. It's why product engineering feels like a natural fit for me."
     ],
+    "I use AI for the heavy lifting in development, so I can spend more time talking to the business and working out what is worth building. I like being able to spot an opportunity, prototype it and show people what could be better before it ever becomes a ticket. I still own the decisions, testing and quality of the software.",
     "Outside work, I love being a dad, travelling and picking up the guitar."
   ] satisfies readonly ParagraphContent[],
   credits: [

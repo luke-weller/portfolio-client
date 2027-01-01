@@ -18,6 +18,8 @@ const noPageOverflow=async(page:Page)=>{
 test("home → role → archive, with a recoverable unknown role",async({page})=>{
   await page.goto("/");
   await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
+  await expect(page.getByText("I build intuitive, reliable software, using AI to spend more time solving the right problems.",{exact:true})).toBeVisible();
+  await expect(page.locator("#about")).toContainText("show people what could be better before it ever becomes a ticket");
   await expect(page.locator("#about").getByRole("link",{name:"Levrx",exact:true})).toHaveAttribute("href",detail);
   await expect(page.locator("#about a[href^=\"/experience/\"]")).toHaveCount(5);
   await page.getByRole("link",{name:/Full Stack Engineer · Levrx Technology Inc/}).click();
