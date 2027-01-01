@@ -20,11 +20,6 @@
   line-height:var(--line-tight);
   letter-spacing:-.035em;
 }
-.profile-intro__name span {
-  display:inline-block;
-  position:relative;
-  max-width:100%;
-}
 .profile-intro__role {
   color:var(--accent);
   font-size:var(--type-lead);
@@ -39,29 +34,6 @@
     padding-block:var(--space-8);
   }
 }
-@media (prefers-reduced-motion:no-preference) {
-  /* Retain the original signature sweep without delaying readable content. */
-  .profile-intro__name span::after {
-    content:"";
-    position:absolute;
-    inset-inline:0;
-    top:calc(100% + var(--space-1));
-    height:3px;
-    border-radius:var(--radius-pill);
-    background:linear-gradient(90deg,transparent,var(--brand-shimmer) 34%,var(--brand-shimmer-light) 50%,var(--brand-shimmer) 66%,transparent) no-repeat -52% center / 34% 100%;
-    filter:drop-shadow(0 1px 5px var(--brand-shimmer-shadow));
-    opacity:0;
-    pointer-events:none;
-    animation:profile-name-sweep 2200ms linear 180ms;
-  }
-}
-@keyframes profile-name-sweep {
-  0% {opacity:0;background-position:-52% center;}
-  25% {opacity:.67;}
-  75% {opacity:.9;}
-  100% {opacity:0;background-position:152% center;}
-}
-
 @media(max-width:600px) {
   .profile-intro {gap:var(--space-3);}
   .profile-intro__hero {padding-block:var(--space-3) var(--space-2);gap:var(--space-4);}

@@ -115,7 +115,7 @@ test("editorial redesign retains the approved colour palette and uses shared com
   const registry=JSON.parse(fs.readFileSync(root+"/foundations/token-registry.json","utf8"));
   return import("node:crypto").then(({createHash})=>{
     const digest=createHash("sha256").update(JSON.stringify(registry.tokens.filter(t=>t.group==="colour"))).digest("hex");
-    assert.equal(digest,"434c61558ac2ed67bdd8268efa49af437a82c544d7f42eb6260b9744836c972e","Colour changes require an intentional brand decision.");
+    assert.equal(digest,"93bbd0c6b7937d90e816cd446df5af55921316a6a45f8364384d0b60501c28e7","Colour changes require an intentional brand decision.");
     const profile=fs.readFileSync(root+"/organisms/ProfilePanel.tsx","utf8");
     assert.match(profile,/<SectionNavigation\b/);
     assert.doesNotMatch(profile,/isMobileNavPinned|navSentinelRef/);

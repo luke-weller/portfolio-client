@@ -64,13 +64,7 @@ export function HomeCredits(){return <>
         >
           Brittany Chiang
         </Link>{" "}
-        for design inspiration and{" "}
-        <Link variant="inline" showArrow={false}
-          href="https://codepen.io/mr_alien/pen/NWygPw"
-        >
-          Mr Alien
-        </Link>{" "}
-        for the original loading animation.
+        for design inspiration.
         {" "}Find me on <Link variant="inline" showArrow={false} href="https://www.instagram.com/lukedweller/">Instagram</Link>.
 </>;}
 
