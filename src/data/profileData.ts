@@ -26,9 +26,11 @@ export const profileData={
     },
     {
       heading:"A new life in America",
-      paragraphs:["I studied Business at the University of Kent, and later returned to study Computer Science at master's level. In 2024, I moved from England to upstate New York. It marked a new chapter in both my career and my life, particularly as a dad.",
-        "Moving to America was more than a change of address. It meant starting again in a new country, establishing myself professionally and building a home while our family was growing. At one point, my wife and I had three children under the age of two. It was an intense chapter, but I wouldn't trade it for anything.",
-        "That experience taught me to adapt quickly, keep my priorities straight and stay dependable when plans change. I bring the same mindset to work: take ownership, make the most of the time available, and look for ways to help the people around me succeed."]
+      paragraphs:[[
+        "I studied Business at the University of Kent, and later returned to study Computer Science at master's level. In 2024, I ",
+        {label:"moved from England to upstate New York",href:"/experience/relocation"},
+        ". It marked a new chapter in both my career and my life, particularly as a dad."
+      ],"At one point, my wife and I had three children under the age of two. It was an intense chapter, but I wouldn't trade it for anything. That experience taught me to adapt quickly, keep my priorities straight and stay dependable when plans change."]
     },
     {
       heading:"What I do now",
