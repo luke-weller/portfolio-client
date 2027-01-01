@@ -31,6 +31,7 @@ const experienceData: readonly ExperienceEntry[] = [
       {
         "heading": "Making healthcare more understandable",
         "paragraphs": [
+          ["After ", {label:"moving from England to America",href:"/experience/relocation"}, ", I continued my software engineering career at Levrx."],
           "Levrx builds technology that helps people navigate prescription costs, insurance coverage and medication options. From an engineering perspective, that connection between complicated business processes and a simple experience is what makes the work interesting to me."
         ]
       },
@@ -67,8 +68,34 @@ const experienceData: readonly ExperienceEntry[] = [
   {
     slug: "relocation",
     period: "2023 - 2024",
-    title: "Career Break · Relocation",
-    location: "From Canterbury, England to Saratoga Springs, NY, USA",
+    title: "Moving from England to America",
+    location: "Canterbury, England to Saratoga Springs, NY, USA",
+    teaser: "A career break, a move across the Atlantic and a new chapter in New York.",
+    details: [
+      {
+        heading: "Starting again in a new country",
+        paragraphs: [[
+          "After working in ",
+          {label:"software development consulting",href:"/experience/netcompany-software-developer-consultant"},
+          " in England, I moved from Canterbury to upstate New York in 2024. It marked a new chapter in both my career and my life."
+        ], "Moving to America was more than a change of address. It meant starting again in a new country, establishing myself professionally and building a home while our family was growing."]
+      },
+      {
+        heading: "Building a life together",
+        paragraphs: [
+          "At one point, my wife and I had three children under the age of two. It was an intense chapter, but I wouldn't trade it for anything.",
+          "That experience taught me to adapt quickly, keep my priorities straight and stay dependable when plans change. I bring the same mindset to work: take ownership, make the most of the time available, and look for ways to help the people around me succeed."
+        ]
+      },
+      {
+        heading: "Continuing my career in America",
+        paragraphs: [[
+          "I continued my career in software engineering at ",
+          {label:"Levrx",href:"/experience/levrx-full-stack-engineer"},
+          " in New York. I still enjoy the connection between understanding a business problem, designing a good experience and building the software that makes it possible."
+        ]]
+      }
+    ],
   },
   {
     slug: "netcompany-software-developer-consultant",
@@ -105,7 +132,8 @@ const experienceData: readonly ExperienceEntry[] = [
         "paragraphs": [
           "In London, I worked with international agile teams to deliver frontend and backend software for European clients. I had the opportunity to work with technologies including .NET, C#, React, Node.js, AWS and Azure, learning to work through requirements within the constraints of a real production system.",
           "Consulting taught me to think beyond a design or a requirement in isolation. A solution has to fit the existing system, be maintainable by the next developer and genuinely serve the needs of the organisation paying for it.",
-          "That move from design to engineering was an important step for me. It meant I could bring an idea further than the design stage, without losing sight of the reason for building it."
+          "That move from design to engineering was an important step for me. It meant I could bring an idea further than the design stage, without losing sight of the reason for building it.",
+          ["My next chapter was ", {label:"moving from England to America",href:"/experience/relocation"}, "."]
         ]
       }
     ],
@@ -296,9 +324,8 @@ const experienceData: readonly ExperienceEntry[] = [
   },
 ];
 
-const featuredExperienceData = experienceData.filter(entry => entry.featured);
-export const relocation = experienceData.find(entry => entry.slug === "relocation")!;
-export const earlierExperienceData = experienceData.filter(entry => !entry.featured && entry.slug !== relocation.slug);
+const isCareerChapter = (entry:ExperienceEntry) => entry.featured || entry.slug === "relocation";
+export const earlierExperienceData = experienceData.filter(entry => !isCareerChapter(entry));
 export const earlierCareer: ExperienceEntry = {
   slug: "earlier-career",
   period: "2010 - 2017",
@@ -348,7 +375,7 @@ export const earlierCareer: ExperienceEntry = {
     }
   ],
 };
-export const experienceDirectory = [...featuredExperienceData, earlierCareer];
+export const experienceDirectory = [...experienceData.filter(isCareerChapter), earlierCareer];
 
 export function experienceCard(entry: ExperienceEntry): PortfolioCard {
   return {period: entry.period, title: entry.title, description: entry.teaser ?? entry.description ?? "", href: `/experience/${entry.slug}`};
@@ -357,7 +384,6 @@ export function findExperience(slug: string) {
   return experienceDirectory.find(entry=>entry.slug===slug);
 }
 export function canonicalExperienceSlug(slug:string) {
-  if(slug===relocation.slug)return "";
   if(earlierExperienceData.some(entry=>entry.slug===slug))return earlierCareer.slug;
   return slug;
 }
