@@ -184,8 +184,8 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     await expect(nav.getByRole("link",{name:"Projects",exact:true})).toBeVisible();
     await expect(nav.getByRole("link",{name:"Experience"})).toBeVisible();
     await expect(nav.getByRole("link",{name:"About"})).toBeVisible();
-    const sizes=await nav.getByRole("link").evaluateAll(els=>els.map(el=>el.getBoundingClientRect().height));
-    expect(sizes.every(size=>size>=44)).toBeTruthy();
+    const sizes=await nav.getByRole("link").evaluateAll(els=>els.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})));
+    expect(sizes.every(size=>size.width>=44&&size.height>=44)).toBeTruthy();
     const heroBoundary=await page.locator(".portfolio-main").evaluate(el=>({top:getComputedStyle(el).borderTopWidth,space:getComputedStyle(el).paddingTop}));
     expect(heroBoundary.top).toBe("1px");
     expect(parseFloat(heroBoundary.space)).toBeGreaterThanOrEqual(24);
@@ -459,5 +459,54 @@ test("foundation samples keep their names, values and explanations together",asy
   await expect(samples).toHaveCount(8);
   await expect(samples.first().locator("dt")).toHaveText("Page title");
   await expect(samples.first().locator("dd")).toContainText("Product-minded Software Engineer");
+  await noPageOverflow(page);
+});
+
+
+test("layout standards are specific and linked to real compositions",async({page})=>{
+  await page.goto("/design-system/layout");
+  for(const name of ["Page layout","Responsive rules","Interaction and motion","Acceptance checks"]){
+    await expect(page.getByRole("heading",{name,exact:true})).toBeVisible();
+  }
+  const viewport=page.locator("dl[aria-label='Viewport breakpoints']");
+  await expect(viewport).toContainText("360px high or less");
+  const containers=page.locator("dl[aria-label='Container breakpoints']");
+  await expect(containers).toContainText("50rem or more");
+  await expect(page.locator("dl[aria-label='Interaction and motion rules']")).toContainText("180ms");
+  await expect(page.locator("dl[aria-label='Responsive acceptance criteria']")).toContainText("0.12em");
+  const targets=page.locator(".ds-button:visible, .app-link:visible, .ds-primary-nav a:visible, .portfolio-footer__social:visible, .ds-disclosure summary:visible");
+  expect(await targets.evaluateAll(els=>els.filter(el=>{const r=el.getBoundingClientRect();return r.width<44||r.height<44;}).map(el=>el.textContent))).toEqual([]);
+  await page.goto("/design-system/layout#responsive");
+  await expect(page.locator("#responsive-heading")).toBeFocused();
+  await expect.poll(()=>page.evaluate(()=>document.getElementById("responsive-heading")!.getBoundingClientRect().top>=document.querySelector(".portfolio-site__header")!.getBoundingClientRect().bottom-1)).toBeTruthy();
+  await page.getByRole("link",{name:"article layout",exact:true}).click();
+  await expect(page).toHaveURL(/\/experience\/relocation$/);
+  await noPageOverflow(page);
+});
+
+test("user text spacing overrides preserve route content and reflow",async({page})=>{
+  test.setTimeout(90000);
+  for(const route of ["/","/experience",move,sample,"/design-system/colours","/design-system/layout"]){
+    await page.goto(route);
+    await page.addStyleTag({content:"*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}"});
+    await expect(page.getByRole("heading",{level:1})).toBeVisible();
+    await expect(page.getByRole("navigation",{name:"Portfolio navigation"}).getByRole("link",{name:"Experience",exact:true})).toBeVisible();
+    await noPageOverflow(page);
+  }
+});
+
+test("short viewports and reduced motion preserve usable navigation",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/#about");
+  const header=page.locator(".portfolio-site__header");
+  const navLink=page.getByRole("navigation",{name:"Portfolio navigation"}).getByRole("link",{name:"About",exact:true});
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior","smooth");
+  expect(await navLink.evaluate(el=>parseFloat(getComputedStyle(el).transitionDuration))).toBeCloseTo(.18,3);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior","auto");
+  expect(await navLink.evaluate(el=>parseFloat(getComputedStyle(el).transitionDuration))).toBeLessThan(.01);
+  await page.setViewportSize({width:page.viewportSize()!.width,height:256});
+  await expect(header).toHaveCSS("position","static");
+  await expect(page.locator("html")).toHaveCSS("scroll-padding-top","0px");
   await noPageOverflow(page);
 });

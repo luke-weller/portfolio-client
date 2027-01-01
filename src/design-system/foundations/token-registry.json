@@ -324,5 +324,12 @@
       "minRem": 36,
       "usage": "Use stacked reference rows until a semantic table fits its own container."
     }
+  ],
+  "viewportHeights": [
+    {
+      "name": "short viewport",
+      "maxHeight": 360,
+      "usage": "Return sticky header to the document flow and remove sticky scroll padding."
+    }
   ]
 }

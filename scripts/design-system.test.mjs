@@ -169,6 +169,10 @@ test("foundation tokens and responsive breakpoint documentation match authored s
   assert.deepEqual([...cssBreakpoints].sort((a,b)=>a-b),registry.breakpoints.map(bp=>bp.maxWidth).sort((a,b)=>a-b));
   const queriedContainers=[...css.matchAll(/@container\s+([a-z-]+)\s*\(min-width:\s*(\d+)rem\)/g)].map(match=>[match[1],Number(match[2])]).sort();
   assert.deepEqual(queriedContainers,registry.containers.map(rule=>[rule.name,rule.minRem]).sort());
+  const heightBreakpoints=new Set([...css.matchAll(/@media\s*[^{}]*?\(max-height:\s*(\d+)px\)/g)].map(match=>Number(match[1])));
+  assert.deepEqual([...heightBreakpoints].sort((a,b)=>a-b),registry.viewportHeights.map(rule=>rule.maxHeight).sort((a,b)=>a-b));
+  assert.doesNotMatch(css,/transition\s*:\s*all\b/,"Avoid unbounded layout-related transitions.");
+
 });
 
 test("all checked-in case-study images are referenced by real or illustrative content",()=>{
