@@ -62,3 +62,12 @@
 .ds-notice--warning { border-left-color:var(--status-warning); background:var(--status-warning-bg); }
 .ds-notice--error { border-left-color:var(--status-error); background:var(--status-error-bg); }
 .ds-button[aria-busy="true"] { cursor:progress; }
+
+/* Archive/gallery section rhythm belongs to the template, not each page. */
+.ds-archive > .ds-section + .ds-section,
+.ds-archive > .ds-notice + .ds-section,
+.ds-archive > .ds-notice + .ds-responsive-table,
+.ds-archive > .ds-notice ~ .ds-mobile-cards,
+.ds-archive > .ds-actions + .ds-responsive-table {
+  margin-top: var(--space-6);
+}
