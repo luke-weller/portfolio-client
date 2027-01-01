@@ -12,7 +12,7 @@ function PortfolioCardComponent({period,title,location,description,href,tags=[],
   return <article className={className} aria-labelledby={id+"-title"}>
     <div className="portfolio-card__heading">
       <Heading id={id+"-title"} level={headingLevel} variant="item" className="portfolio-card__title">
-        {href?<Link href={href} kind={href.startsWith("/")&&!href.startsWith("//")?"internal":"external"} variant="bare" showArrow={false} className="portfolio-card__link">{title}</Link>:title}
+        {href?<Link href={href} variant="bare" showArrow={false} className="portfolio-card__link">{title}</Link>:title}
       </Heading>
       {interactive&&<span aria-hidden="true" className="portfolio-card__arrow">{href?.startsWith("/")?"→":"↗"}</span>}
     </div>

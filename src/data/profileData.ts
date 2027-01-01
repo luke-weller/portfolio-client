@@ -37,6 +37,16 @@ export const profileData={
     ],
     "Outside work, I love being a dad, travelling and picking up the guitar."
   ] satisfies readonly ParagraphContent[],
+  credits: [
+    "Created by yours truly with ", {label:"React",href:"https://react.dev/"},
+    ", ", {label:"TypeScript",href:"https://www.typescriptlang.org/"},
+    ", custom ", {label:"CSS",href:"https://developer.mozilla.org/en-US/docs/Web/CSS"},
+    ". Built with ", {label:"Codex",href:"https://openai.com/codex/"},
+    " and ", {label:"Visual Studio Code",href:"https://code.visualstudio.com/"},
+    ". Notable mention to ", {label:"Brittany Chiang",href:"https://v4.brittanychiang.com/"},
+    " for design inspiration. Find me on ", {label:"Instagram",href:"https://www.instagram.com/lukedweller/"},
+    "."
+  ] satisfies ParagraphContent,
   contact:{label:"Connect on LinkedIn",href:"https://www.linkedin.com/in/wellerluke/"},
   socials:[
     {platform:"linkedin",name:"LinkedIn",href:"https://www.linkedin.com/in/wellerluke/"},

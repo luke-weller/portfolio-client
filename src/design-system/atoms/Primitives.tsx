@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode, HTMLAttributes } from "react";
-export type HeadingLevel = 1 | 2 | 3 | 4;
+type HeadingLevel = 1 | 2 | 3 | 4;
 export function Heading({level=2,variant="section",className="",children,...props}: HTMLAttributes<HTMLHeadingElement> & {level?:HeadingLevel; variant?:"title"|"section"|"item"}) {
   const Tag = `h${level}` as const;
   return <Tag {...props} className={`ds-heading ds-heading--${variant} ${className}`}>{children}</Tag>;

@@ -1,5 +1,5 @@
 import { visibleCaseStudies, studyCard } from "../../data/caseStudies";
-import { CardSection, Link, ContentSection, LinkedParagraph } from "../index";
+import { CardSection, ContentSection, LinkedParagraph } from "../index";
 import {profileData} from "../../data/profileData";
 import { experienceDirectory, experienceCard, earlierCareer } from "../../data/experienceData";
 
@@ -21,42 +21,5 @@ function HomeContent() {
     </>
   );
 }
-
-export function HomeCredits(){return <>
-        Created by yours truly with{" "}
-        <Link variant="inline" showArrow={false} href="https://react.dev/">
-          React
-        </Link>
-        ,{" "}
-        <Link variant="inline" showArrow={false}
-          href="https://www.typescriptlang.org/"
-        >
-          TypeScript
-        </Link>
-        , custom{" "}
-        <Link variant="inline" showArrow={false}
-          href="https://developer.mozilla.org/en-US/docs/Web/CSS"
-        >
-          CSS
-        </Link>
-        . Built with{" "}
-        <Link variant="inline" showArrow={false} href="https://openai.com/codex/">
-          Codex
-        </Link>{" "}
-        and{" "}
-        <Link variant="inline" showArrow={false}
-          href="https://code.visualstudio.com/"
-        >
-          Visual Studio Code
-        </Link>
-        . Notable mention to{" "}
-        <Link variant="inline" showArrow={false}
-          href="https://v4.brittanychiang.com/"
-        >
-          Brittany Chiang
-        </Link>{" "}
-        for design inspiration.
-        {" "}Find me on <Link variant="inline" showArrow={false} href="https://www.instagram.com/lukedweller/">Instagram</Link>.
-</>;}
 
 export default HomeContent;

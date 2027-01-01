@@ -1,16 +1,15 @@
-export { default as Link } from "./atoms/Link";
-export * from "./atoms/Primitives";
-export * from "./molecules/Compositions";
-export { default as PortfolioCard } from "./molecules/PortfolioCard";
-export { default as CardList } from "./organisms/CardList";
-export * from "./organisms/Navigation";
-export * from "./organisms/StepSimulation";
-export * from "./templates/PageTemplates";
-
-
-export * from "./organisms/ArticleSection";
-export * from "./organisms/CardSection";
-
-export * from "./molecules/ReferenceList";
-
-export * from "./organisms/PortfolioFooter";
+// Route-level consumers use this explicit public surface; lower layers import directly.
+export {default as Link} from "./atoms/Link";
+export {Heading, Text, Button, Tag} from "./atoms/Primitives";
+export {BrandIcon} from "./atoms/BrandIcon";
+export {TagList, Actions, Panel, ContentSection, FilterGroup, RelatedLink, LinkedParagraph} from "./molecules/Compositions";
+export {default as PortfolioCard} from "./molecules/PortfolioCard";
+export {ReferenceList, DirectoryList, Disclosure, ColourSwatches} from "./molecules/ReferenceList";
+export {default as CardList} from "./organisms/CardList";
+export {PrimaryNavigation, RelatedNavigation} from "./organisms/Navigation";
+export {StepSimulation} from "./organisms/StepSimulation";
+export {ArticleSection} from "./organisms/ArticleSection";
+export {CardSection} from "./organisms/CardSection";
+export {PortfolioFooter} from "./organisms/PortfolioFooter";
+export {default as ProfilePanel} from "./organisms/ProfilePanel";
+export {SiteLayout, HomeTemplate, ArchiveTemplate, DetailTemplate} from "./templates/PageTemplates";

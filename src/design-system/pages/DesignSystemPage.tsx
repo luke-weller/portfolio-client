@@ -1,12 +1,33 @@
 import {useEffect,useState} from "react";
-import {BrandIcon} from "../atoms/BrandIcon";
 import registry from "../foundations/token-registry.json";
-import {ArchiveTemplate,ContentSection,Heading,Text,Button,Link,Tag,TagList,Actions,Panel,FilterGroup,PortfolioCard,StepSimulation,RelatedLink,CardSection,ArticleSection,ReferenceList,DirectoryList,Disclosure,ColourSwatches} from "../index";
+import {ArchiveTemplate,ContentSection,Heading,Text,Button,Link,Tag,BrandIcon,TagList,Actions,Panel,FilterGroup,PortfolioCard,StepSimulation,RelatedLink,CardSection,ArticleSection,ReferenceList,DirectoryList,Disclosure,ColourSwatches} from "../index";
 
 const choices=["All","Professional","Personal"] as const;
 const swatches=registry.tokens.filter(token=>token.group==="colour"&&token.name!=="--focus-color");
 const coreColours=swatches.filter(token=>["--bg-primary","--text-primary","--text-secondary","--accent","--control-border"].includes(token.name));
 const spacings=registry.tokens.filter(token=>token.group==="spacing");
+const moleculeInventory=[
+  {key:"record",label:"PortfolioCard",description:"Work, experience and education records."},
+  {key:"tags",label:"TagList",description:"Skills, methods and record tags."},
+  {key:"actions",label:"Actions",description:"Profile contact and walkthrough controls."},
+  {key:"panel",label:"Panel",description:"Walkthrough, live demo and library example surfaces."},
+  {key:"figure",label:"Figure",description:"Case-study images and captions."},
+  {key:"section",label:"ContentSection / PageHeader",description:"Shared headings, sections and reading order."},
+  {key:"filters",label:"FilterGroup",description:"Work archive filter when six or more studies exist."},
+  {key:"related",label:"RelatedLink",description:"Contextual experience navigation."},
+  {key:"prose",label:"LinkedParagraph",description:"About, articles and site credits."},
+  {key:"comparison",label:"ResponsiveComparison",description:"Paired case-study evidence, table on wide screens and stacked on phones."},
+  {key:"reference",label:"ReferenceList",description:"Earlier career history, comparisons and token references."},
+  {key:"directory",label:"DirectoryList / Disclosure / ColourSwatches",description:"Actual library navigation and token documentation."}
+];
+const organismInventory=[
+  {key:"collection",label:"CardList / CardSection",description:"Work, experience and education collections."},
+  {key:"article",label:"ArticleSection",description:"Shared experience and case-study narratives."},
+  {key:"profile",label:"ProfilePanel",description:"Compact homepage introduction."},
+  {key:"nav",label:"PrimaryNavigation / Breadcrumbs / RelatedNavigation",description:"Site, library and contextual article navigation."},
+  {key:"footer",label:"PortfolioFooter",description:"Shared social links, library access and credits."},
+  {key:"walkthrough",label:"StepSimulation",description:"Interactive case-study walkthrough and disabled boundary states."}
+];
 const chapters=[
   {id:"foundations",label:"Foundations",description:"Colour, typography, spacing, layout, responsiveness and motion.",parent:null},
   {id:"atoms",label:"Atoms",description:"Text, icons, buttons, links and tags.",parent:null},
@@ -87,8 +108,10 @@ export function DesignSystemPage({section=""}:{section?:string}) {
         <PortfolioCard period="Example role" title="Product discovery workshop" description="The same record used for experience and selected work." href="/experience" tags={["UX","Engineering"]}/>
         <PortfolioCard period="Non-interactive" title="Plain information" description="No action is available."/>
       </ContentSection>
+      <Disclosure label="Actual molecule inventory"><ReferenceList label="Molecules in use" entries={moleculeInventory}/></Disclosure>
     </ContentSection>,
-    organisms:<ContentSection id="organisms" title="Complete interactions"><Text>Organisms coordinate a complete interaction. Keep the state local to the interaction and pass business information in as data.</Text><CardSection id="collection-example" title="Card collection" headingLevel={3} items={[{period:"Example",title:"A reusable collection",description:"The same section composition used on the homepage.",href:"/work"}]} action={{href:"/work",label:"Browse selected work"}}/><ArticleSection id="article-example" headingLevel={3} content={{heading:"Article content",paragraphs:["The same content composition used in position write-ups and case studies."],bullets:["Text and supporting evidence stay in a consistent reading order."],comparison:{headers:["Context","Example decision"],rows:[{key:"example",cells:["Mobile comparison","Stack related values"]}]}}}/><StepSimulation steps={[{title:"Understand",description:"Identify the problem."},{title:"Validate",description:"Test the solution."}]}/><RelatedLink label="Example related navigation" title="Browse experience" href="/experience"/>
+    organisms:<ContentSection id="organisms" title="Complete interactions"><Text>Organisms coordinate a complete interaction. Keep the state local to the interaction and pass business information in as data.</Text><CardSection id="collection-example" title="Card collection" headingLevel={3} items={[{period:"Example",title:"A reusable collection",description:"The same section composition used on the homepage.",href:"/work"}]} action={{href:"/work",label:"Browse selected work"}}/><ArticleSection id="article-example" headingLevel={3} content={{heading:"Article content",paragraphs:["The same content composition used in position write-ups and case studies."],bullets:["Text and supporting evidence stay in a consistent reading order."],comparison:{headers:["Context","Example decision"],rows:[["Mobile comparison","Stack related values"]]}}}/><StepSimulation steps={[{title:"Understand",description:"Identify the problem."},{title:"Validate",description:"Test the solution."}]}/><RelatedLink label="Example related navigation" title="Browse experience" href="/experience"/>
+      <Disclosure label="Actual organism inventory"><ReferenceList label="Organisms in use" entries={organismInventory}/></Disclosure>
     </ContentSection>,
     templates:<ContentSection id="templates" title="Reusable page layouts">
       <ReferenceList label="Shared templates" entries={[

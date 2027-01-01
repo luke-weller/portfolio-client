@@ -1,6 +1,7 @@
+import type {ArticleContent} from "../types/portfolio";
 import { previewCaseStudies } from "./previewCaseStudies";
 
-export type CaseStudy = {
+type CaseStudy = {
   slug: string;
   title: string;
   summary: string;
@@ -10,14 +11,7 @@ export type CaseStudy = {
   deliveredDate?: string;
   lastReviewed: string;
   tags: readonly string[];
-  sections: readonly {
-    heading: string;
-    paragraphs: readonly string[];
-    quote?: string;
-    bullets?: readonly string[];
-    comparison?: { headers: readonly [string, string]; rows: readonly (readonly [string, string])[] };
-    images?: readonly { src: string; alt: string; caption?: string }[];
-  }[];
+  sections: readonly ArticleContent[];
   demo?: { kind: "live"; href: string; label: string } | {
     kind: "simulation";
     steps: readonly { title: string; description: string }[];
@@ -32,16 +26,16 @@ export type PreviewCaseStudy = Omit<CaseStudy, "status" | "deliveredDate" | "las
   deliveredDate?: never;
   lastReviewed?: never;
 };
-export type VisibleCaseStudy = CaseStudy | PreviewCaseStudy;
+type VisibleCaseStudy = CaseStudy | PreviewCaseStudy;
 
 // Even if this branch is accidentally deployed to the production domain,
 // the fictional entries remain outside the approved public content list.
-export const isEditorialPreview = (hostname: string) =>
+const isEditorialPreview = (hostname: string) =>
   hostname === "localhost" || hostname === "127.0.0.1" ||
   hostname === "develop.lukeweller.uk" || hostname === "develop.portfolio-client-6vk.pages.dev" ||
   /^[a-z0-9-]+\.portfolio-client-6vk\.pages\.dev$/.test(hostname);
 
-export const showPreviewExamples = isEditorialPreview(window.location.hostname);
+const showPreviewExamples = isEditorialPreview(window.location.hostname);
 export const visibleCaseStudies: readonly VisibleCaseStudy[] =
   showPreviewExamples ? [...caseStudies, ...previewCaseStudies] : caseStudies;
 

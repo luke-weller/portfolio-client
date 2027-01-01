@@ -2,9 +2,7 @@ import HomePage from "./design-system/pages/HomePage";
 import {WorkArchive, CaseStudyDetail} from "./design-system/pages/WorkPage";
 import {ExperienceArchive, ExperienceDetail} from "./design-system/pages/ExperiencePage";
 import {DesignSystemPage} from "./design-system/pages/DesignSystemPage";
-import {DetailTemplate,Link,PrimaryNavigation,PortfolioFooter,SiteLayout} from "./design-system";
-import {BrandIcon} from "./design-system/atoms/BrandIcon";
-import {HomeCredits} from "./design-system/pages/HomeContent";
+import {DetailTemplate,Link,PrimaryNavigation,PortfolioFooter,SiteLayout,BrandIcon} from "./design-system";
 import {profileData} from "./data/profileData";
 import {visibleCaseStudies} from "./data/caseStudies";
 
@@ -28,9 +26,7 @@ function App() {
   else if (currentPath.startsWith("/design-system/")) page = <DesignSystemPage section={currentPath.slice(15)} />;
   else page = <DetailTemplate title="Page not found"><Link href="/">Return home</Link></DetailTemplate>;
   return <SiteLayout navigation={<PrimaryNavigation links={navigationLinks} currentPath={currentPath}/>}
-      footer={<PortfolioFooter socialLinks={socials} utilityLinks={<Link href="/design-system">Design library</Link>}>
-        {currentPath==="/"&&<HomeCredits/>}
-      </PortfolioFooter>}>
+      footer={<PortfolioFooter socialLinks={socials} utilityLinks={<Link href="/design-system">Design library</Link>} credits={currentPath==="/"?profileData.credits:undefined}/>}>
       {page}
     </SiteLayout>;
 }

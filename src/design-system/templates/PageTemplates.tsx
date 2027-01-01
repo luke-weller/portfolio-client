@@ -32,11 +32,10 @@ export function ArchiveTemplate({title,intro,links,children,className=""}:{
   </main>;
 }
 
-export function DetailTemplate({links,title,meta,intro,children}:{
-  links?:readonly ContextLink[];title:string;meta?:string;intro?:string;children:ReactNode;
+export function DetailTemplate({title,meta,intro,children}:{
+  title:string;meta?:string;intro?:string;children:ReactNode;
 }) {
   return <main id="main-content" tabIndex={-1} className="ds-archive ds-archive--detail">
-    {links?.length?<Breadcrumbs links={links}/>:null}
     <article className="ds-detail">
       <PageHeader variant="detail" title={title} meta={meta} intro={intro}/>
       {children}

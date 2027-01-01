@@ -27,3 +27,5 @@ Run token drift, architecture, immutable build, type and browser/accessibility c
 
 ## Guidance
 [Brad Frost: Atomic Design](https://atomicdesign.bradfrost.com/chapter-2/), [NN/g: Visual hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/), [W3C: WCAG 2.2](https://www.w3.org/TR/WCAG22/) and [portfolio UX redesign](../../docs/portfolio-ux-redesign.md).
+
+The [source adoption audit](../../docs/portfolio-code-audit.md) records the actual remaining conditional paths and the removal of unused rules. Automated checks now reject unused or undefined foundation tokens, stale breakpoint catalogues, unimported stylesheets and unreferenced case-study assets.

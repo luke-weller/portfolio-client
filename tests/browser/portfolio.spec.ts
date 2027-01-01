@@ -101,6 +101,11 @@ test("style guide navigates and changes real component state",async({page})=>{
   await page.getByRole("button",{name:"Professional",exact:true}).click();
   await expect(page.getByRole("button",{name:"Professional",exact:true})).toHaveAttribute("aria-pressed","true");
   await expect(page.getByText("Selected filter: Professional")).toBeVisible();
+  await page.getByText("Actual molecule inventory",{exact:true}).click();
+  await expect(page.getByText("PortfolioCard",{exact:true})).toBeVisible();
+  await page.goto("/design-system/organisms");
+  await page.getByText("Actual organism inventory",{exact:true}).click();
+  await expect(page.getByText("ProfilePanel",{exact:true})).toBeVisible();
 });
 
 test("reflow across all page types and at 200% text size",async({page})=>{

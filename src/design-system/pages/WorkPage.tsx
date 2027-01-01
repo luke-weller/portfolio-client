@@ -20,12 +20,9 @@ export function CaseStudyDetail({slug}:{slug:string}) {
 
   const meta=study.status==="Illustrative"?"Fictional example":`${study.category} · ${study.status}`;
   return <DetailTemplate title={study.title} meta={meta} intro={study.summary}>
-    {study.sections.map((section,i)=><ArticleSection key={i} id={`section-${i}`} content={{
-      heading:section.heading,paragraphs:section.paragraphs,
-      ...(section.quote?{quote:section.quote}:{}),
-      ...(section.bullets?{bullets:section.bullets}:{}),
-      ...(section.comparison?{comparison:{headers:section.comparison.headers,rows:section.comparison.rows.map(([scenario,outcome])=>({key:scenario,cells:[scenario,outcome]}))}}:{}),
-      ...(section.images?{images:section.images.filter(image=>isSafeImagePath(image.src)&&image.alt.trim())}:{})
+    {study.sections.map((section,index) => <ArticleSection key={index} id={`section-${index}`} content={{
+      ...section,
+      images:(section.images??[]).filter(image=>isSafeImagePath(image.src)&&image.alt.trim())
     }}/>)}
     {study.demo?.kind==="simulation"&&<StepSimulation steps={study.demo.steps}/>}
     {study.demo?.kind==="live"&&isSafeDemoUrl(study.demo.href)&&<Panel><Heading>Try it yourself</Heading><Link href={study.demo.href}>{study.demo.label}</Link></Panel>}

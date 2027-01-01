@@ -176,20 +176,6 @@
       "usage": "4px spacing scale at a 16px root font size."
     },
     {
-      "name": "--space-16",
-      "value": "4rem",
-      "group": "spacing",
-      "label": "64px nominal",
-      "usage": "4px spacing scale at a 16px root font size."
-    },
-    {
-      "name": "--space-24",
-      "value": "6rem",
-      "group": "spacing",
-      "label": "96px nominal",
-      "usage": "4px spacing scale at a 16px root font size."
-    },
-    {
       "name": "--radius-sm",
       "value": ".5rem",
       "group": "layout",
@@ -297,29 +283,19 @@
   ],
   "breakpoints": [
     {
-      "name": "compact",
+      "name": "compact navigation",
+      "maxWidth": 600,
+      "usage": "Tighten primary navigation and give major sections comfortable separation."
+    },
+    {
+      "name": "compact references",
       "maxWidth": 700,
-      "usage": "Stack reference rows and related navigation."
+      "usage": "Stack reference rows and related navigation; reduce breadcrumb spacing."
     },
     {
-      "name": "small",
-      "maxWidth": 768,
-      "usage": "Use stacked cards and full-width content."
-    },
-    {
-      "name": "wide-content",
+      "name": "stacked records",
       "maxWidth": 899,
-      "usage": "Use stacked archive/paired comparison cards and a single-column introduction where needed."
-    },
-    {
-      "name": "tablet",
-      "maxWidth": 1024,
-      "usage": "Keep a compact, in-flow navigation and readable single-column layout where needed."
-    },
-    {
-      "name": "reduced-desktop",
-      "maxWidth": 1200,
-      "usage": "The fluid page gutter decreases as the available width decreases."
+      "usage": "Stack record title, metadata and description, and display paired comparison as reference rows. Wider views use two-column records and a semantic table."
     }
   ],
   "responsive": []

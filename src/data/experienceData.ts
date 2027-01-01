@@ -1,14 +1,14 @@
-import type { PortfolioCard, ParagraphContent } from "../types/portfolio";
+import type { PortfolioCard, ArticleContent } from "../types/portfolio";
 
-export type ExperienceEntry = PortfolioCard & {
+type ExperienceEntry = PortfolioCard & {
   slug: string;
   featured?: boolean;
   teaser?: string;
-  details?: readonly {heading:string;paragraphs:readonly ParagraphContent[];bullets?:readonly string[]}[];
+  details?: readonly ArticleContent[];
   caseStudySlugs?: readonly string[];
 };
 
-export const experienceData: readonly ExperienceEntry[] = [
+const experienceData: readonly ExperienceEntry[] = [
   {
     slug: "levrx-full-stack-engineer",
     featured: true,
