@@ -11,8 +11,11 @@ const foundationRoutes=["colours","spacing","typography","layout"].map(section=>
 const libraryRoutes=[...libraryLayers,...foundationRoutes];
 const pageRoutes=["/","/about","/experience",detail,earlier,"/work",sample,"/design-system",...libraryRoutes];
 const noPageOverflow=async(page:Page)=>{
-  const widths=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:window.innerWidth}));
-  expect(widths.scroll,page.url()+" page width").toBeLessThanOrEqual(widths.viewport+1);
+  // Navigation can briefly report stale scroll geometry while WebKit completes layout.
+  // Use the same one-pixel limit, but wait for the rendered page to settle.
+  await expect.poll(async()=>page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth),{
+    message:page.url()+" page width",timeout:3000
+  }).toBeLessThanOrEqual(1);
 };
 
 test("home → role → archive, with a recoverable unknown role",async({page})=>{
