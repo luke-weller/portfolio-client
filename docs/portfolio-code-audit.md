@@ -6,7 +6,7 @@ The owner asked the code and design library to represent what the portfolio actu
 
 | Area | Finding | Current approach |
 | --- | --- | --- |
-| Foundations | Two spacing tokens existed only in the catalogue; the registry advertised three breakpoint thresholds no longer used and omitted 600px. | Remove the unused tokens. Declare the three actual layout transitions (600, 700 and 899 CSS px) and enforce alignment against the styles. Ten functional colour roles, five type roles and 40 total foundation tokens. |
+| Foundations | Two spacing tokens existed only in the catalogue; the registry advertised three breakpoint thresholds no longer used and omitted 600px. | Remove the unused tokens. Declare the three actual layout transitions (600, 700 and 899 CSS px) and enforce alignment against the styles. Ten functional colour roles, five type roles and 41 total foundation tokens. |
 | Atoms | Unused form controls, busy-only button mode, duplicated link-kind override. | Remove demo-only controls/states. Native Button and Link own meaningful interactions; links infer their type from the URL. |
 | Molecules | Multiple record presentations, unnecessary standalone table wrapper, repeated manual link-run formatting. | One record molecule and collection; paired evidence in one responsive comparison implementation; shared linked text for About, articles and credits. |
 | Organisms | Unused save workflow and unnecessary optional presentation properties. | Remove speculative workflow; retain real navigation, record collections, article sections, footer, profile and step walkthrough. |
@@ -30,3 +30,9 @@ The developer-facing gallery mirrors the actual reusable components; the molecul
 
 
 Follow-up visual feedback replaced skill/method pills with one noninteractive, wrapping metadata list, retired the unused tag atom and pill-radius token, and moved skills out of compact card records. The destination-highlight duration is now an actual shared motion token, contextual link padding has an accurate role name, and the layout chapter presents the real breakpoints before the progressively disclosed technical token reference.
+
+
+The homepage introduction and first content section use the same single divider and spacing rhythm as later major sections. Pointer hover styles apply only where an actual hover-capable pointer exists; focus indicators stay available for keyboard interaction and no sticky touch-hover style implies a record is selected.
+
+
+The sticky primary navigation remains in document flow and measures its rendered height to set the scroll offset, including when enlarged text wraps links. Very short viewports return to normal in-flow navigation. Detail pages provide a single existing breadcrumb link to the relevant archive. Keep persistent keyboard focus visible below the header and check scroll/anchor behavior, screen-reader semantics, actual accessible names, states, reflow and reduced motion on every UI change.

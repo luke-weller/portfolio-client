@@ -146,7 +146,7 @@ test("whole visitor journey uses visible navigation, keyboard and direct links",
   expect(await page.locator("#about").evaluate(el=>getComputedStyle(el).outlineStyle)).toBe("none");
   expect(await page.locator("#about-heading").evaluate(el=>getComputedStyle(el).outlineStyle)).toBe("none");
   await expect(nav.getByRole("link",{name:"About",exact:true})).toHaveAttribute("aria-current","location");
-  expect(await nav.evaluate(el=>getComputedStyle(el).position)).not.toBe("fixed");
+  await expect(page.locator(".portfolio-site__header")).toHaveCSS("position","sticky");
   for(const fragment of ["work","experience"]){
     await page.goto("/#"+fragment);
     await expect(page.locator("#"+fragment+"-heading")).toBeFocused();
@@ -169,6 +169,9 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     await expect(nav.getByRole("link",{name:"About"})).toBeVisible();
     const sizes=await nav.getByRole("link").evaluateAll(els=>els.map(el=>el.getBoundingClientRect().height));
     expect(sizes.every(size=>size>=44)).toBeTruthy();
+    const heroBoundary=await page.locator(".portfolio-main").evaluate(el=>({top:getComputedStyle(el).borderTopWidth,space:getComputedStyle(el).paddingTop}));
+    expect(heroBoundary.top).toBe("1px");
+    expect(parseFloat(heroBoundary.space)).toBeGreaterThanOrEqual(24);
     const order=await page.locator(".portfolio-main > section").evaluateAll(sections=>sections.map(section=>section.id));
     expect(order).toEqual(["work","experience","about"]);
     const sectionBounds=await page.locator(".portfolio-main > section").evaluateAll(items=>items.map(el=>({space:getComputedStyle(el).paddingTop,border:getComputedStyle(el).borderTopStyle})));
@@ -336,4 +339,30 @@ test("skills and case-study methods use one plain-text accessible list",async({p
   await page.goto("/design-system/layout");
   await page.getByText("Layout, motion and sizing tokens",{exact:true}).click();
   await expect(page.getByText("Related link padding",{exact:true})).toBeVisible();
+});
+
+
+test("sticky navigation and archive back-links work without hiding focused content",async({page})=>{
+  await page.goto("/");
+  const header=page.locator(".portfolio-site__header");
+  const nav=page.getByRole("navigation",{name:"Portfolio navigation"});
+  await expect(header).toHaveCSS("position","sticky");
+  await page.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:"auto"}));
+  await expect.poll(()=>header.evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThanOrEqual(1);
+  await nav.getByRole("link",{name:"About",exact:true}).click();
+  const about=page.locator("#about-heading");
+  await expect(about).toBeFocused();
+  await expect.poll(()=>page.evaluate(()=>document.getElementById("about-heading")!.getBoundingClientRect().top >= document.querySelector(".portfolio-site__header")!.getBoundingClientRect().bottom-1)).toBeTruthy();
+  await page.goto(detail);
+  await page.getByRole("link",{name:"← All experience",exact:true}).click();
+  await expect(page).toHaveURL(/\/experience$/);
+  await page.goto(sample);
+  await page.getByRole("link",{name:"← Selected work",exact:true}).click();
+  await expect(page).toHaveURL(/\/work$/);
+  await page.goto("/");
+  await page.addStyleTag({content:"html{font-size:200%!important}"});
+  await nav.getByRole("link",{name:"About",exact:true}).click();
+  await expect(about).toBeFocused();
+  await expect.poll(()=>page.evaluate(()=>document.getElementById("about-heading")!.getBoundingClientRect().top >= document.querySelector(".portfolio-site__header")!.getBoundingClientRect().bottom-1)).toBeTruthy();
+  await noPageOverflow(page);
 });

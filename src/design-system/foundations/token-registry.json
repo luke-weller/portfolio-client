@@ -279,6 +279,13 @@
       "group": "motion",
       "label": "Destination highlight",
       "usage": "Short, noninteractive heading highlight; keyboard focus remains visible while a control is focused."
+    },
+    {
+      "name": "--nav-offset",
+      "value": "calc(var(--target-size) + var(--space-3))",
+      "group": "layout",
+      "label": "Sticky navigation offset",
+      "usage": "Initial scroll offset, replaced by the measured navigation height on each resize; disabled on very short viewports."
     }
   ],
   "breakpoints": [

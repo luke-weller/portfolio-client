@@ -10,7 +10,7 @@ export function MetadataList({values, label}: {
 }) {
   if (!values.length) return null;
   return (
-    <ul className="ds-metadata-list" role="list" aria-label={label}>
+    <ul className="ds-metadata-list" aria-label={label}>
       {values.map((value,index) => <li key={value}>
         {value}{index < values.length - 1 && <span aria-hidden="true"> · </span>}
       </li>)}

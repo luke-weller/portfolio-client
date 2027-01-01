@@ -19,7 +19,7 @@ export function CaseStudyDetail({slug}:{slug:string}) {
   if(!study)return <DetailTemplate title="Case study not found" intro="The requested work is not available."><Link href="/work">Browse selected work</Link></DetailTemplate>;
 
   const meta=study.status==="Illustrative"?"Fictional example":`${study.category} · ${study.status}`;
-  return <DetailTemplate title={study.title} meta={meta} intro={study.summary}>
+  return <DetailTemplate back={{href:"/work",label:"← Selected work"}} title={study.title} meta={meta} intro={study.summary}>
     {study.sections.map((section,index) => <ArticleSection key={index} id={`section-${index}`} content={{
       ...section,
       images:(section.images??[]).filter(image=>isSafeImagePath(image.src)&&image.alt.trim())
@@ -31,6 +31,5 @@ export function CaseStudyDetail({slug}:{slug:string}) {
       <MetadataList label="Methods and technologies" values={study.methods}/>
       {study.status!=="Illustrative"&&<Text variant="meta">Last reviewed: {study.lastReviewed}</Text>}
     </ContentSection>
-    <Link href="/work">All selected work</Link>
   </DetailTemplate>;
 }

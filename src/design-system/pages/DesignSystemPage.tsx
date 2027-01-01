@@ -79,7 +79,7 @@ export function DesignSystemPage({section=""}:{section?:string}) {
     </ContentSection>,
     spacing:<ContentSection id="spacing" title="4px base"><Panel><div className="ds-spacing-grid">{spacings.map(token=><div key={token.name}><span className="ds-space-example" style={{width:`var(${token.name})`}} aria-hidden="true"/><Text variant="meta">{token.label}</Text><Text variant="meta" className="ds-token-name">{token.name}</Text></div>)}</div><Text>Use closer spacing within a related group and larger gaps between separate sections so proximity communicates structure. Keep the same spacing for equivalent components. The scale assumes a default 16px root font size. Standalone interactive controls use a 44px target.</Text></Panel></ContentSection>,
     layout:<ContentSection id="layout" title="Responsive behaviour">
-      <Panel><Heading level={3} variant="item">Layout and responsive composition</Heading><Text>Use the shared fluid page gutter and section rhythm. The site shell is capped at 1280px, archives at 1100px, and detailed articles at 760px. Collections use the available width, stacking on narrow screens rather than forcing a table or horizontal scrolling. Keep reading order unchanged when layouts reflow.</Text><Text>Use the 44px standalone control target, visible focus ring and existing surface radii. Motion is decorative and must respect reduced-motion preferences.</Text></Panel>
+      <Panel><Heading level={3} variant="item">Layout and responsive composition</Heading><Text>Use the shared fluid page gutter and section rhythm. The site shell is capped at 1280px, archives at 1100px, and detailed articles at 760px. Collections use the available width, stacking on narrow screens rather than forcing a table or horizontal scrolling. Keep reading order unchanged when layouts reflow. The compact sticky navigation uses its measured height to offset scrolling and stays in flow on very short viewports.</Text><Text>Use the 44px standalone control target, visible focus ring and existing surface radii. Motion is decorative and must respect reduced-motion preferences.</Text></Panel>
       <Panel><Heading level={3} variant="item">Breakpoints</Heading><ReferenceList label="Responsive breakpoints" entries={registry.breakpoints.map(bp=>({key:bp.name,label:bp.name,value:`${bp.maxWidth}px and below`,description:bp.usage}))}/></Panel>
       <Disclosure label="Layout, motion and sizing tokens"><Panel><TokenList groups={["layout","motion"]} label="Layout and motion tokens"/></Panel></Disclosure>
     </ContentSection>,
@@ -115,10 +115,10 @@ export function DesignSystemPage({section=""}:{section?:string}) {
     </ContentSection>,
     templates:<ContentSection id="templates" title="Reusable page layouts">
       <ReferenceList label="Shared templates" entries={[
-        {key:"site",label:"Site layout",description:"Shared header, main content and footer landmarks; one predictable navigation across the site."},
+        {key:"site",label:"Site layout",description:"Shared header, main content and footer landmarks; one predictable compact sticky navigation across the site."},
         {key:"home",label:"Home template",description:"Compact profile and work-first collections; a single reading sequence at every width."},
         {key:"archive",label:"Archive template",description:"Consistent heading and collection content with fluid gutters and stacked rows on mobile."},
-        {key:"detail",label:"Detail template",description:"Narrow reading column with an article, contextual navigation and supporting content."}
+        {key:"detail",label:"Detail template",description:"Narrow reading column with an article, a back-to-archive link and contextual navigation."}
       ]}/>
       <Text>Reuse the templates before creating a new layout. Verify real content, empty content, narrow viewports, enlarged text and keyboard operation.</Text><Link href="/design-system/pages">See the actual pages</Link>
     </ContentSection>,
