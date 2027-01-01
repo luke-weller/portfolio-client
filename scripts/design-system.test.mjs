@@ -115,11 +115,12 @@ test("simplified palette retains the approved navy and blue identity and shared 
   const registry=JSON.parse(fs.readFileSync(root+"/foundations/token-registry.json","utf8"));
   return import("node:crypto").then(({createHash})=>{
     const digest=createHash("sha256").update(JSON.stringify(registry.tokens.filter(t=>t.group==="colour"))).digest("hex");
-    assert.equal(digest,"8ea1dc947d5ffd4b7d1dce9d1bbd9629b43e0d09f50c73f375e0df5b5f57a6ce","Colour changes require an intentional brand decision.");
+    assert.equal(digest,"aa430e235a6acf39a8e8b11b1b710c81303b881227c297476a2a08537fadd85a","Colour changes require an intentional brand decision.");
     const values=Object.fromEntries(registry.tokens.map(t=>[t.name,t.value]));
     assert.equal(values["--bg-primary"],"#0b1220");
     assert.equal(values["--accent"],"#67d3ff");
-    assert.equal(registry.tokens.filter(t=>t.group==="colour").length,10);
+    assert.equal(values["--section-border"],"var(--control-border)");
+    assert.equal(registry.tokens.filter(t=>t.group==="colour").length,11);
     assert.deepEqual(registry.tokens.filter(t=>t.group==="typography"&&t.name.startsWith("--type-")).map(t=>t.name).sort(),["--type-base","--type-emphasis","--type-section","--type-sm","--type-title"]);
     const profile=fs.readFileSync(root+"/organisms/ProfilePanel.tsx","utf8");
     assert.doesNotMatch(profile,/<SectionNavigation\b|<PrimaryNavigation\b/);
@@ -166,6 +167,8 @@ test("foundation tokens and responsive breakpoint documentation match authored s
   assert.deepEqual([...references].filter(name=>!declared.has(name)),[],"All CSS variables are declared");
   const cssBreakpoints=new Set([...css.matchAll(/@media\s*[^{}]*?\((min|max)-width:\s*(\d+)px\)/g)].map(match=>Number(match[2])-(match[1]==="min"?1:0)));
   assert.deepEqual([...cssBreakpoints].sort((a,b)=>a-b),registry.breakpoints.map(bp=>bp.maxWidth).sort((a,b)=>a-b));
+  const queriedContainers=[...css.matchAll(/@container\s+([a-z-]+)\s*\(min-width:\s*(\d+)rem\)/g)].map(match=>[match[1],Number(match[2])]).sort();
+  assert.deepEqual(queriedContainers,registry.containers.map(rule=>[rule.name,rule.minRem]).sort());
 });
 
 test("all checked-in case-study images are referenced by real or illustrative content",()=>{

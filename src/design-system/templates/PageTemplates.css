@@ -42,15 +42,12 @@
 }
 .portfolio-main,
 .portfolio-main > .ds-section + .ds-section {
-  border-top:1px solid var(--surface-border);
-  padding-top:var(--space-6);
-}
-@media (max-width:600px) {
-  .portfolio-main, .portfolio-main > .ds-section + .ds-section {padding-top:var(--space-8);}
+  border-top:1px solid var(--section-border);
+  padding-top:var(--space-8);
 }
 
 .portfolio-footer {
-  border-top:1px solid var(--surface-border);
+  border-top:1px solid var(--section-border);
   padding-block:var(--space-5);
   display:grid;
   gap:var(--space-3);

@@ -2,12 +2,12 @@ import type {ArticleContent} from "../../types/portfolio";
 import {ReferenceList} from "./ReferenceList";
 import {Text} from "../atoms/Primitives";
 
-/** One paired-evidence pattern: a semantic table on wide screens, stacked relationships on phones. */
+/** One paired-evidence pattern: a semantic table when the container has room, stacked relationships otherwise. */
 export function ResponsiveComparison({label, headers, rows}: {
   label: string;
 } & NonNullable<ArticleContent["comparison"]>) {
   return (
-    <>
+    <div className="ds-comparison">
       <div className="ds-responsive-table">
         <div className="ds-table-wrap" tabIndex={0} role="region" aria-label={label + " scroll area"}>
           <table className="ds-table" aria-label={label}>
@@ -26,6 +26,6 @@ export function ResponsiveComparison({label, headers, rows}: {
           description: outcome
         }))}/>
       </div>
-    </>
+    </div>
   );
 }
