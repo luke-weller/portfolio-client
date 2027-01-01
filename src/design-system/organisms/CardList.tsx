@@ -1,6 +1,7 @@
+import type {PortfolioCard} from "../../types/portfolio";
 import Card from "../molecules/PortfolioCard";
 
-function CardList({ items }: Readonly<{items:readonly import("../../types/portfolio").PortfolioCard[]}>) {
+function CardList({ items }: Readonly<{items:readonly PortfolioCard[]}>) {
   return (
     <div className="card-list">
       {items.map((item) => (

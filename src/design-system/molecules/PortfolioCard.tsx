@@ -40,10 +40,10 @@ function PortfolioCardComponent({
     </>
   );
 
-  if (isInteractive) {
+  if (href) {
     const isInternal = href?.startsWith("/") && !href.startsWith("//");
     return (
-      <Link className={cardClassName} href={href!} kind={isInternal ? "internal" : "external"} variant="bare" showArrow={false}>
+      <Link className={cardClassName} href={href} kind={isInternal ? "internal" : "external"} variant="bare" showArrow={false}>
         {content}
       </Link>
     );

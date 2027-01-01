@@ -9,7 +9,6 @@ import {WorkArchive, CaseStudyDetail} from "./design-system/pages/WorkPage";
 import {ExperienceArchive, ExperienceDetail} from "./design-system/pages/ExperiencePage";
 import {DesignSystemPage} from "./design-system/pages/DesignSystemPage";
 import {DetailTemplate, Link} from "./design-system";
-import {showPreviewExamples} from "./data/caseStudies";
 
 function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -76,7 +75,7 @@ function App() {
   else if (currentPath.startsWith("/work/")) page = <CaseStudyDetail slug={currentPath.slice(6)} />;
   else if (currentPath === "/experience") page = <ExperienceArchive />;
   else if (currentPath.startsWith("/experience/")) page = <ExperienceDetail slug={currentPath.slice(12)} />;
-  else if (currentPath === "/design-system" && showPreviewExamples) page = <DesignSystemPage />;
+  else if (currentPath === "/design-system") page = <DesignSystemPage />;
   else page = <DetailTemplate links={[{href:"/",label:"← Luke Weller"}]} title="Page not found"><Link href="/">Return home</Link></DetailTemplate>;
   return <div className="App-body">{page}</div>;
 }

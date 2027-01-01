@@ -68,6 +68,7 @@
 .ds-archive > .ds-notice + .ds-section,
 .ds-archive > .ds-notice + .ds-responsive-table,
 .ds-archive > .ds-notice ~ .ds-mobile-cards,
-.ds-archive > .ds-actions + .ds-responsive-table {
+.ds-archive > .ds-actions + .ds-responsive-table,
+.ds-archive > .ds-mobile-cards + .ds-section {
   margin-top: var(--space-6);
 }

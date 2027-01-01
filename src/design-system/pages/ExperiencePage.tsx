@@ -1,3 +1,4 @@
+import { educationData } from "../../data/educationData";
 import { experienceData, experienceCard, findExperience, experienceTitle } from "../../data/experienceData";
 import { caseStudies, showPreviewExamples } from "../../data/caseStudies";
 import { ArchiveTemplate, ResponsiveArchive, DetailTemplate, Link, Text, TagList, ContentSection, Notice, RelatedLink, RelatedNavigation, CardList } from "../index";
@@ -9,6 +10,7 @@ export function ExperienceArchive() {
       const {role,company}=experienceTitle(entry.title);
       return {key:entry.slug,cells:[<Text variant="meta">{entry.period}</Text>,<Link href={`/experience/${entry.slug}`}>{role}</Link>,company,entry.location,entry.description ?? entry.location ?? "—"]};
     })}/>
+    <ContentSection id="education" title="Education"><CardList items={educationData}/></ContentSection>
   </ArchiveTemplate>;
 }
 export function ExperienceDetail({slug}:{slug:string}) {

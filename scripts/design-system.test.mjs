@@ -36,3 +36,20 @@ test("authored colour values live in foundations",()=>{
     assert.doesNotMatch(fs.readFileSync(file,"utf8"),/#(?:[\da-f]{3}|[\da-f]{6}|[\da-f]{8})\b|rgba?\(/i,file);
   }
 });
+
+test("no orphaned TypeScript source modules",()=>{
+  const tsFiles=list("src").filter(f=>/\.tsx?$/.test(f));
+  const visited=new Set();
+  function walk(file){
+    if(visited.has(file))return;
+    visited.add(file);
+    const source=fs.readFileSync(file,"utf8");
+    for(const m of source.matchAll(/(?:from\s+|import\s*)["'](\.[^"']+)["']/g)){
+      const target=path.normalize(path.join(path.dirname(file),m[1]));
+      const found=[target,target+".ts",target+".tsx",path.join(target,"index.ts"),path.join(target,"index.tsx")].find(f=>tsFiles.includes(f));
+      if(found)walk(found);
+    }
+  }
+  walk("src/index.tsx");
+  assert.deepEqual(tsFiles.filter(f=>!visited.has(f)),[]);
+});

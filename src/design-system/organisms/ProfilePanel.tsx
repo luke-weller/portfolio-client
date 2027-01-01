@@ -48,16 +48,6 @@ const socialLinks = [
       </svg>
     ),
   },
-  {
-    platform: "instagram",
-    name: "Instagram",
-    href: "https://www.instagram.com/lukedweller/",
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95zm8.95 1.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 6.5A5.5 5.5 0 1 1 6.5 12 5.5 5.5 0 0 1 12 6.5zm0 1.8A3.7 3.7 0 1 0 15.7 12 3.7 3.7 0 0 0 12 8.3z" />
-      </svg>
-    ),
-  },
 ] as const satisfies readonly SocialLink[];
 
 function ProfilePanel() {
@@ -238,13 +228,11 @@ function ProfilePanel() {
         </nav>
 
         <ul className="left-pane__social-list" aria-label="Social links">
-          {socialLinks.filter(({ platform }) => platform !== "instagram").map(({ name, href, icon }) => (
+          {socialLinks.map(({ name, href, icon }) => (
             <li key={name}>
               <Link variant="bare" showArrow={false}
                 className="left-pane__social-link"
                 href={href}
-                target="_blank"
-                rel="noreferrer"
                 aria-label={name}
               >
                 {icon}
@@ -252,7 +240,7 @@ function ProfilePanel() {
             </li>
           ))}
         </ul>
-        {showPreviewExamples&&<Link href="/design-system">Design library (preview)</Link>}
+        <Link href="/design-system">Design library</Link>
       </div>
     </aside>
   );

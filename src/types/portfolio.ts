@@ -6,7 +6,7 @@ export type ExternalLink = {
 };
 
 export type PortfolioSectionId = "about" | "experience" | "work";
-export type SocialPlatform = "linkedin" | "github" | "instagram";
+export type SocialPlatform = "linkedin" | "github";
 
 export type NavSection = {
   id: PortfolioSectionId;
@@ -29,8 +29,4 @@ export type PortfolioCard = TimelineEntry & {
   description?: string;
   href?: string;
   tags?: string[];
-};
-
-export type CardListSectionProps = {
-  items: PortfolioCard[];
 };

@@ -8,7 +8,7 @@ One implementation, one theme, no parallel visual library. The route-level UI is
 - **molecules**: portfolio card (shared by case studies and experience), tag list, actions, notices, panel, figure, section, filters, data table, related links.
 - **organisms**: card list, breadcrumbs/related navigation, profile navigation, step simulation.
 - **templates**: home layout, responsive archive and detail page. The archive uses the same item records for its desktop table and mobile cards. The detail template works for positions and case studies.
-- **pages**: home, selected work archive/detail, experience archive/detail and preview-only design library. Data is passed into these compositions; do not duplicate component behaviour or styles in pages.
+- **pages**: home, selected work archive/detail, experience archive/detail and public design library. Data is passed into these compositions; do not duplicate component behaviour or styles in pages.
 
 Dependency direction: foundations → atoms → molecules → organisms → templates → pages. Lower layers do not import higher layers. Native semantic elements are retained when an extra component would add no reusable behaviour (lists, table markup within the table molecule, landmarks, blockquote).
 
@@ -27,4 +27,4 @@ Dependency direction: foundations → atoms → molecules → organisms → temp
 - W3C, [WCAG 2.2](https://www.w3.org/TR/WCAG22/) — accessible names, focus, keyboard use, target sizes, reflow and contrast. This implementation is not a claim of complete WCAG conformance.
 
 ## Acceptance and adoption
-Home cards, archive links, case-study detail, experience detail, diagrams, filters and step controls use the same atoms/molecules/organisms/templates. The preview-only /design-system route demonstrates those actual imports. No new package, paid provider or separate framework. This refactor provides a package-ready boundary; cross-repository package adoption is a separate integration decision.
+Home cards, archive links, case-study detail, experience detail, diagrams, filters and step controls use the same atoms/molecules/organisms/templates. The public /design-system route demonstrates those actual imports. Automated checks prohibit orphaned TypeScript source modules, reversed layer imports and bypassing shared controls. TypeScript rejects unused locals and parameters. No new package, paid provider or separate framework. This refactor provides a package-ready boundary; cross-repository package adoption is a separate integration decision.
