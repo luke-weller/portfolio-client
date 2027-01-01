@@ -114,7 +114,7 @@
     },
     {
       "name": "--type-section",
-      "value": "1.5rem",
+      "value": "1.625rem",
       "group": "typography",
       "label": "Section heading",
       "usage": "Section-level headings."

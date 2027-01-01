@@ -55,3 +55,6 @@ The public library follows the code hierarchy: Foundations, Atoms, Molecules, Or
 
 
 Use the 13 role-based colour tokens and five type sizes in the source registry. Preserve the navy/blue identity, with two text levels and one accent for interaction. Semantic feedback colours retain text labels; no extra decorative colour families or cursor effects. Title sizes are fluid and the remaining type sizes are rem-based. New variants require a concrete accessibility or product need.
+
+
+Portfolio records are one title-led molecule and one collection organism. Optional metadata and tags are data, not separate styles. The responsive record stacks on narrow widths and uses a two-column content arrangement on wide screens. Separators belong between collection records, not at both the collection and page boundary. The keyboard focus indicator belongs to the actual interactive target and persists while focused; destination heading highlights are transient decoration and do not remove semantic focus.

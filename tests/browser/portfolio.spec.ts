@@ -135,12 +135,14 @@ test("whole visitor journey uses visible navigation, keyboard and direct links",
   await expect(page.getByRole("heading",{name:"Experience",exact:true})).toBeVisible();
   await nav.getByRole("link",{name:"About",exact:true}).click();
   await expect(page).toHaveURL(/#about$/);
-  await expect(page.locator("#about")).toBeFocused();
+  await expect(page.locator("#about-heading")).toBeFocused();
+  expect(await page.locator("#about").evaluate(el=>getComputedStyle(el).outlineStyle)).toBe("none");
+  expect(await page.locator("#about-heading").evaluate(el=>getComputedStyle(el).outlineStyle)).toBe("none");
   await expect(nav.getByRole("link",{name:"About",exact:true})).toHaveAttribute("aria-current","location");
   expect(await nav.evaluate(el=>getComputedStyle(el).position)).not.toBe("fixed");
   for(const fragment of ["work","experience"]){
     await page.goto("/#"+fragment);
-    await expect(page.locator("#"+fragment)).toBeFocused();
+    await expect(page.locator("#"+fragment+"-heading")).toBeFocused();
   }
   await nav.getByRole("link",{name:"Home",exact:true}).click();
   await expect(page).toHaveURL(/\/$/);
@@ -169,12 +171,13 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     await expect(page.getByRole("button",{name:"Download résumé"})).toHaveCount(0);
     const work=page.locator("#work .card-list");
     const columns=await work.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
+    expect(columns).toBe(1);
+    const recordColumns=await work.locator(".portfolio-card").first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
+    expect(recordColumns).toBe(width>=900?2:1);
     if(width<=390){
-      expect(columns).toBe(1);
       expect(await page.locator("#work-heading").evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(490);
       expect(await page.locator("#work .portfolio-card").first().evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(620);
     }
-    if(width>=1365)expect(columns).toBe(3);
     expect(await page.locator("#work-heading").evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(900);
     await noPageOverflow(page);
     await page.goto("/experience");
@@ -334,4 +337,32 @@ test("keyboard can bypass repeated navigation; landmarks and native control name
   await expect(page.getByRole("textbox",{name:"Disabled input",exact:true})).toBeDisabled();
   await expect(page.getByRole("checkbox",{name:"Native checkbox",exact:true})).toBeChecked();
   await expect(page.getByRole("radio",{name:"Native radio",exact:true})).toBeChecked();
+});
+
+
+test("work and experience use one record pattern, with single separators and a single persistent keyboard focus ring",async({page})=>{
+  await page.goto("/");
+  for(const section of ["work","experience"]){
+    const list=page.locator("#"+section+" .card-list");
+    await expect(list).toBeVisible();
+    const borders=await list.locator(":scope > li").evaluateAll(items=>items.map(el=>({top:getComputedStyle(el).borderTopWidth,bottom:getComputedStyle(el).borderBottomWidth})));
+    expect(borders[0]).toEqual({top:"0px",bottom:"0px"});
+    expect(borders.slice(1).every(x=>x.top==="1px"&&x.bottom==="0px")).toBeTruthy();
+  }
+  const cards=page.locator("#work .portfolio-card");
+  await cards.nth(0).getByRole("link").focus();
+  await page.keyboard.press("Tab");
+  const focused=cards.nth(1).getByRole("link");
+  await expect(focused).toBeFocused();
+  expect(await focused.evaluate(el=>getComputedStyle(el).outlineStyle)).toBe("none");
+  expect(await focused.evaluate(el=>getComputedStyle(el,"::after").outlineStyle)).toBe("solid");
+  await page.waitForTimeout(900);
+  expect(await focused.evaluate(el=>getComputedStyle(el,"::after").outlineStyle)).toBe("solid");
+  await page.goto("/#about");
+  await expect(page.locator("#about-heading")).toBeFocused();
+  expect(await page.locator("#about").evaluate(el=>getComputedStyle(el).outlineStyle)).toBe("none");
+  await page.goto("/work");
+  const first=page.locator("main > .card-list > li").first();
+  await expect(first).toBeVisible();
+  expect(await first.evaluate(el=>getComputedStyle(el).borderTopWidth)).toBe("0px");
 });

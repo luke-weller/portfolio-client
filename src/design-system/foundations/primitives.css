@@ -131,13 +131,13 @@
 .ds-primary-nav {border-bottom:1px solid var(--surface-border);min-width:0;}
 .ds-primary-nav ul,.ds-nav ol {display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3);margin:0;padding:0;list-style:none;}
 .ds-primary-nav a {display:inline-flex;align-items:center;min-height:var(--target-size);padding:var(--space-2) var(--space-3);border-bottom:2px solid transparent;max-width:100%;overflow-wrap:anywhere;color:var(--text-secondary);}
-.ds-primary-nav a:hover,.ds-primary-nav a[aria-current] {color:var(--accent);border-bottom-color:var(--accent);}
+.ds-primary-nav a[aria-current] {color:var(--accent);border-bottom-color:var(--accent);}
+@media (hover:hover) and (pointer:fine) {.ds-primary-nav a:hover {color:var(--accent);}}
 .ds-nav li {display:flex;align-items:center;min-width:0;gap:var(--space-3);}
 .ds-nav li+li {border-left:1px solid var(--surface-border);padding-left:var(--space-3);}
 .ds-nav a {overflow-wrap:anywhere;}
-.ds-section-heading {display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);align-items:baseline;justify-content:space-between;min-width:0;}
-.ds-section-heading .app-link {color:var(--accent);}
-.ds-page-header {display:grid;gap:var(--space-3);padding-bottom:var(--space-5);border-bottom:1px solid var(--surface-border);margin-bottom:var(--space-6);min-width:0;}
+.ds-section-end-link {justify-self:start;color:var(--accent);min-height:var(--target-size);}
+.ds-page-header {display:grid;gap:var(--space-3);padding-bottom:var(--space-5);border-bottom:1px solid var(--surface-border);margin-bottom:var(--space-4);min-width:0;}
 .ds-page-header--detail {margin-bottom:0;}
 .ds-archive--detail {max-width:calc(var(--content-width) + 2 * var(--page-gutter));padding-inline:var(--page-gutter);}
 .ds-detail .ds-text {max-width:70ch;}
@@ -151,7 +151,6 @@
 .ds-related-link:hover {background:var(--surface-hover);border-color:var(--control-border);}
 .card-list {list-style:none;padding:0;margin:0;display:grid;min-width:0;gap:0;}
 .card-list > li {min-width:0;}
-.card-list--grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--space-5);}
 @media(max-width:899px) {
   .ds-responsive-table {display:none;}
   .ds-mobile-cards {display:grid;gap:var(--space-3);}
@@ -159,8 +158,30 @@
 @media(max-width:600px) {
   .ds-primary-nav ul {gap:0 var(--space-1);}
   .ds-primary-nav a {padding-inline:var(--space-2);font-size:var(--type-sm);}
-  .ds-section-heading {display:grid;gap:var(--space-1);}
 }
 
 .ds-reference-row dt > span {display:block;}
 .ds-directory-link .ds-text--meta {font-weight:400;}
+
+/* Non-interactive navigation destinations are not selected controls. */
+.ds-section > .ds-heading[tabindex="-1"]:focus {outline:none;}
+.ds-section:target > .ds-heading {
+  text-decoration:underline;
+  text-decoration-thickness:var(--focus-ring-width);
+  text-underline-offset:.22em;
+  text-decoration-color:transparent;
+  animation:destination-highlight 800ms ease-out both;
+}
+@keyframes destination-highlight {
+  from {text-decoration-color:var(--accent);}
+  to {text-decoration-color:transparent;}
+}
+/* A keyboard skip lands on the main landmark with a visible heading cue. */
+#main-content:focus {outline:none;}
+#main-content:focus-visible h1 {text-decoration:underline;text-decoration-color:var(--focus-color);text-decoration-thickness:var(--focus-ring-width);text-underline-offset:.22em;}
+.ds-archive > .card-list + .ds-section,
+.ds-archive > .ds-section + .ds-section {
+  margin-top:var(--section-gap);
+  padding-top:var(--space-6);
+  border-top:1px solid var(--surface-border);
+}

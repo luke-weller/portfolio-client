@@ -18,7 +18,7 @@
   --type-sm: .875rem;
   --type-base: 1rem;
   --type-emphasis: 1.125rem;
-  --type-section: 1.5rem;
+  --type-section: 1.625rem;
   --type-title: clamp(2rem, 5vw, 3rem);
   --line-tight: 1.15;
   --line-copy: 1.7;

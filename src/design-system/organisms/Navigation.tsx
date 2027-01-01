@@ -19,10 +19,15 @@ export function PrimaryNavigation({links,currentPath}:{links:readonly NavLink[];
   useEffect(()=>{
     const update=()=>{
       setHash(window.location.hash);
-      // Keep direct and historical homepage fragments accessible after React renders.
-      if(currentPath!=="/"||!window.location.hash)return;
-      const target=document.getElementById(window.location.hash.slice(1));
-      if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start",behavior:"auto"});}
+      // Focus the destination heading, not the entire article or section.
+      if(!window.location.hash)return;
+      const id=window.location.hash.slice(1);
+      const target=document.getElementById(id);
+      if(target){
+        const heading=document.getElementById(id+"-heading");
+        (heading??target).focus({preventScroll:true});
+        target.scrollIntoView({block:"start",behavior:"auto"});
+      }
     };
     update();
     window.addEventListener("hashchange",update);
@@ -32,7 +37,7 @@ export function PrimaryNavigation({links,currentPath}:{links:readonly NavLink[];
   return <nav className="ds-primary-nav" aria-label="Portfolio navigation">
     <ul>{links.map(({href,label})=>{
       const current=href.includes("#") ? href===currentPath+hash
-        : href==="/" ? currentPath==="/"&&(!hash||hash==="#main-content")
+        : href==="/" ? currentPath==="/"&&hash!=="#about"
         : currentPath===href||currentPath.startsWith(href+"/");
       return <li key={href}>
         <Link href={href} variant="bare" showArrow={false}
