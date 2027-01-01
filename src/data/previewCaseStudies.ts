@@ -10,7 +10,7 @@ export const previewCaseStudies: readonly PreviewCaseStudy[] = [
     category: "Professional",
     status: "Illustrative",
     focus: "Product discovery · workflows · full stack",
-    tags: ["Product discovery", "UX", "Event-driven design"],
+    methods: ["Product discovery", "UX", "Event-driven design"],
     sections: [
       { heading: "The problem", paragraphs: [
         "Imagine a retailer where order updates arrive from different services, but support teams and customers cannot easily tell what has happened or what comes next.",
@@ -40,7 +40,7 @@ export const previewCaseStudies: readonly PreviewCaseStudy[] = [
     category: "Professional",
     status: "Illustrative",
     focus: "UX research · interaction design",
-    tags: ["User research", "Atomic design", "Accessibility"],
+    methods: ["User research", "Atomic design", "Accessibility"],
     sections: [
       { heading: "The problem", paragraphs: [
         "Imagine an event-booking product with a dense mobile form. Visitors need to choose a time, understand the total cost and complete a reservation without losing their place."
@@ -68,7 +68,7 @@ export const previewCaseStudies: readonly PreviewCaseStudy[] = [
     category: "Personal",
     status: "Illustrative",
     focus: "Product strategy · AI-assisted delivery",
-    tags: ["Design systems", "AI-assisted development", "Delivery"],
+    methods: ["Design systems", "AI-assisted development", "Delivery"],
     sections: [
       { heading: "The problem", paragraphs: [
         "Imagine a support dashboard with inconsistent patterns and a long backlog. The business wants to see a coherent future experience without releasing unrelated changes in a single risky update."

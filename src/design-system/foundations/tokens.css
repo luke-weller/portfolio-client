@@ -27,11 +27,8 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-12: 3rem;
-  --space-16: 4rem;
-  --space-24: 6rem;
   --radius-sm: .5rem;
   --radius-md: .75rem;
-  --radius-pill: 999px;
   --target-size: 44px;
   --motion-fast: 180ms;
   --max-width: 1280px;
@@ -43,5 +40,7 @@
   --focus-ring-offset: 3px;
   --page-gutter: clamp(var(--space-4),4vw,var(--space-12));
   --section-gap: clamp(var(--space-8),3.5vw,var(--space-12));
-  --card-pad: clamp(var(--space-4),2.5vw,var(--space-6));
+  --related-link-pad: clamp(var(--space-4),2.5vw,var(--space-6));
+  --motion-destination: 800ms;
+  --nav-offset: calc(var(--target-size) + var(--space-3));
 }

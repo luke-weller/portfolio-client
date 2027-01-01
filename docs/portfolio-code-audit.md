@@ -1,0 +1,40 @@
+# Lean portfolio and atomic adoption audit
+
+The owner asked the code and design library to represent what the portfolio actually uses, with new variants added only when needed. This is a source and rendered-route audit, not a claim that every future design problem has been solved.
+
+## Findings and resolution
+
+| Area | Finding | Current approach |
+| --- | --- | --- |
+| Foundations | Two spacing tokens existed only in the catalogue; the registry advertised three breakpoint thresholds no longer used and omitted 600px. | Remove the unused tokens. Declare the three actual layout transitions (600, 700 and 899 CSS px) and enforce alignment against the styles. Ten functional colour roles, five type roles and 41 total foundation tokens. |
+| Atoms | Unused form controls, busy-only button mode, duplicated link-kind override. | Remove demo-only controls/states. Native Button and Link own meaningful interactions; links infer their type from the URL. |
+| Molecules | Multiple record presentations, unnecessary standalone table wrapper, repeated manual link-run formatting. | One record molecule and collection; paired evidence in one responsive comparison implementation; shared linked text for About, articles and credits. |
+| Organisms | Unused save workflow and unnecessary optional presentation properties. | Remove speculative workflow; retain real navigation, record collections, article sections, footer, profile and step walkthrough. |
+| Templates/pages | Duplicate article data shapes and transformation, stale form gallery, duplicated profile-credit JSX. | One typed article content contract, real component inventory in the gallery, structured credits rendered by the shared molecule. |
+| Repository | Default test command pointed at unused CRA test setup; HTML had template boilerplate. | Default test command runs real design tests; remove eject command and stale comments. Keep existing build and hosting. |
+
+## Actual usage and deliberate conditional behavior
+
+- All TypeScript modules and authored CSS files are reachable from the app. All foundation token names are used by authored code/styles or another declared token.
+- CSS/media-query thresholds agree with the visible layout guide; all checked-in case-study illustrations are referenced in content.
+- Lower atomic layers never import higher layers or business content; page renderers use explicit design-system exports. Links and buttons come from the shared atoms.
+- The public design library is itself a real route: its directory, swatches, disclosure and reference-list compositions are legitimate used components. Record, article and step examples use the exact rendering implementations that appear on the portfolio.
+- Keep the explicitly requested conditional archive filter (appears when there are six studies), publication/preview separation, safe external demo links, image validation and optional related-study links for approved content. These are already wired into real routes and are not independent speculative component families. Empty approved case-study data and synthetic fixtures remain deliberately separate.
+- Keep the existing React/TypeScript/CRA tooling and pinned browser test setup. No additional dependency, framework, hosting service or production changes.
+
+## Verification
+
+Source tests establish atomic layer direction, import reachability, token and breakpoint consistency, asset references, no unused form family, actual palette/type roles and contrast. Browser checks cover real journeys, keyboard focus, current/selected states, step walkthrough announcements, mobile and desktop reflow, text enlargement, automated WCAG checks and reviewed visual references. Automated checks do not imply manual VoiceOver/NVDA certification.
+
+The developer-facing gallery mirrors the actual reusable components; the molecule and organism inventories are progressively disclosed rather than adding unrelated demo pages. Reassess genuinely needed additions when real case studies or persistent services arrive.
+
+
+Follow-up visual feedback replaced skill/method pills with one noninteractive, wrapping metadata list, retired the unused tag atom and pill-radius token, and moved skills out of compact card records. The destination-highlight duration is now an actual shared motion token, contextual link padding has an accurate role name, and the layout chapter presents the real breakpoints before the progressively disclosed technical token reference.
+
+
+The homepage introduction and first content section use the same single divider and spacing rhythm as later major sections. Pointer hover styles apply only where an actual hover-capable pointer exists; focus indicators stay available for keyboard interaction and no sticky touch-hover style implies a record is selected.
+
+
+The sticky primary navigation remains in document flow and measures its rendered height to set the scroll offset, including when enlarged text wraps links. Very short viewports return to normal in-flow navigation. Detail pages provide a single existing breadcrumb link to the relevant archive. Keep persistent keyboard focus visible below the header and check scroll/anchor behavior, screen-reader semantics, actual accessible names, states, reflow and reduced motion on every UI change.
+
+The dedicated About page reuses the detail template and article sections. The homepage teaser derives from the same approved narrative; the primary navigation links to the dedicated page while the original home fragment remains reachable.

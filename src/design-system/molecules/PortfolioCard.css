@@ -38,7 +38,6 @@
 }
 .portfolio-card__period {color:var(--text-secondary);}
 .portfolio-card__description {max-width:65ch;}
-.portfolio-card__tags {margin:0;}
 @media (min-width:900px) {
   .portfolio-card {
     grid-template-columns:minmax(0,2fr) minmax(0,3fr);
@@ -47,7 +46,6 @@
   .portfolio-card__heading {grid-column:1;grid-row:1;}
   .portfolio-card__meta {grid-column:1;grid-row:2;display:grid;}
   .portfolio-card__description {grid-column:2;grid-row:1 / span 2;}
-  .portfolio-card__tags {grid-column:2;}
 }
 /* A list owns only the separators between records; never its outer edges. */
 .card-list > li:first-child .portfolio-card {padding-block-start:var(--space-2);}

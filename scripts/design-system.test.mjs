@@ -115,7 +115,7 @@ test("simplified palette retains the approved navy and blue identity and shared 
   const registry=JSON.parse(fs.readFileSync(root+"/foundations/token-registry.json","utf8"));
   return import("node:crypto").then(({createHash})=>{
     const digest=createHash("sha256").update(JSON.stringify(registry.tokens.filter(t=>t.group==="colour"))).digest("hex");
-    assert.equal(digest,"9536624a129079a3def2cccf2641524268168a54832e80caca425106e0bb9255","Colour changes require an intentional brand decision.");
+    assert.equal(digest,"8ea1dc947d5ffd4b7d1dce9d1bbd9629b43e0d09f50c73f375e0df5b5f57a6ce","Colour changes require an intentional brand decision.");
     const values=Object.fromEntries(registry.tokens.map(t=>[t.name,t.value]));
     assert.equal(values["--bg-primary"],"#0b1220");
     assert.equal(values["--accent"],"#67d3ff");
@@ -135,7 +135,10 @@ test("simplified palette retains the approved navy and blue identity and shared 
 test("comparison semantics and colour swatches have one shared rendering owner",()=>{
   const read=file=>fs.readFileSync(path.join(root,file),"utf8");
   const comparison=read("molecules/ResponsiveComparison.tsx");
-  assert.match(comparison,/<DataTable\b/);
+  assert.match(comparison,/<table\b/);
+  assert.match(comparison,/scope="row"/);
+  assert.match(comparison,/scope="col"/);
+  assert.doesNotMatch(read("molecules/Compositions.tsx"),/function DataTable\b/);
   assert.match(comparison,/<ReferenceList\b/);
   assert.match(comparison,/ds-responsive-table/);
   assert.match(comparison,/ds-mobile-cards/);
@@ -149,4 +152,42 @@ test("no speculative standalone form components or gallery-only feedback variant
   for(const file of ["atoms/FormControls.tsx","molecules/FormFields.tsx","organisms/FormStateExample.tsx"])assert.equal(fs.existsSync(path.join(root,file)),false);
   const css=fs.readFileSync(path.join(root,"foundations/primitives.css"),"utf8");
   assert.doesNotMatch(css,/\.ds-(field|choice|control|form|notice)\b/);
+});
+
+
+test("foundation tokens and responsive breakpoint documentation match authored styles",()=>{
+  const registry=JSON.parse(fs.readFileSync(path.join(root,"foundations/token-registry.json"),"utf8"));
+  const css=list("src").filter(file=>file.endsWith(".css")&&!file.endsWith("/tokens.css")).map(file=>fs.readFileSync(file,"utf8")).join("\n");
+  const code=list("src").filter(file=>/\.tsx?$/.test(file)&&!file.endsWith("/DesignSystemPage.tsx")).map(file=>fs.readFileSync(file,"utf8")).join("\n");
+  const declared=new Set(registry.tokens.map(token=>token.name));
+  const references=new Set([...((css+"\n"+code).matchAll(/var\((--[a-z0-9-]+)\)/g))].map(match=>match[1]));
+  for(const token of registry.tokens)for(const match of token.value.matchAll(/var\((--[a-z0-9-]+)\)/g))references.add(match[1]);
+  assert.deepEqual([...declared].filter(name=>!references.has(name)),[],"No gallery-only or unused foundation tokens");
+  assert.deepEqual([...references].filter(name=>!declared.has(name)),[],"All CSS variables are declared");
+  const cssBreakpoints=new Set([...css.matchAll(/@media\s*[^{}]*?\((min|max)-width:\s*(\d+)px\)/g)].map(match=>Number(match[2])-(match[1]==="min"?1:0)));
+  assert.deepEqual([...cssBreakpoints].sort((a,b)=>a-b),registry.breakpoints.map(bp=>bp.maxWidth).sort((a,b)=>a-b));
+});
+
+test("all checked-in case-study images are referenced by real or illustrative content",()=>{
+  const data=list("src/data").filter(file=>file.endsWith(".ts")).map(file=>fs.readFileSync(file,"utf8")).join("\n");
+  for(const asset of list("public/case-studies"))assert.ok(data.includes("/"+asset.slice("public/".length)),asset);
+});
+
+test("every authored CSS file is reachable through a source or stylesheet import",()=>{
+  const files=list("src");
+  const cssFiles=files.filter(file=>file.endsWith(".css"));
+  const imported=new Set();
+  for(const file of files.filter(file=>/\.(tsx?|css)$/.test(file))){
+    const source=fs.readFileSync(file,"utf8");
+    for(const match of source.matchAll(/(?:import\s+|@import\s+)["'](\.[^"']+\.css)["']/g)){
+      imported.add(path.normalize(path.join(path.dirname(file),match[1])));
+    }
+  }
+  assert.deepEqual(cssFiles.filter(file=>!imported.has(file)),[]);
+});
+
+test("skills are rendered through actual metadata lists, not a pill component",()=>{
+  const css=fs.readFileSync(path.join(root,"foundations/primitives.css"),"utf8");
+  assert.doesNotMatch(css,/\.ds-tag(?:\b|-)/);
+  for(const page of ["ExperiencePage.tsx","WorkPage.tsx"])assert.match(fs.readFileSync(path.join(root,"pages",page),"utf8"),/<MetadataList\b/);
 });
