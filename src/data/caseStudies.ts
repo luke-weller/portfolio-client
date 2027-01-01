@@ -1,3 +1,5 @@
+import { previewCaseStudies } from "./previewCaseStudies";
+
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -25,10 +27,27 @@ export type CaseStudy = {
 // Only exact owner-approved, public-safe case studies belong here.
 export const caseStudies: readonly CaseStudy[] = [];
 
-export const findCaseStudy = (slug: string) =>
-  caseStudies.find((study) => study.slug === slug);
+export type PreviewCaseStudy = Omit<CaseStudy, "status" | "deliveredDate" | "lastReviewed"> & {
+  status: "Illustrative";
+  deliveredDate?: never;
+  lastReviewed?: never;
+};
+export type VisibleCaseStudy = CaseStudy | PreviewCaseStudy;
 
-export const filterCaseStudies = (studies: readonly CaseStudy[], category: "All" | CaseStudy["category"]) =>
+// Even if this branch is accidentally deployed to the production domain,
+// the fictional entries remain outside the approved public content list.
+export const isEditorialPreview = (hostname: string) =>
+  hostname === "localhost" || hostname === "127.0.0.1" ||
+  /^(?:[0-9a-f]{8}|feature-4-product-engineer-preview)\.portfolio-client-6vk\.pages\.dev$/.test(hostname);
+
+export const showPreviewExamples = isEditorialPreview(window.location.hostname);
+export const visibleCaseStudies: readonly VisibleCaseStudy[] =
+  showPreviewExamples ? [...caseStudies, ...previewCaseStudies] : caseStudies;
+
+export const findCaseStudy = (slug: string) =>
+  visibleCaseStudies.find((study) => study.slug === slug);
+
+export const filterCaseStudies = (studies: readonly VisibleCaseStudy[], category: "All" | CaseStudy["category"]) =>
   category === "All" ? studies : studies.filter((study) => study.category === category);
 
 export const isSafeDemoUrl = (href: string) => {

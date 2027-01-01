@@ -1,60 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import type {
-  AppRevealStage,
   SpotlightVarName,
   SpotlightVars,
 } from "./types/app";
 import "./App.css";
-import IntroLoader from "./components/introLoader/IntroLoader";
 import PortfolioLayout from "./components/portfolioLayout/PortfolioLayout";
 import WorkPage from "./components/workPage/WorkPage";
 import ExperiencePage from "./components/experiencePage/ExperiencePage";
-
-const REVEAL_SEQUENCE_DURATION_MS = 3600;
-const INTRO_SEEN_STORAGE_KEY = "portfolio-intro-seen";
-
-const getHasSeenIntro = () => {
-  try {
-    return globalThis.sessionStorage.getItem(INTRO_SEEN_STORAGE_KEY) === "1";
-  } catch {
-    return false;
-  }
-};
-
-const isReloadNavigation = () => {
-  const navigationEntries =
-    globalThis.performance.getEntriesByType("navigation");
-  const navigationEntry = navigationEntries[0] as
-    | PerformanceNavigationTiming
-    | undefined;
-  return navigationEntry?.type === "reload";
-};
-
-const markIntroSeen = () => {
-  try {
-    globalThis.sessionStorage.setItem(INTRO_SEEN_STORAGE_KEY, "1");
-  } catch {
-    // Ignore storage access failures and keep default behavior.
-  }
-};
 
 function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
   const isExperienceArchiveRoute = currentPath === "/experience";
   const isWorkRoute = currentPath === "/work" || currentPath.startsWith("/work/");
   const isStandaloneRoute = isExperienceArchiveRoute || isWorkRoute;
-  const [shouldRunIntro] = useState(
-    () =>
-      !globalThis.matchMedia?.(
-        "(max-width: 1024px), (prefers-reduced-motion: reduce)",
-      )?.matches &&
-      (isReloadNavigation() || !getHasSeenIntro()),
-  );
-
-  const [revealStage, setRevealStage] = useState<AppRevealStage>(
-    shouldRunIntro ? "idle" : "done",
-  );
-
   useEffect(() => {
     const root = document.documentElement;
     let rafId: number | null = null;
@@ -112,38 +70,6 @@ function App() {
     };
   }, []);
 
-  useEffect(() => {
-    if (isStandaloneRoute) {
-      markIntroSeen();
-    }
-  }, [isStandaloneRoute]);
-
-  useEffect(() => {
-    if (isStandaloneRoute) {
-      return undefined;
-    }
-
-    if (revealStage !== "revealing") {
-      return undefined;
-    }
-
-    const doneTimeoutId = globalThis.setTimeout(() => {
-      setRevealStage("done");
-    }, REVEAL_SEQUENCE_DURATION_MS);
-
-    return () => {
-      globalThis.clearTimeout(doneTimeoutId);
-    };
-  }, [isStandaloneRoute, revealStage]);
-
-  const handleIntroComplete = () => {
-    markIntroSeen();
-
-    globalThis.requestAnimationFrame(() => {
-      setRevealStage("revealing");
-    });
-  };
-
   if (isStandaloneRoute) {
     return (
       <div className="App-body">
@@ -152,14 +78,8 @@ function App() {
     );
   }
 
-  const isRevealAnimationEnabled = shouldRunIntro;
-  const isRevealActive = isRevealAnimationEnabled && revealStage !== "idle";
-
   return (
-    <div
-      className={`App-body${isRevealAnimationEnabled ? " App-body--staged" : ""}${isRevealActive ? " App-body--reveal" : ""}`}
-    >
-      {shouldRunIntro && <IntroLoader onComplete={handleIntroComplete} />}
+    <div className="App-body">
       <PortfolioLayout />
     </div>
   );

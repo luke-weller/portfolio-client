@@ -5,12 +5,13 @@ import type {
   SocialLink,
 } from "../../../types/portfolio";
 import "./LeftPane.css";
+import { showPreviewExamples, visibleCaseStudies } from "../../../data/caseStudies";
 
-const navSections = [
+const navSections: readonly NavSection[] = [
+  ...(visibleCaseStudies.length ? [{ id: "work" as const, label: "Selected Work" }] : []),
   { id: "about", label: "About" },
-  { id: "work", label: "Selected Work" },
   { id: "experience", label: "Work Experience" },
-] as const satisfies readonly NavSection[];
+];
 
 function isNavSectionId(value: string): value is PortfolioSectionId {
   return navSections.some((section) => section.id === value);
@@ -58,7 +59,7 @@ const socialLinks = [
 
 function LeftPane() {
   const [activeSection, setActiveSection] =
-    useState<PortfolioSectionId>("about");
+    useState<PortfolioSectionId>(navSections[0]?.id ?? "about");
   const [isMobileNavPinned, setIsMobileNavPinned] = useState(false);
   const navSentinelRef = useRef<HTMLDivElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
@@ -103,7 +104,7 @@ function LeftPane() {
         ? navRef.current?.getBoundingClientRect().height ?? 0
         : 0;
       const marker = globalThis.scrollY + Math.max(140, navHeight + 40);
-      let nextActive: PortfolioSectionId = navSections[0].id;
+      let nextActive: PortfolioSectionId = navSections[0]?.id ?? "about";
 
       for (const section of sections) {
         const top = section.getBoundingClientRect().top + globalThis.scrollY;
@@ -189,12 +190,18 @@ function LeftPane() {
         <h1 className="left-pane__name">
           <span className="left-pane__name-text">Luke Weller</span>
         </h1>
-        <h2 className="left-pane__title">Full Stack Developer</h2>
+        <h2 className="left-pane__title">Product-minded Software Engineer</h2>
         <p className="left-pane__summary">
-          Thanks for dropping in. I'm a Full-stack engineer who builds and
-          designs reliable products end to end.
+          I turn complex business problems into intuitive, reliable software, bringing together product thinking, UX design and AI-assisted full-stack development.
         </p>
 
+        <div className="left-pane__actions">
+          <a className="left-pane__action left-pane__action--primary" href="https://www.linkedin.com/in/wellerluke/" target="_blank" rel="noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+          {showPreviewExamples && <>
+            <button className="left-pane__action" type="button" disabled aria-describedby="resume-preview-note">Download résumé</button>
+            <p id="resume-preview-note" className="left-pane__action-note">Preview only · résumé awaiting approval</p>
+          </>}
+        </div>
         <div className="left-pane__nav-sentinel" ref={navSentinelRef} aria-hidden="true" />
         <div
           className={`left-pane__nav-overlay${isMobileNavPinned ? " left-pane__nav-overlay--active" : ""}`}
@@ -227,7 +234,7 @@ function LeftPane() {
         </nav>
 
         <ul className="left-pane__social-list" aria-label="Social links">
-          {socialLinks.map(({ name, href, icon }) => (
+          {socialLinks.filter(({ platform }) => platform !== "instagram").map(({ name, href, icon }) => (
             <li key={name}>
               <a
                 className="left-pane__social-link"

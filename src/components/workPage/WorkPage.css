@@ -40,3 +40,5 @@
 .work-article img { display: block; max-width: 100%; height: auto; border-radius: .5rem; }
 .work-article figcaption { font-size: .85rem; color: var(--text-muted); margin-top: .5rem; }
 .work-demo { border: 1px solid rgba(148,163,184,.35); border-radius: .75rem; padding: clamp(1rem,3vw,2rem); }
+
+.work-filters button { min-height: 44px; }

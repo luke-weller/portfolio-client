@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-labelledby="title">
+<title id="title">Illustrative product-engineering delivery workflow</title>
+<rect width="720" height="340" rx="18" fill="#111d30"/>
+<g font-family="system-ui,sans-serif">
+<text x="32" y="38" fill="#67d3ff" font-size="14" font-weight="700">ILLUSTRATIVE DELIVERY PATH</text>
+<g fill="#192942" stroke="#536983"><rect x="32" y="75" width="198" height="92" rx="10"/><rect x="261" y="75" width="198" height="92" rx="10"/><rect x="490" y="75" width="198" height="92" rx="10"/><rect x="490" y="218" width="198" height="92" rx="10"/><rect x="261" y="218" width="198" height="92" rx="10"/><rect x="32" y="218" width="198" height="92" rx="10"/></g>
+<g fill="#cfd8e3" font-size="16" font-weight="700"><text x="50" y="110">01 Discover</text><text x="279" y="110">02 Prototype</text><text x="508" y="110">03 Scope a story</text><text x="508" y="254">04 Build &amp; test</text><text x="279" y="254">05 Review</text><text x="50" y="254">06 Measure</text></g>
+<g fill="#a8b3c7" font-size="13"><text x="50" y="138">Agree the problem</text><text x="279" y="138">Explore the experience</text><text x="508" y="138">Small independent slice</text><text x="508" y="282">Check real behaviour</text><text x="279" y="282">Evidence before release</text><text x="50" y="282">Learn what changed</text></g>
+<g stroke="#67d3ff" stroke-width="2" fill="none"><path d="M230 120H261M459 120H490M589 167V218M490 264H459M261 264H230"/><path d="M252 114L261 120L252 126M481 114L490 120L481 126M583 209L589 218L595 209M468 258L459 264L468 270M239 258L230 264L239 270"/></g></g></svg>

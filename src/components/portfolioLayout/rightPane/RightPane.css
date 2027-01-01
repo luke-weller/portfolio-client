@@ -66,3 +66,7 @@
     max-width: none;
   }
 }
+
+.right-pane__section > h2 { margin: 0 0 .75rem; font-size: 1.25rem; line-height: 1.4; color: var(--text-primary); }
+.right-pane__section--about > h2 { margin-bottom: 0; }
+.preview-notice { padding: .75rem 1rem; border-left: 2px solid var(--accent); border-radius: .25rem; background: var(--accent-soft); font-size: .85rem; color: var(--text-primary); margin-bottom: 1rem; }

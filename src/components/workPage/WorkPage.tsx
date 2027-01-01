@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { caseStudies, findCaseStudy, filterCaseStudies, isSafeDemoUrl, isSafeImagePath } from "../../data/caseStudies";
+import { visibleCaseStudies, showPreviewExamples, findCaseStudy, filterCaseStudies, isSafeDemoUrl, isSafeImagePath } from "../../data/caseStudies";
 import type { CaseStudy } from "../../data/caseStudies";
 import AppLink from "../appLink/AppLink";
 import "./WorkPage.css";
@@ -8,8 +8,8 @@ const categories = ["All", "Professional", "Personal"] as const;
 
 export function WorkList() {
   const [category, setCategory] = useState<typeof categories[number]>("All");
-  const showFilters = caseStudies.length >= 6;
-  const studies = filterCaseStudies(caseStudies, showFilters ? category : "All");
+  const showFilters = visibleCaseStudies.length >= 6;
+  const studies = filterCaseStudies(visibleCaseStudies, showFilters ? category : "All");
   return <>
     {showFilters && <div className="work-filters" role="group" aria-label="Filter selected work">
       {categories.map((value) => <button key={value} type="button" aria-pressed={category === value} onClick={() => setCategory(value)}>{value}</button>)}
@@ -19,7 +19,7 @@ export function WorkList() {
         <thead><tr><th scope="col">Project</th><th scope="col">Type</th><th scope="col">Focus</th><th scope="col">Delivered</th></tr></thead>
         <tbody>{studies.map((study) => <tr key={study.slug}>
           <td><AppLink href={`/work/${study.slug}`}>{study.title}</AppLink><p className="work-meta">{study.summary}</p></td>
-          <td>{study.category}</td><td>{study.focus}</td><td>{study.deliveredDate ?? "—"}</td>
+          <td>{study.status === "Illustrative" ? "Fictional example" : study.category}</td><td>{study.focus}</td><td>{study.status === "Illustrative" ? "Not a real release" : study.deliveredDate ?? "—"}</td>
         </tr>)}</tbody>
       </table>
     </div> : <p role="status">No case studies to display yet.</p>}
@@ -58,11 +58,13 @@ export default function WorkPage({ slug }: Readonly<{ slug?: string }>) {
       {!slug ? <>
         <h1>Selected Work</h1>
         <p>Case studies from my professional and personal work.</p>
+        {showPreviewExamples && <p className="preview-notice">Editorial preview: fictional examples, not actual projects or verified results.</p>}
         <WorkList />
       </> : study ? (
         <article className="work-article">
           <header>
-            <p className="work-meta">{study.category} · {study.status}</p>
+            <p className="work-meta">{study.status === "Illustrative" ? "Fictional example · editorial preview" : `${study.category} · ${study.status}`}</p>
+            {study.status === "Illustrative" && <p className="preview-notice">This is an illustrative case study with fictional scenarios and sample visuals. It is not a claim about Luke’s work or a real project.</p>}
             <h1>{study.title}</h1>
             <p className="work-intro">{study.summary}</p>
             <ul className="work-tags" aria-label="Technologies">
@@ -88,7 +90,7 @@ export default function WorkPage({ slug }: Readonly<{ slug?: string }>) {
             </section>
           ))}
           {study.demo && <StudyDemo demo={study.demo} />}
-          <p className="work-meta">Last reviewed: {study.lastReviewed}</p>
+          {study.status !== "Illustrative" && <p className="work-meta">Last reviewed: {study.lastReviewed}</p>}
         </article>
       ) : <>
         <h1>Case study not found</h1>

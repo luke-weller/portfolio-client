@@ -420,3 +420,11 @@
     background-position: 152% center;
   }
 }
+
+.left-pane__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .35rem; }
+.left-pane__action { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .55rem .85rem; border: 1px solid var(--surface-border); border-radius: .625rem; background: transparent; color: var(--text-primary); font: inherit; font-size: .88rem; font-weight: 600; text-decoration: none; }
+.left-pane__action--primary { color: var(--bg-primary); background: var(--accent); border-color: var(--accent); }
+.left-pane__action--primary:hover, .left-pane__action--primary:focus-visible { color: var(--bg-primary); background: var(--text-primary); }
+.left-pane__action:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.left-pane__action:disabled { color: var(--text-muted); cursor: default; }
+.left-pane__action-note { font-size: .75rem; line-height: 1.4; width: 100%; color: var(--text-muted); }
