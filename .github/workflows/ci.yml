@@ -14,6 +14,10 @@ jobs:
   checks:
     name: Checks
     runs-on: ubuntu-24.04
+    # Official release-matched browser image, pinned to Microsoft's immutable OCI index.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --ipc=host
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -31,8 +35,10 @@ jobs:
       - run: yarn build
         env:
           CI: 'true'
-      - name: Install pinned browser test engines
-        run: yarn playwright install --with-deps chromium webkit
+      - name: Verify pinned browser test engines
+        run: |
+          yarn playwright --version
+          node -e 'const fs=require("node:fs"); const {chromium,webkit}=require("playwright-core"); for(const browser of [chromium,webkit]) { const path=browser.executablePath(); if(!fs.existsSync(path)) throw Error("Missing pinned browser: "+path); }'
       - name: Browser, accessibility and visual regression checks
         run: yarn test:browser
         env:
