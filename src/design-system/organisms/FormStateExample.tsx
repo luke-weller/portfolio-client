@@ -3,7 +3,7 @@ import {Button,Heading,Text} from "../atoms/Primitives";
 import {Field,Choice} from "../molecules/FormFields";
 import {Actions,Notice,Panel} from "../molecules/Compositions";
 
-export function FormStateExample() {
+export function FormStateExample({headingLevel=3}:{headingLevel?:3|4}={}) {
   const id=useId();
   const [title,setTitle]=useState("");
   const [type,setType]=useState("personal");
@@ -30,7 +30,7 @@ export function FormStateExample() {
   function reset() {
     setTitle(""); setType("personal"); setNotes(""); setSimulateFailure(false); setState("idle"); setAttempt(0);
   }
-  return <Panel><Heading level={3} variant="item">Try the form</Heading>
+  return <Panel><Heading level={headingLevel} variant="item">Try the form</Heading>
     <Text variant="meta">Local demonstration only. Nothing is saved or sent.</Text>
     <form className="ds-form" noValidate onSubmit={submit} aria-label="Example project form">
       <Field id={id+"-title"} label="Project title" required value={title} disabled={busy} onChange={value=>{setTitle(value);if(state==="success"||state==="error"||(state==="invalid"&&value.trim()))setState("idle");}} hint="Use a short descriptive title." feedback={invalid?{tone:"error",message:"Enter a project title."}:undefined}/>

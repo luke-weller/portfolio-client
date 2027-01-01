@@ -32,7 +32,7 @@ export function PrimaryNavigation({links,currentPath}:{links:readonly NavLink[];
   return <nav className="ds-primary-nav" aria-label="Portfolio navigation">
     <ul>{links.map(({href,label})=>{
       const current=href.includes("#") ? href===currentPath+hash
-        : href==="/" ? currentPath==="/"&&!hash
+        : href==="/" ? currentPath==="/"&&(!hash||hash==="#main-content")
         : currentPath===href||currentPath.startsWith(href+"/");
       return <li key={href}>
         <Link href={href} variant="bare" showArrow={false}

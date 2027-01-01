@@ -6,7 +6,7 @@ import path from "node:path";
 // A manually requested feature-branch preflight can capture review candidates
 // without failing for intentional design differences. PRs and protected branch
 // runs remain strict, with no automatic reference acceptance.
-const cases=[{name:"home",route:"/"},{name:"role-detail",route:"/experience/levrx-full-stack-engineer"},{name:"experience-archive",route:"/experience"},{name:"work-archive",route:"/work"},{name:"earlier-career",route:"/experience/earlier-career"},{name:"case-study",route:"/work/example-order-status"},{name:"style-guide-controls",route:"/design-system/atoms",section:"#atoms"},{name:"form-states",route:"/design-system/states",section:"#states > .ds-panel:nth-of-type(2)"},{name:"library-directory",route:"/design-system"}] as const;
+const cases=[{name:"home",route:"/"},{name:"role-detail",route:"/experience/levrx-full-stack-engineer"},{name:"experience-archive",route:"/experience"},{name:"work-archive",route:"/work"},{name:"earlier-career",route:"/experience/earlier-career"},{name:"case-study",route:"/work/example-order-status"},{name:"style-guide-controls",route:"/design-system/atoms",section:"#atoms"},{name:"form-states",route:"/design-system/molecules",section:"#fields > .ds-panel"},{name:"library-directory",route:"/design-system"},{name:"form-workflow",route:"/design-system/organisms",section:"#form-workflow"},{name:"foundations-directory",route:"/design-system/foundations"}] as const;
 for(const example of cases){
   test("visual reference "+example.name,async({page},info)=>{
     test.skip(info.project.name==="webkit-mobile","Image references use pinned Chromium; WebKit is covered by functional and accessibility tests.");
@@ -24,7 +24,10 @@ for(const example of cases){
     if(section)await section.screenshot({...options,path:candidate});
     else await page.screenshot({...options,path:candidate});
     if(process.env.PORTFOLIO_VISUAL_CANDIDATES_ONLY==="true"){
-      if(process.env.CI && (process.env.GITHUB_EVENT_NAME!=="workflow_dispatch" || process.env.GITHUB_REF_TYPE!=="branch" || !process.env.GITHUB_REF_NAME || ["main","develop"].includes(process.env.GITHUB_REF_NAME))) {
+      const ref=process.env.GITHUB_REF_NAME??"";
+      const event=process.env.GITHUB_EVENT_NAME;
+      const featurePreflight=event==="push" && ref.startsWith("feature/") && ref.endsWith("-preflight");
+      if(process.env.CI && (process.env.GITHUB_REF_TYPE!=="branch" || !ref || ["main","develop"].includes(ref) || (event!=="workflow_dispatch"&&!featurePreflight))) {
         throw Error("Visual candidate mode is not allowed for pull requests or protected branches.");
       }
       return;

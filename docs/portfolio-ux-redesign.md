@@ -58,3 +58,12 @@ Research references (comparable roles, not proof of individual work):
 ### Design-change preflight
 
 Intentional design changes should not generate expected-failure PR notifications. Before opening a PR for a visual change, dispatch the existing CI workflow manually on its feature branch (or use the equivalent local, pinned-browser preflight). The manual feature-branch check runs the full build, functional, accessibility and secret checks and publishes candidate screenshots as review evidence, without comparing changed visuals against the old references. Review each changed or new candidate and commit only the intentional approved references. Then open the PR: normal required CI remains strict, including the visual comparison, with no automatic acceptance or skipped checks. Manual checks on develop or main are strict as well. An unexpected functional/accessibility failure or an unreviewed visual change in a PR remains a real failure.
+
+
+### Atomic library information architecture
+
+The library is a six-entry directory: Foundations, Atoms, Molecules, Organisms, Templates and Pages. Colour, type, spacing and responsive layout/motion are nested in Foundations; native control states live in Atoms; fields, validation and notices in Molecules; the full form workflow in Organisms. Templates document shared structural and responsive rules; Pages link to the real implementations. Old forms/state deep links resolve to the Molecules fields section.
+
+Accessibility: a shared keyboard skip link targets the unique main landmark; native label associations, role/state announcements, form live-region feedback, heading hierarchy, text reflow and colour contrast are checked by automated browser tests. These checks do not constitute a manual screen-reader audit. Use VoiceOver/NVDA to confirm announcements, navigation and form recovery before claiming manual assistive-technology verification.
+
+When no manual-dispatch connection is available, a deliberate push to a feature/*-preflight branch runs the same candidate-only check and uploads reviewed-source candidates, without opening a PR. PRs never use that mode, even if their source branch has the preflight suffix.
