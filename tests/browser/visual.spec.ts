@@ -4,7 +4,7 @@ import path from "node:path";
 
 // A missing reference fails CI. Never learn or update snapshots automatically.
 // Reference captures from the first reviewed run are retained only as artifacts.
-const cases=[{name:"home",route:"/"},{name:"role-detail",route:"/experience/levrx-full-stack-engineer"},{name:"style-guide-controls",route:"/design-system",section:"#atoms"}] as const;
+const cases=[{name:"home",route:"/"},{name:"role-detail",route:"/experience/levrx-full-stack-engineer"},{name:"style-guide-controls",route:"/design-system",section:"#atoms"},{name:"form-states",route:"/design-system",section:"#states > .ds-panel:nth-of-type(2)"}] as const;
 for(const example of cases){
   test("visual reference "+example.name,async({page},info)=>{
     test.skip(info.project.name==="webkit-mobile","Image references use pinned Chromium; WebKit is covered by functional and accessibility tests.");

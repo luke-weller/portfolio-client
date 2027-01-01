@@ -8,8 +8,8 @@ export function Text({as="p",variant="body",className="",children,...props}: HTM
   const Tag=as;
   return <Tag {...props} className={`ds-text ds-text--${variant} ${className}`}>{children}</Tag>;
 }
-export function Button({variant="secondary",className="",type="button",children,busy=false,disabled,...props}: ButtonHTMLAttributes<HTMLButtonElement> & {variant?:"primary"|"secondary";busy?:boolean}) {
-  return <button {...props} type={type} disabled={disabled||busy} aria-busy={busy||undefined} className={`ds-button ds-button--${variant} ${className}`}>{busy?"Loading…":children}</button>;
+export function Button({variant="secondary",className="",type="button",children,busy=false,busyLabel="Loading…",disabled,...props}: ButtonHTMLAttributes<HTMLButtonElement> & {variant?:"primary"|"secondary";busy?:boolean;busyLabel?:string}) {
+  return <button {...props} type={type} disabled={disabled||busy} aria-busy={busy||undefined} className={`ds-button ds-button--${variant} ${className}`}>{busy?busyLabel:children}</button>;
 }
 export function Tag({children}: {children:ReactNode}) {
   return <span className="ds-tag">{children}</span>;

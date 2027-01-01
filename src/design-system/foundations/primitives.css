@@ -85,3 +85,33 @@
 .ds-spacing-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr)); }
 .ds-button { white-space:normal; overflow-wrap:anywhere; max-width:100%; }
 .ds-section-index a { overflow-wrap:anywhere; }
+
+/* Native controls share one field boundary, spacing and feedback system. */
+.ds-form, .ds-field, .ds-choice-group { display:grid; gap:var(--space-2); min-width:0; }
+.ds-form { gap:var(--space-4); }
+.ds-field-label, .ds-choice-group legend { font-weight:600; color:var(--text-primary); overflow-wrap:anywhere; }
+.ds-field-qualifier { font-size:var(--type-sm); color:var(--text-muted); font-weight:400; }
+.ds-control { display:block; box-sizing:border-box; width:100%; min-width:0; min-height:var(--target-size); padding:var(--space-2) var(--space-3); border:1px solid var(--control-border); border-radius:var(--radius-sm); background:var(--bg-primary); color:var(--text-primary); font:inherit; color-scheme:dark; }
+.ds-control::placeholder { color:var(--text-muted); opacity:1; }
+.ds-control:hover:not(:disabled):not([readonly]) { border-color:var(--accent); }
+.ds-control[readonly], .ds-control:disabled { background:var(--surface-subtle); color:var(--text-muted); }
+.ds-control:disabled { cursor:not-allowed; }
+.ds-control--multiline { resize:vertical; }
+.ds-field[data-tone="error"] .ds-control { border-color:var(--status-error); }
+.ds-field[data-tone="warning"] .ds-control { border-color:var(--status-warning); }
+.ds-field[data-tone="success"] .ds-control { border-color:var(--status-success); }
+.ds-field[data-tone="error"] .ds-field-feedback { color:var(--status-error); }
+.ds-field[data-tone="warning"] .ds-field-feedback { color:var(--status-warning); }
+.ds-field[data-tone="success"] .ds-field-feedback { color:var(--status-success); }
+.ds-choice-group { margin:0; padding:0; border:0; }
+.ds-choice { display:flex; align-items:center; gap:var(--space-3); min-height:var(--target-size); cursor:pointer; color:var(--text-primary); overflow-wrap:anywhere; }
+.ds-choice-input { flex-shrink:0; margin:0; width:1.25rem; height:1.25rem; accent-color:var(--accent); color-scheme:dark; }
+.ds-choice:has(:disabled) { color:var(--text-muted); cursor:not-allowed; }
+.ds-button--primary:disabled { background:var(--surface-subtle); border-color:var(--control-border); color:var(--text-muted); }
+.ds-button:active:not(:disabled) { background:var(--surface-hover); color:var(--accent); border-color:var(--accent); }
+.ds-button[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); }
+@media (forced-colors:active) {
+  .ds-control, .ds-button { border-color:ButtonText; }
+  .ds-field[data-tone] .ds-control { border-color:CanvasText; }
+  .ds-button[aria-pressed="true"] { outline:2px solid Highlight; }
+}

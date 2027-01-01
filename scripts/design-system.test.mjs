@@ -20,7 +20,7 @@ test("lower layers do not import higher layers or bypass link/button atoms",()=>
         assert.ok(layer<0||layer<=index,`${file} imports higher layer ${target}`);
         if(index<5) assert.notEqual(target,root+"/index",`${file} uses barrel from lower layer`);
       }
-      if(index>1)assert.doesNotMatch(content,/<(?:a|button)(?:\s|>)/,`${file} uses unshared control`);
+      if(index>1)assert.doesNotMatch(content,/<(?:a|button|input|select|textarea)(?:\s|>)/,`${file} uses unshared control`);
     }
   }
 });

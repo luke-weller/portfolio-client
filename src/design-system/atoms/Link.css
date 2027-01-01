@@ -29,3 +29,5 @@
 }
 
 .ds-inline-link { text-decoration:underline; text-underline-offset:.18em; text-decoration-thickness: .08em; }
+
+.app-link:active, .ds-inline-link:active { text-decoration:underline; text-underline-offset:.18em; }
