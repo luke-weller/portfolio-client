@@ -7,13 +7,13 @@ const swatches=registry.tokens.filter(token=>token.group==="colour"&&token.name!
 const coreColours=swatches.filter(token=>["--bg-primary","--text-primary","--text-secondary","--accent","--control-border"].includes(token.name));
 const spacings=registry.tokens.filter(token=>token.group==="spacing");
 const moleculeInventory=[
-  {key:"record",label:"PortfolioCard",description:"Work, experience and education records."},
+  {key:"record",label:"PortfolioCard",description:"Projects, experience and education records."},
   {key:"metadata",label:"MetadataList",description:"Plain-text skills and methods, with wrapping separators."},
   {key:"actions",label:"Actions",description:"Profile contact and walkthrough controls."},
   {key:"panel",label:"Panel",description:"Walkthrough, live demo and library example surfaces."},
   {key:"figure",label:"Figure",description:"Case-study images and captions."},
   {key:"section",label:"ContentSection / PageHeader",description:"Shared headings, sections and reading order."},
-  {key:"filters",label:"FilterGroup",description:"Work archive filter when six or more studies exist."},
+  {key:"filters",label:"FilterGroup",description:"Projects archive filter when six or more studies exist."},
   {key:"related",label:"RelatedLink",description:"Contextual experience navigation."},
   {key:"prose",label:"LinkedParagraph",description:"About, articles and site credits."},
   {key:"comparison",label:"ResponsiveComparison",description:"Paired case-study evidence, table on wide screens and stacked on phones."},
@@ -21,7 +21,7 @@ const moleculeInventory=[
   {key:"directory",label:"DirectoryList / Disclosure / ColourSwatches",description:"Actual library navigation and token documentation."}
 ];
 const organismInventory=[
-  {key:"collection",label:"CardList / CardSection",description:"Work, experience and education collections."},
+  {key:"collection",label:"CardList / CardSection",description:"Projects, experience and education collections."},
   {key:"article",label:"ArticleSection",description:"Shared experience and case-study narratives."},
   {key:"profile",label:"ProfilePanel",description:"Compact homepage introduction."},
   {key:"nav",label:"PrimaryNavigation / Breadcrumbs / RelatedNavigation",description:"Site, library and contextual article navigation."},
@@ -85,7 +85,7 @@ export function DesignSystemPage({section=""}:{section?:string}) {
     </ContentSection>,
     typography:<ContentSection id="typography" title="Five size roles"><Panel>
       <Text variant="meta">Page title · --type-title (fluid)</Text><Heading level={3} variant="title">Product-minded Software Engineer</Heading>
-      <Text variant="meta">Section heading · --type-section</Text><Heading level={3}>Selected Work</Heading>
+      <Text variant="meta">Section heading · --type-section</Text><Heading level={3}>Selected projects</Heading>
       <Text variant="meta">Item heading · --type-base</Text><Heading level={3} variant="item">A clearly defined problem</Heading>
       <Text variant="meta">Lead and card title · --type-emphasis</Text><Text variant="lead">Introduce the problem and why it matters.</Text>
       <Text variant="meta">Body · --type-base / --line-copy</Text><Text>Readable body copy uses one system font; rely on size, weight and spacing rather than a different font or colour.</Text>
@@ -104,13 +104,13 @@ export function DesignSystemPage({section=""}:{section?:string}) {
     molecules:<ContentSection id="molecules" title="Shared compositions">
       <Panel><Text>Combine atoms for one purpose. Use the same record for experience and work; use text labels for meaningful status.</Text><MetadataList label="Example skills" values={["Design","Engineering","Research"]}/><Actions><Link href="/experience">View experience</Link><Link href="/work" variant="secondary">View work</Link></Actions><FilterGroup label="Example filters" values={choices} value={selection} onChange={setSelection}/><Text role="status" variant="meta">Selected filter: {selection}</Text></Panel>
       <ContentSection id="record-states" title="Record states" headingLevel={3}>
-        <Text>Work, experience and education use the same record. Optional metadata and descriptions are content, not new visual styles. A connected record has one title link and a full-record target. Hover is a subtle surface on pointer devices; keyboard focus has one persistent outline; pressing has a temporary surface. There is no selected state for a link that navigates to another page. Non-interactive records have no arrow or focus target.</Text>
-        <PortfolioCard period="Example role" title="Product discovery workshop" description="The same record used for experience and selected work." href="/experience"/>
+        <Text>Projects, experience and education use the same record. Optional metadata and descriptions are content, not new visual styles. A connected record has one title link and a full-record target. Hover is a subtle surface on pointer devices; keyboard focus has one persistent outline; pressing has a temporary surface. There is no selected state for a link that navigates to another page. Non-interactive records have no arrow or focus target.</Text>
+        <PortfolioCard period="Example role" title="Product discovery workshop" description="The same record used for experience and projects." href="/experience"/>
         <PortfolioCard period="Non-interactive" title="Plain information" description="No action is available."/>
       </ContentSection>
       <Disclosure label="Actual molecule inventory"><ReferenceList label="Molecules in use" entries={moleculeInventory}/></Disclosure>
     </ContentSection>,
-    organisms:<ContentSection id="organisms" title="Complete interactions"><Text>Organisms coordinate a complete interaction. Keep the state local to the interaction and pass business information in as data.</Text><CardSection id="collection-example" title="Card collection" headingLevel={3} items={[{period:"Example",title:"A reusable collection",description:"The same section composition used on the homepage.",href:"/work"}]} action={{href:"/work",label:"Browse selected work"}}/><ArticleSection id="article-example" headingLevel={3} content={{heading:"Article content",paragraphs:["The same content composition used in position write-ups and case studies."],bullets:["Text and supporting evidence stay in a consistent reading order."],comparison:{headers:["Context","Example decision"],rows:[["Mobile comparison","Stack related values"]]}}}/><StepSimulation steps={[{title:"Understand",description:"Identify the problem."},{title:"Validate",description:"Test the solution."}]}/><RelatedLink label="Example related navigation" title="Browse experience" href="/experience"/>
+    organisms:<ContentSection id="organisms" title="Complete interactions"><Text>Organisms coordinate a complete interaction. Keep the state local to the interaction and pass business information in as data.</Text><CardSection id="collection-example" title="Card collection" headingLevel={3} items={[{period:"Example",title:"A reusable collection",description:"The same section composition used on the homepage.",href:"/work"}]} action={{href:"/work",label:"Browse projects"}}/><ArticleSection id="article-example" headingLevel={3} content={{heading:"Article content",paragraphs:["The same content composition used in position write-ups and case studies."],bullets:["Text and supporting evidence stay in a consistent reading order."],comparison:{headers:["Context","Example decision"],rows:[["Mobile comparison","Stack related values"]]}}}/><StepSimulation steps={[{title:"Understand",description:"Identify the problem."},{title:"Validate",description:"Test the solution."}]}/><RelatedLink label="Example related navigation" title="Browse experience" href="/experience"/>
       <Disclosure label="Actual organism inventory"><ReferenceList label="Organisms in use" entries={organismInventory}/></Disclosure>
     </ContentSection>,
     templates:<ContentSection id="templates" title="Reusable page layouts">
@@ -123,8 +123,8 @@ export function DesignSystemPage({section=""}:{section?:string}) {
       <Text>Reuse the templates before creating a new layout. Verify real content, empty content, narrow viewports, enlarged text and keyboard operation.</Text><Link href="/design-system/pages">See the actual pages</Link>
     </ContentSection>,
     pages:<ContentSection id="pages" title="Real page examples"><DirectoryList label="Portfolio pages" entries={[
-      {href:"/",label:"Home",description:"Profile and selected work."},
-      {href:"/work",label:"Selected work",description:"Work archive and case study entry points."},
+      {href:"/",label:"Home",description:"Profile and selected projects."},
+      {href:"/work",label:"My projects",description:"Projects archive and case study entry points."},
       {href:"/experience",label:"Experience",description:"Career archive."},
       {href:"/about",label:"About",description:"Career story, AI-assisted engineering and life outside work."},
       {href:"/experience/levrx-full-stack-engineer",label:"Experience detail",description:"Shared article template with real content."},

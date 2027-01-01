@@ -30,7 +30,7 @@ test('requires rendered content rather than SPA shell or a fallback route', () =
   verifyRoute('/', '<h1>Luke Weller</h1><a href="/experience">Experience</a>');
   verifyRoute('/experience', '<h1 class="title">Experience</h1>');
   verifyRoute('/experience/earlier-career', '<h1>Earlier Career</h1>');
-  verifyRoute('/work', '<h1>Selected Work</h1>');
+  verifyRoute('/work', '<h1>My projects</h1>');
   verifyRoute('/design-system/molecules', '<h1>Molecules</h1>');
   verifyRoute('/about', '<h1>About me</h1>');
   assert.throws(() => verifyRoute('/', '<div id="root"></div>'), /Missing rendered heading/);
