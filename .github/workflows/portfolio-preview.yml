@@ -1,7 +1,7 @@
 name: Cloudflare preview smoke
 on:
   pull_request:
-    branches: [develop]
+    branches: [develop, main]
   push:
     branches: [develop]
   workflow_dispatch:

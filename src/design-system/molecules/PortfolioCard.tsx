@@ -9,19 +9,19 @@ function PortfolioCardComponent({period,title,location,description,href,tags=[],
   const id=useId();
   const interactive=Boolean(href);
   const className=`portfolio-card${interactive?" portfolio-card--interactive":" portfolio-card--inactive"}`;
-  const content=<>
+  return <article className={className} aria-labelledby={id+"-title"}>
     <div className="portfolio-card__heading">
-      <Heading id={id+"-title"} level={headingLevel} variant="item" className="portfolio-card__title">{title}</Heading>
+      <Heading id={id+"-title"} level={headingLevel} variant="item" className="portfolio-card__title">
+        {href?<Link href={href} kind={href.startsWith("/")&&!href.startsWith("//")?"internal":"external"} variant="bare" showArrow={false} className="portfolio-card__link">{title}</Link>:title}
+      </Heading>
       {interactive&&<span aria-hidden="true" className="portfolio-card__arrow">{href?.startsWith("/")?"→":"↗"}</span>}
     </div>
     <div className="portfolio-card__meta">
       <Text variant="meta" className="portfolio-card__period">{period}</Text>
       {location&&<Text variant="meta">{location}</Text>}
     </div>
-    {description&&<Text id={id+"-description"} className="portfolio-card__description">{description}</Text>}
+    {description&&<Text className="portfolio-card__description">{description}</Text>}
     <TagList values={tags} className="portfolio-card__tags"/>
-  </>;
-  if(href)return <Link href={href} kind={href.startsWith("/")&&!href.startsWith("//")?"internal":"external"} variant="bare" showArrow={false} className={className} aria-labelledby={id+"-title"} aria-describedby={description?id+"-description":undefined}>{content}</Link>;
-  return <article className={className} aria-labelledby={id+"-title"}>{content}</article>;
+  </article>;
 }
 export default PortfolioCardComponent;

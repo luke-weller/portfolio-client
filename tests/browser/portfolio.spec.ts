@@ -243,3 +243,14 @@ test("mobile-friendly library directory, chapter routes and backwards-compatible
   await expect(page.getByText("Surface hover",{exact:true})).toBeVisible();
   await noPageOverflow(page);
 });
+
+
+test("card title is a matching link and the whole record is clickable",async({page})=>{
+  await page.goto("/");
+  const card=page.locator("#work .portfolio-card").first();
+  await expect(card.getByRole("link")).toHaveCount(1);
+  await expect(card.getByRole("link")).toHaveAccessibleName("Making complex order progress understandable");
+  await card.click();
+  await expect(page).toHaveURL(/\/work\/example-order-status$/);
+  await expect(page.getByRole("heading",{level:1})).toHaveText("Making complex order progress understandable");
+});
