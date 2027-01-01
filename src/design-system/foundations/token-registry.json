@@ -407,34 +407,6 @@
       "usage": "Shared layout foundation."
     },
     {
-      "name": "--layout-pad-x",
-      "value": "var(--space-24)",
-      "group": "layout",
-      "label": "Layout pad x",
-      "usage": "Shared layout foundation."
-    },
-    {
-      "name": "--layout-pad-y",
-      "value": "var(--space-12)",
-      "group": "layout",
-      "label": "Layout pad y",
-      "usage": "Shared layout foundation."
-    },
-    {
-      "name": "--layout-gap",
-      "value": "var(--space-8)",
-      "group": "layout",
-      "label": "Layout gap",
-      "usage": "Shared layout foundation."
-    },
-    {
-      "name": "--left-ratio",
-      "value": ".46",
-      "group": "layout",
-      "label": "Left ratio",
-      "usage": "Shared layout foundation."
-    },
-    {
       "name": "--content-width",
       "value": "760px",
       "group": "layout",
@@ -475,13 +447,48 @@
       "group": "layout",
       "label": "Focus ring offset",
       "usage": "Separates focus from a component border."
+    },
+    {
+      "name": "--page-gutter",
+      "value": "clamp(var(--space-4),4vw,var(--space-12))",
+      "group": "layout",
+      "label": "Page gutter",
+      "usage": "Responsive outer whitespace shared by portfolio pages."
+    },
+    {
+      "name": "--section-gap",
+      "value": "clamp(var(--space-8),5vw,var(--space-16))",
+      "group": "layout",
+      "label": "Section rhythm",
+      "usage": "Separation between major content groups."
+    },
+    {
+      "name": "--card-pad",
+      "value": "clamp(var(--space-4),2.5vw,var(--space-6))",
+      "group": "layout",
+      "label": "Card padding",
+      "usage": "Consistent internal space for self-contained records."
+    },
+    {
+      "name": "--type-hero",
+      "value": "clamp(2.6rem,6vw,4.25rem)",
+      "group": "typography",
+      "label": "Hero title",
+      "usage": "Prominent identity heading for the introduction."
+    },
+    {
+      "name": "--type-card-title",
+      "value": "1.125rem",
+      "group": "typography",
+      "label": "Card title",
+      "usage": "Primary scan point of a portfolio record."
     }
   ],
   "breakpoints": [
     {
       "name": "compact",
       "maxWidth": 700,
-      "usage": "Use stacked archive cards."
+      "usage": "Stack reference rows and related navigation."
     },
     {
       "name": "small",
@@ -489,24 +496,20 @@
       "usage": "Use stacked cards and full-width content."
     },
     {
+      "name": "wide-content",
+      "maxWidth": 899,
+      "usage": "Use stacked archive/paired comparison cards and a single-column introduction where needed."
+    },
+    {
       "name": "tablet",
       "maxWidth": 1024,
-      "usage": "Stack the profile and content; pin the section navigation."
+      "usage": "Keep a compact, in-flow navigation and readable single-column layout where needed."
     },
     {
       "name": "reduced-desktop",
       "maxWidth": 1200,
-      "usage": "Reduce outer page gutters."
+      "usage": "The fluid page gutter decreases as the available width decreases."
     }
   ],
-  "responsive": [
-    {
-      "maxWidth": 1200,
-      "values": {
-        "--layout-pad-x": "var(--space-12)",
-        "--layout-pad-y": "var(--space-8)",
-        "--layout-gap": "var(--space-6)"
-      }
-    }
-  ]
+  "responsive": []
 }

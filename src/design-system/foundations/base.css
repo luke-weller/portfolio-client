@@ -15,7 +15,6 @@ body,
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--sticky-nav-offset, 0px);
 }
 
 body {

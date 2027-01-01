@@ -110,3 +110,16 @@ test("library reference content uses mobile-friendly directory and reference com
   assert.match(source,/<ReferenceList\b/);
   assert.doesNotMatch(source,/<DataTable\b/);
 });
+
+test("editorial redesign retains the approved colour palette and uses shared compositions",()=>{
+  const registry=JSON.parse(fs.readFileSync(root+"/foundations/token-registry.json","utf8"));
+  return import("node:crypto").then(({createHash})=>{
+    const digest=createHash("sha256").update(JSON.stringify(registry.tokens.filter(t=>t.group==="colour"))).digest("hex");
+    assert.equal(digest,"434c61558ac2ed67bdd8268efa49af437a82c544d7f42eb6260b9744836c972e","Colour changes require an intentional brand decision.");
+    const profile=fs.readFileSync(root+"/organisms/ProfilePanel.tsx","utf8");
+    assert.match(profile,/<SectionNavigation\b/);
+    assert.doesNotMatch(profile,/isMobileNavPinned|navSentinelRef/);
+    const template=fs.readFileSync(root+"/templates/PageTemplates.tsx","utf8");
+    assert.equal((template.match(/<PageHeader\b/g)||[]).length,2);
+  });
+});

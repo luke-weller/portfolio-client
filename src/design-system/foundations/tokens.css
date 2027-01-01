@@ -60,16 +60,15 @@
   --target-size: 44px;
   --motion-fast: 180ms;
   --max-width: 1280px;
-  --layout-pad-x: var(--space-24);
-  --layout-pad-y: var(--space-12);
-  --layout-gap: var(--space-8);
-  --left-ratio: .46;
   --content-width: 760px;
   --archive-width: 1100px;
   --control-border: #61748d;
   --font-mono: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
   --focus-ring-width: 2px;
   --focus-ring-offset: 3px;
+  --page-gutter: clamp(var(--space-4),4vw,var(--space-12));
+  --section-gap: clamp(var(--space-8),5vw,var(--space-16));
+  --card-pad: clamp(var(--space-4),2.5vw,var(--space-6));
+  --type-hero: clamp(2.6rem,6vw,4.25rem);
+  --type-card-title: 1.125rem;
 }
-
-@media (max-width:1200px) { :root { --layout-pad-x: var(--space-12); --layout-pad-y: var(--space-8); --layout-gap: var(--space-6); } }

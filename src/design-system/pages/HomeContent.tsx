@@ -1,8 +1,6 @@
-import "./HomeContent.css";
 import { visibleCaseStudies, showPreviewExamples, studyCard } from "../../data/caseStudies";
 import { CardSection, Text, Link, Notice, ContentSection } from "../index";
 import { latestExperienceData, experienceCard } from "../../data/experienceData";
-
 
 function HomeContent() {
   const latestWork = [...visibleCaseStudies]
@@ -10,12 +8,15 @@ function HomeContent() {
     .slice(0, 3)
     .map(studyCard);
   return (
-    <section className="right-pane">
-      {latestWork.length > 0 && <CardSection id="work" title="Selected Work" className="right-pane__section right-pane__section--work"
+    <>
+      {latestWork.length > 0 && <CardSection id="work" title="Selected Work" layout="grid"
         before={showPreviewExamples && <Notice>Editorial preview: the examples below are fictional and demonstrate the intended case-study format. They are not claims about my work.</Notice>}
-        items={latestWork} footer={{href:"/work",label:"See all selected work"}}/>}
+        items={latestWork} action={{href:"/work",label:"See all selected work"}}/>}
 
-      <ContentSection id="about" title="About" className="right-pane__section right-pane__section--about">
+
+      <CardSection id="experience" title="Experience" items={latestExperienceData.map(experienceCard)} action={{href:"/experience",label:"See full experience"}}/>
+
+      <ContentSection id="about" title="About" className="portfolio-about">
         <Text>
           My background spans business, UX design and software engineering. I do my best work where those disciplines overlap: understanding the problem, designing the experience and building dependable software.
         </Text>
@@ -27,10 +28,11 @@ function HomeContent() {
         </Text>
         <Text>Outside work, I love being a dad, travelling and picking up the guitar.</Text>
       </ContentSection>
+    </>
+  );
+}
 
-      <CardSection id="experience" title="Experience" className="right-pane__section" items={latestExperienceData.map(experienceCard)} footer={{href:"/experience",label:"See full experience"}}/>
-
-      <footer className="right-pane__footer">
+export function HomeCredits(){return <>
         Created by yours truly with{" "}
         <Link variant="inline" showArrow={false} href="https://react.dev/">
           React
@@ -71,9 +73,6 @@ function HomeContent() {
         </Link>{" "}
         for the original loading animation.
         {" "}Find me on <Link variant="inline" showArrow={false} href="https://www.instagram.com/lukedweller/">Instagram</Link>.
-      </footer>
-    </section>
-  );
-}
+</>;}
 
 export default HomeContent;

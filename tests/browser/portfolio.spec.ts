@@ -86,21 +86,53 @@ test("reflow across all page types and at 200% text size",async({page})=>{
   }
 });
 
-test("keyboard navigation and focus remain visible beside pinned navigation",async({page})=>{
+test("visible navigation and keyboard focus follow the reading order",async({page})=>{
   await page.goto("/");
   const nav=page.getByRole("navigation",{name:"Section navigation"});
-  await nav.getByRole("link",{name:"Work Experience",exact:true}).focus();
+  const anchor=nav.getByRole("link",{name:"Work Experience",exact:true});
+  await anchor.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#experience$/);
   await expect(page.locator("#experience")).toBeFocused();
+  await expect(anchor).toHaveAttribute("aria-current","location");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link",{name:"See full experience",exact:true})).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link",{name:/Full Stack Engineer · Levrx/})).toBeFocused();
-  const visible=await page.evaluate(()=>{
-    const target=document.activeElement as HTMLElement,sticky=document.querySelector(".left-pane__nav--pinned");
-    const top=target.getBoundingClientRect().top;
-    return !sticky||top>=sticky.getBoundingClientRect().bottom-1;
-  });
-  expect(visible).toBeTruthy();
+  expect(await page.getByRole("navigation",{name:"Section navigation"}).evaluate(el=>getComputedStyle(el).position)).not.toBe("fixed");
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("editorial composition adapts through phone, tablet and wide desktop",async({page},info)=>{
+  test.skip(info.project.name!=="chromium-desktop","Chromium viewport sweep complements the mobile projects.");
+  test.setTimeout(120_000);
+  for(const width of [320,390,768,899,900,1024,1365,1920]){
+    await page.setViewportSize({width,height:900});
+    await page.goto("/");
+    await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
+    const nav=page.getByRole("navigation",{name:"Section navigation"});
+    await expect(nav.getByRole("link",{name:"Selected Work"})).toBeVisible();
+    await expect(nav.getByRole("link",{name:"Work Experience"})).toBeVisible();
+    await expect(nav.getByRole("link",{name:"About"})).toBeVisible();
+    const sizes=await nav.getByRole("link").evaluateAll(els=>els.map(el=>el.getBoundingClientRect().height));
+    expect(sizes.every(size=>size>=44)).toBeTruthy();
+    const order=await page.locator(".portfolio-main > section").evaluateAll(sections=>sections.map(section=>section.id));
+    expect(order).toEqual(["work","experience","about"]);
+    const work=page.locator("#work .card-list");
+    const columns=await work.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
+    if(width<=390)expect(columns).toBe(1);
+    if(width>=1365)expect(columns).toBe(3);
+    expect(await page.locator("#work-heading").evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(900);
+    await noPageOverflow(page);
+    await page.goto("/experience");
+    if(width>=900){await expect(page.locator(".ds-responsive-table")).toBeVisible();await expect(page.locator(".ds-mobile-cards")).toBeHidden();}
+    else {await expect(page.locator(".ds-responsive-table")).toBeHidden();await expect(page.locator(".ds-mobile-cards")).toBeVisible();}
+    await noPageOverflow(page);
+    await page.goto(sample);
+    await noPageOverflow(page);
+    if(width<900)await expect(page.locator("table:visible")).toHaveCount(0);
+  }
 });
 
 test("automated WCAG A/AA accessibility checks across actual routes",async({page})=>{
@@ -194,7 +226,7 @@ test("mobile-friendly library directory, chapter routes and backwards-compatible
     await expect(page).toHaveURL(new RegExp(route+"$"));
     await expect(page.getByRole("heading",{level:1})).toBeVisible();
     await noPageOverflow(page);
-    if(page.viewportSize()!.width<=700)await expect(page.locator("table:visible")).toHaveCount(0);
+    if(page.viewportSize()!.width<=899)await expect(page.locator("table:visible")).toHaveCount(0);
     await page.getByRole("link",{name:"All library sections",exact:true}).click();
     await expect(page.getByRole("heading",{name:"Design library",exact:true})).toBeVisible();
   }
