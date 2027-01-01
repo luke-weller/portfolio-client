@@ -38,6 +38,7 @@ export type VisibleCaseStudy = CaseStudy | PreviewCaseStudy;
 // the fictional entries remain outside the approved public content list.
 export const isEditorialPreview = (hostname: string) =>
   hostname === "localhost" || hostname === "127.0.0.1" ||
+  hostname === "develop.lukeweller.uk" || hostname === "develop.portfolio-client-6vk.pages.dev" ||
   /^(?:[0-9a-f]{8}|feature-4-product-engineer-preview|feature-4-product-engineer-p)\.portfolio-client-6vk\.pages\.dev$/.test(hostname);
 
 export const showPreviewExamples = isEditorialPreview(window.location.hostname);

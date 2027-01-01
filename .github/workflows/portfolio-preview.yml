@@ -23,7 +23,10 @@ jobs:
   smoke:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --ipc=host
+    timeout-minutes: 10
     env:
       HEAD_SHA: ${{ github.event.pull_request.head.sha || inputs.sha || github.sha }}
     steps:
@@ -33,6 +36,8 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version-file: .nvmrc
+      - run: corepack enable
+      - run: yarn install --immutable
       - run: node --test scripts/portfolio-preview.test.mjs
       - name: Resolve exact Cloudflare preview
         id: preview
@@ -42,4 +47,7 @@ jobs:
       - name: Smoke-test rendered routes
         env:
           PREVIEW_URL: ${{ steps.preview.outputs.url }}
+          PORTFOLIO_ACCESS_CLIENT_ID: ${{ secrets.PORTFOLIO_ACCESS_CLIENT_ID }}
+          PORTFOLIO_ACCESS_CLIENT_SECRET: ${{ secrets.PORTFOLIO_ACCESS_CLIENT_SECRET }}
+          PORTFOLIO_PREVIEW_AUTH_REQUIRED: ${{ vars.PORTFOLIO_PREVIEW_AUTH_REQUIRED }}
         run: node scripts/portfolio-preview.mjs render
