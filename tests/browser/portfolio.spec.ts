@@ -42,7 +42,11 @@ test("four featured roles and one earlier-career page preserve the full history"
   await expect(page.locator("#roles").getByRole("link")).toHaveCount(0);
   await noPageOverflow(page);
   await page.getByRole("link",{name:"All experience",exact:true}).click();
-  const hrefs=await page.locator("tbody a[href^='/experience/']").evaluateAll(els=>els.map(el=>el.getAttribute("href")!));
+  await expect(page).toHaveURL(/\/experience$/);
+  await expect(page.getByRole("heading",{name:"Experience Archive",exact:true})).toBeVisible();
+  const archiveLinks=page.locator("tbody a[href^='/experience/']");
+  await expect(archiveLinks).toHaveCount(5);
+  const hrefs=await archiveLinks.evaluateAll(els=>els.map(el=>el.getAttribute("href")!));
   expect(hrefs).toHaveLength(5);
   expect(new Set(hrefs).size).toBe(5);
   await expect(page.getByRole("heading",{name:"Relocation",exact:true})).toBeVisible();
