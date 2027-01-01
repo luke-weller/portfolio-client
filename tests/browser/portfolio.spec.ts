@@ -4,9 +4,10 @@ import fs from "node:fs";
 import path from "node:path";
 
 const detail="/experience/levrx-full-stack-engineer";
+const earlier="/experience/earlier-career";
 const sample="/work/example-order-status";
 const libraryRoutes=["colours","spacing","typography","layout","atoms","states","molecules","organisms","templates"].map(section=>"/design-system/"+section);
-const pageRoutes=["/","/experience",detail,"/work",sample,"/design-system",...libraryRoutes];
+const pageRoutes=["/","/experience",detail,earlier,"/work",sample,"/design-system",...libraryRoutes];
 const noPageOverflow=async(page:Page)=>{
   const widths=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:window.innerWidth}));
   expect(widths.scroll,page.url()+" page width").toBeLessThanOrEqual(widths.viewport+1);
@@ -26,18 +27,36 @@ test("home → role → archive, with a recoverable unknown role",async({page})=
   await expect(page.getByRole("heading",{name:"Experience not found"})).toBeVisible();
 });
 
-test("all 18 experience routes render from archive data",async({page},testInfo)=>{
-  await page.goto("/experience");
+test("four featured roles and one earlier-career page preserve the full history",async({page})=>{
+  await page.goto("/");
+  const cards=page.locator("#experience .portfolio-card");
+  await expect(cards).toHaveCount(5);
+  await expect(cards.locator(".portfolio-card__tags")).toHaveCount(0);
+  await expect(cards.getByRole("link",{name:"Earlier Career",exact:true})).toHaveCount(1);
+  await cards.getByRole("link",{name:"Earlier Career",exact:true}).click();
+  await expect(page).toHaveURL(new RegExp(earlier+"$"));
+  await expect(page.getByRole("heading",{name:"Earlier Career",exact:true})).toBeVisible();
+  await expect(page.locator("#roles dt")).toHaveCount(13);
+  await expect(page.locator("#roles").getByRole("link")).toHaveCount(0);
+  await noPageOverflow(page);
+  await page.getByRole("link",{name:"All experience",exact:true}).click();
   const hrefs=await page.locator("tbody a[href^='/experience/']").evaluateAll(els=>els.map(el=>el.getAttribute("href")!));
-  expect(hrefs).toHaveLength(18);
-  expect(new Set(hrefs).size).toBe(18);
-  const routes=testInfo.project.name==="chromium-desktop"?hrefs:hrefs.slice(0,3);
-  for(const href of routes){
+  expect(hrefs).toHaveLength(5);
+  expect(new Set(hrefs).size).toBe(5);
+  await expect(page.getByRole("heading",{name:"Relocation",exact:true})).toBeVisible();
+  for(const href of hrefs){
     await page.goto(href);
     await expect(page.getByRole("heading",{level:1})).not.toHaveText("Experience not found");
-    await expect(page.getByRole("heading",{name:"Overview"})).toBeVisible();
+    await expect(page.getByRole("heading",{name:"Overview",exact:true})).toBeVisible();
+    if(href!==earlier)await expect(page.locator("#experience-section-0")).toBeVisible();
     await noPageOverflow(page);
   }
+  await page.goto("/experience/xplore-centre-manager-suffolk");
+  await expect(page).toHaveURL(new RegExp(earlier+"$"));
+  await expect(page.locator("#roles dt")).toHaveCount(13);
+  await page.goto("/experience/relocation");
+  await expect(page).toHaveURL(/\/experience$/);
+  await expect(page.getByRole("heading",{name:"Relocation",exact:true})).toBeVisible();
 });
 
 test("case study walkthrough, reset and disabled boundary states",async({page})=>{
@@ -79,7 +98,7 @@ test("reflow across all page types and at 200% text size",async({page})=>{
     await noPageOverflow(page);
   }
   // Enlarged text, not claimed as a physical-device browser-zoom test.
-  for(const route of ["/",detail,"/design-system",...libraryRoutes]){
+  for(const route of ["/",detail,earlier,"/design-system",...libraryRoutes]){
     await page.goto(route);
     await page.addStyleTag({content:"html { font-size: 200% !important; }"});
     await noPageOverflow(page);

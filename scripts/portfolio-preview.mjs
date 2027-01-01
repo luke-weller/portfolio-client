@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 
 const hostPattern = /^[0-9a-f]{8}\.portfolio-client-6vk\.pages\.dev$/;
 const accessHost='lukeweller.cloudflareaccess.com';
-const expectedHeadings={ '/': 'Luke Weller', '/experience': 'Experience Archive', '/work': 'Selected Work', '/experience/levrx-full-stack-engineer': 'Full Stack Engineer', '/design-system': 'Design library', '/design-system/states': 'Forms and states' };
+const expectedHeadings={ '/': 'Luke Weller', '/experience': 'Experience Archive', '/experience/earlier-career': 'Earlier Career', '/work': 'Selected Work', '/experience/levrx-full-stack-engineer': 'Full Stack Engineer', '/design-system': 'Design library', '/design-system/states': 'Forms and states' };
 export function previewOrigin(value) {
   const url = new URL(value);
   if (url.protocol !== 'https:' || !hostPattern.test(url.hostname) ||
@@ -116,6 +116,7 @@ async function checkRenderedPreview() {
     const home=await read('/');
     await read('/experience');
     await read('/experience/levrx-full-stack-engineer');
+    await read('/experience/earlier-career');
     await read('/design-system');
     await read('/design-system/states');
     if(/href=["']#work["']/i.test(home)||/href=["']\/work["']/i.test(home))await read('/work');

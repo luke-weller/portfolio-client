@@ -1,6 +1,6 @@
 import { visibleCaseStudies, studyCard } from "../../data/caseStudies";
 import { CardSection, Text, Link, ContentSection } from "../index";
-import { latestExperienceData, experienceCard } from "../../data/experienceData";
+import { experienceDirectory, experienceCard } from "../../data/experienceData";
 
 function HomeContent() {
   const latestWork = [...visibleCaseStudies]
@@ -13,7 +13,7 @@ function HomeContent() {
         items={latestWork} action={{href:"/work",label:"See all selected work"}}/>}
 
 
-      <CardSection id="experience" title="Experience" items={latestExperienceData.map(experienceCard)} action={{href:"/experience",label:"See full experience"}}/>
+      <CardSection id="experience" title="Experience" items={experienceDirectory.map(experienceCard)} action={{href:"/experience",label:"See full experience"}}/>
 
       <ContentSection id="about" title="About" className="portfolio-about">
         <Text>

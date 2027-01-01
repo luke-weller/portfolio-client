@@ -2,6 +2,8 @@ import type { PortfolioCard } from "../types/portfolio";
 
 export type ExperienceEntry = PortfolioCard & {
   slug: string;
+  featured?: boolean;
+  teaser?: string;
   details?: readonly {heading:string;paragraphs:readonly string[];bullets?:readonly string[]}[];
   caseStudySlugs?: readonly string[];
 };
@@ -9,11 +11,12 @@ export type ExperienceEntry = PortfolioCard & {
 export const experienceData: readonly ExperienceEntry[] = [
   {
     slug: "levrx-full-stack-engineer",
+    featured: true,
+    teaser: "Building healthcare software that helps people navigate prescription costs and coverage.",
     period: "2024 - Present",
     title: "Full Stack Engineer · Levrx Technology Inc.",
     location: "Troy, New York, USA",
-    description:
-      "Building healthcare products in a backend-focused full stack role, including configurable status-tracking workflows, third-party/webhook integrations, and web/mobile interfaces that support insurance-aware medication journeys.",
+    description: "Levrx brings pharmacy pricing, insurance information and medication options into a digital experience. My role sits across backend engineering and the web and mobile products that people use to navigate that information.",
     href: "https://levrx.com",
     tags: [
       "Java",
@@ -24,6 +27,13 @@ export const experienceData: readonly ExperienceEntry[] = [
       "React Native",
       "Typescript",
     ],
+    details: [{
+      heading: "Making complex healthcare workflows usable",
+      paragraphs: [
+        "One area I have worked on is configurable status tracking, alongside third-party integrations and webhooks. The challenge is to represent a process reliably behind the scenes and make its progress understandable on the interface. I work with Java, Spring Boot, MySQL and AWS on the backend, and React and React Native on the front end.",
+        "This is where my background in UX and business comes together with software engineering. I want to understand what the business and the people using the product need, then make the underlying system and the experience work together. That is the kind of product engineering I want to keep doing.",
+      ],
+    }],
   },
   {
     slug: "relocation",
@@ -33,38 +43,61 @@ export const experienceData: readonly ExperienceEntry[] = [
   },
   {
     slug: "netcompany-software-developer-consultant",
+    featured: true,
+    teaser: "Delivered frontend and backend software for European clients in international agile teams.",
     period: "2021 - 2023",
     title: "Software Developer Consultant · Netcompany",
     location: "London, England",
-    description:
-      "Delivered software for European clients in agile, international teams, translating complex requirements into production systems across frontend and backend services with a focus on reliability and maintainability.",
+    description: "Netcompany delivers digital systems for organisations across Europe, including public and private sector services. In London, I worked as a software developer consultant, translating client requirements into software within international agile teams.",
     href: "https://netcompany.com",
     tags: [".NET", "C#", "React", "Node.js", "AWS", "Azure"],
+    details: [{
+      heading: "From design into full-stack engineering",
+      paragraphs: [
+        "My experience covered C# and .NET, React and Node.js, with work involving AWS and Azure. I gained experience in delivering production software as part of a team, where requirements, implementation decisions and maintainability all have to fit together.",
+        "Coming from UX, it gave me a deeper appreciation of how a design becomes a working service. I still care about the interface, but I also care about the code, data and reliability that make it possible.",
+      ],
+    }],
   },
   {
     slug: "flight-centre-ux-designer",
+    featured: true,
+    teaser: "Led mobile UX redesign work through research, experimentation and atomic design.",
     period: "2018 - 2020",
     title: "UX Designer · Flight Centre Travel Group",
     location: "London, England",
-    description:
-      "Led mobile UX redesign initiatives using atomic design principles, user research, and experimentation, contributing to stronger engagement and a more consistent, accessible design system.",
+    description: "Flight Centre sells both leisure and corporate travel, where customers make complicated decisions about destinations, itineraries, dates and budgets. I had already worked directly with travellers and business customers at Flight Centre before moving into UX, which gave me a useful perspective on how those decisions are made.",
     href: "https://www.flightcentre.co.uk",
     tags: ["UX/UI", "Sketch", "A/B Testing", "Design Systems", "WCAG"],
+    details: [{
+      heading: "Designing for real travel decisions",
+      paragraphs: [
+        "As a UX designer, I led mobile redesign initiatives using user research, atomic design and experimentation. I worked on a more consistent design system, paying attention to accessible interactions and the way components fit together across the experience. My focus was on making journeys clearer and using testing to inform the design, rather than relying on visual preference alone.",
+        "That combination of research, commercial understanding and reusable design is still a big part of how I approach building software today.",
+      ],
+    }],
   },
   {
     slug: "flight-centre-corporate-account-manager",
+    featured: true,
+    teaser: "Managed SME travel accounts, commercial relationships and bids.",
     period: "2017 - 2018",
     title: "Corporate Account Manager · Flight Centre Travel Group",
     location: "London, England",
-    description:
-      "Managed SME corporate travel accounts with annual spend from £2k to £500k, owning B2B relationships, itinerary strategy, lead generation, and competitive bid wins. This role strengthened my commercial judgment and stakeholder management, and became a key step in my transition into UX and later software engineering.",
-    href: "https://www.flightcentre.co.uk/p/business",
+    description: "I moved into corporate travel, managing relationships with small and medium-sized businesses with annual travel spend ranging from £2,000 to £500,000. My role involved understanding travel requirements, developing itinerary strategies, generating leads and competing for new accounts.",
+    href: "https://www.flightcentre.co.uk/business/about-us",
     tags: [
       "B2B Sales",
       "Account Management",
       "Lead Generation",
       "Stakeholder Management",
     ],
+    details: [{
+      heading: "Understanding what businesses actually need",
+      paragraphs: [
+        "Travel was only part of the conversation. Businesses also needed a service that worked within their budget and the realities of how their teams operated. This role gave me direct experience of discussing requirements with decision-makers, weighing commercial trade-offs and building relationships. Those are skills I still draw on when talking to stakeholders about a software product.",
+      ],
+    }],
   },
   {
     slug: "flight-centre-international-travel-consultant",
@@ -89,7 +122,7 @@ export const experienceData: readonly ExperienceEntry[] = [
     title: "Despatch Administrator & Progress Tracker · F.W. Mansfield & Son",
     location: "Canterbury, England",
     description:
-      "Provided dispatch administration and progress tracking support for camp-related operations and logistics.",
+      "Supported despatch administration and progress tracking.",
   },
   {
     slug: "xplore-centre-manager-suffolk",
@@ -174,13 +207,28 @@ export const experienceData: readonly ExperienceEntry[] = [
   },
 ];
 
-export const latestExperienceData = experienceData.slice(0, 5);
+const featuredExperienceData = experienceData.filter(entry => entry.featured);
+export const relocation = experienceData.find(entry => entry.slug === "relocation")!;
+export const earlierExperienceData = experienceData.filter(entry => !entry.featured && entry.slug !== relocation.slug);
+export const earlierCareer: ExperienceEntry = {
+  slug: "earlier-career",
+  period: "2010 - 2017",
+  title: "Earlier Career",
+  location: "England",
+  description: "Customer service, team leadership, marketing and operations.",
+};
+export const experienceDirectory = [...featuredExperienceData, earlierCareer];
 
 export function experienceCard(entry: ExperienceEntry): PortfolioCard {
-  return {...entry, href: `/experience/${entry.slug}`};
+  return {period: entry.period, title: entry.title, description: entry.teaser ?? entry.description ?? "", href: `/experience/${entry.slug}`};
 }
 export function findExperience(slug: string) {
-  return experienceData.find(entry=>entry.slug===slug);
+  return experienceDirectory.find(entry=>entry.slug===slug);
+}
+export function canonicalExperienceSlug(slug:string) {
+  if(slug===relocation.slug)return "";
+  if(earlierExperienceData.some(entry=>entry.slug===slug))return earlierCareer.slug;
+  return slug;
 }
 export function experienceTitle(title:string) {
   const separator=" · ";
