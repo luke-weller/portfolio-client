@@ -10,6 +10,7 @@ export {PrimaryNavigation, RelatedNavigation} from "./organisms/Navigation";
 export {StepSimulation} from "./organisms/StepSimulation";
 export {ArticleSection} from "./organisms/ArticleSection";
 export {CardSection} from "./organisms/CardSection";
+export {PageLayoutExample,ResponsiveExamples,MotionExamples,ReadingExample} from "./organisms/FoundationExamples";
 export {PortfolioFooter} from "./organisms/PortfolioFooter";
 export {default as ProfilePanel} from "./organisms/ProfilePanel";
 export {SiteLayout, HomeTemplate, ArchiveTemplate, DetailTemplate} from "./templates/PageTemplates";
