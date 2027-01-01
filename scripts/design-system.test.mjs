@@ -76,7 +76,7 @@ test("critical foreground and control border pairs meet contrast targets",()=>{
   const canvas=rgb(values["--bg-primary"]);
   const composite=key=>{const raw=values[key].match(/[\d.]+/g).map(Number);return canvas.map((v,i)=>(raw[i]/255)*raw[3]+v*(1-raw[3]));};
   const surfaces={canvas,hover:composite("--surface-hover"),card:composite("--surface-subtle"),accentSurface:composite("--accent-soft")};
-  for(const key of ["--text-primary","--text-secondary","--accent","--status-success","--status-warning","--status-error"]){
+  for(const key of ["--text-primary","--text-secondary","--accent"]){
     for(const [name,background] of Object.entries(surfaces))assert.ok(contrast(rgb(values[key]),background)>=4.5,key+" on "+name);
   }
   for(const name of ["canvas","hover","card"])assert.ok(contrast(rgb(values["--control-border"]),surfaces[name])>=3,"control edge on "+name);
@@ -115,11 +115,11 @@ test("simplified palette retains the approved navy and blue identity and shared 
   const registry=JSON.parse(fs.readFileSync(root+"/foundations/token-registry.json","utf8"));
   return import("node:crypto").then(({createHash})=>{
     const digest=createHash("sha256").update(JSON.stringify(registry.tokens.filter(t=>t.group==="colour"))).digest("hex");
-    assert.equal(digest,"04fb169b5a686743702e0eeffaf2eae65ab33b7c8e6f29e06d018ec68b0c8069","Colour changes require an intentional brand decision.");
+    assert.equal(digest,"9536624a129079a3def2cccf2641524268168a54832e80caca425106e0bb9255","Colour changes require an intentional brand decision.");
     const values=Object.fromEntries(registry.tokens.map(t=>[t.name,t.value]));
     assert.equal(values["--bg-primary"],"#0b1220");
     assert.equal(values["--accent"],"#67d3ff");
-    assert.equal(registry.tokens.filter(t=>t.group==="colour").length,13);
+    assert.equal(registry.tokens.filter(t=>t.group==="colour").length,10);
     assert.deepEqual(registry.tokens.filter(t=>t.group==="typography"&&t.name.startsWith("--type-")).map(t=>t.name).sort(),["--type-base","--type-emphasis","--type-section","--type-sm","--type-title"]);
     const profile=fs.readFileSync(root+"/organisms/ProfilePanel.tsx","utf8");
     assert.doesNotMatch(profile,/<SectionNavigation\b|<PrimaryNavigation\b/);
@@ -142,4 +142,11 @@ test("comparison semantics and colour swatches have one shared rendering owner",
   const library=read("pages/DesignSystemPage.tsx");
   assert.equal((library.match(/<ColourSwatches\b/g)||[]).length,2);
   assert.doesNotMatch(library,/ds-swatch-grid|ds-swatch-colour/);
+});
+
+
+test("no speculative standalone form components or gallery-only feedback variants",()=>{
+  for(const file of ["atoms/FormControls.tsx","molecules/FormFields.tsx","organisms/FormStateExample.tsx"])assert.equal(fs.existsSync(path.join(root,file)),false);
+  const css=fs.readFileSync(path.join(root,"foundations/primitives.css"),"utf8");
+  assert.doesNotMatch(css,/\.ds-(field|choice|control|form|notice)\b/);
 });

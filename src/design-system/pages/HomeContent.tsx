@@ -10,7 +10,7 @@ function HomeContent() {
     .map(studyCard);
   return (
     <>
-      {latestWork.length > 0 && <CardSection id="work" title="Selected Work" layout="grid"
+      {latestWork.length > 0 && <CardSection id="work" title="Selected Work"
         items={latestWork} {...(visibleCaseStudies.length>latestWork.length?{action:{href:"/work",label:"See all selected work"}}:{})}/>}
 
       <CardSection id="experience" title="Experience" items={experienceDirectory.filter(entry=>entry.slug!==earlierCareer.slug).map(experienceCard)} action={{href:"/experience",label:"See full experience"}}/>
