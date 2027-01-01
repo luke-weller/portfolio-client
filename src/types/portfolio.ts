@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+export type ParagraphContent = string | readonly (string | {label:string;href:string})[];
+
 export type ExternalLink = {
   href: string;
   label?: string;

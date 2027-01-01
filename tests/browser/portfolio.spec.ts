@@ -17,7 +17,7 @@ test("home → role → archive, with a recoverable unknown role",async({page})=
   await page.goto("/");
   await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
   await expect(page.locator("#about").getByRole("link",{name:"Levrx",exact:true})).toHaveAttribute("href",detail);
-  await expect(page.locator("#about a[href^=\"/experience/\"]")).toHaveCount(4);
+  await expect(page.locator("#about a[href^=\"/experience/\"]")).toHaveCount(5);
   await page.getByRole("link",{name:/Full Stack Engineer · Levrx Technology Inc/}).click();
   await expect(page).toHaveURL(new RegExp(detail+"$"));
   await expect(page.getByRole("heading",{name:"Full Stack Engineer",exact:true})).toBeVisible();
@@ -40,6 +40,7 @@ test("four featured roles and one earlier-career page preserve the full history"
   await page.locator("main > .card-list").getByRole("link",{name:"Earlier Career",exact:true}).click();
   await expect(page).toHaveURL(new RegExp(earlier+"$"));
   await expect(page.getByRole("heading",{name:"Earlier Career",exact:true})).toBeVisible();
+  await expect(page.locator("#career-story-3").getByRole("link",{name:"managing business accounts"})).toHaveAttribute("href","/experience/flight-centre-corporate-account-manager");
   await expect(page.locator("#roles dt")).toHaveCount(13);
   await expect(page.locator("#roles").getByRole("link")).toHaveCount(0);
   await noPageOverflow(page);
