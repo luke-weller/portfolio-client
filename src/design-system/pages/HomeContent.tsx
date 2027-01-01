@@ -1,5 +1,5 @@
 import { visibleCaseStudies, studyCard } from "../../data/caseStudies";
-import { CardSection, ContentSection, LinkedParagraph } from "../index";
+import { CardSection, ContentSection, Text, Link } from "../index";
 import {profileData} from "../../data/profileData";
 import { experienceDirectory, experienceCard, earlierCareer } from "../../data/experienceData";
 
@@ -16,7 +16,8 @@ function HomeContent() {
       <CardSection id="experience" title="Experience" items={experienceDirectory.filter(entry=>entry.slug!==earlierCareer.slug).map(experienceCard)} action={{href:"/experience",label:"See full experience"}}/>
 
       <ContentSection id="about" title="About">
-        {profileData.about.map((paragraph,index)=><LinkedParagraph key={index} content={paragraph}/>)}
+        <Text>{profileData.aboutPreview}</Text>
+        <Link href="/about" className="ds-section-end-link">More about me</Link>
       </ContentSection>
     </>
   );

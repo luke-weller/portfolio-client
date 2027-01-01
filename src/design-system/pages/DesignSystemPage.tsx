@@ -126,6 +126,7 @@ export function DesignSystemPage({section=""}:{section?:string}) {
       {href:"/",label:"Home",description:"Profile and selected work."},
       {href:"/work",label:"Selected work",description:"Work archive and case study entry points."},
       {href:"/experience",label:"Experience",description:"Career archive."},
+      {href:"/about",label:"About",description:"Career story, AI-assisted engineering and life outside work."},
       {href:"/experience/levrx-full-stack-engineer",label:"Experience detail",description:"Shared article template with real content."},
       {href:"/experience/earlier-career",label:"Earlier career",description:"Narrative and historical reference list."},
       {href:"/design-system",label:"Design library",description:"The component directory itself."}

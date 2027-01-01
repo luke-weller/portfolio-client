@@ -1,4 +1,5 @@
 import HomePage from "./design-system/pages/HomePage";
+import {AboutPage} from "./design-system/pages/AboutPage";
 import {WorkArchive, CaseStudyDetail} from "./design-system/pages/WorkPage";
 import {ExperienceArchive, ExperienceDetail} from "./design-system/pages/ExperiencePage";
 import {DesignSystemPage} from "./design-system/pages/DesignSystemPage";
@@ -10,7 +11,7 @@ const navigationLinks=[
   {href:"/",label:"Home"},
   ...(visibleCaseStudies.length?[{href:"/work",label:"Work"}]:[]),
   {href:"/experience",label:"Experience"},
-  {href:"/#about",label:"About"}
+  {href:"/about",label:"About"}
 ];
 const socials=profileData.socials.map(social=>({...social,icon:<BrandIcon platform={social.platform}/>}));
 
@@ -18,6 +19,7 @@ function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
   let page;
   if (currentPath === "/") page = <HomePage />;
+  else if (currentPath === "/about") page = <AboutPage />;
   else if (currentPath === "/work") page = <WorkArchive />;
   else if (currentPath.startsWith("/work/")) page = <CaseStudyDetail slug={currentPath.slice(6)} />;
   else if (currentPath === "/experience") page = <ExperienceArchive />;

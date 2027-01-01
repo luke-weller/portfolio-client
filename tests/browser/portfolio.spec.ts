@@ -9,7 +9,7 @@ const sample="/work/example-order-status";
 const libraryLayers=["foundations","atoms","molecules","organisms","templates","pages"].map(section=>"/design-system/"+section);
 const foundationRoutes=["colours","spacing","typography","layout"].map(section=>"/design-system/"+section);
 const libraryRoutes=[...libraryLayers,...foundationRoutes];
-const pageRoutes=["/","/experience",detail,earlier,"/work",sample,"/design-system",...libraryRoutes];
+const pageRoutes=["/","/about","/experience",detail,earlier,"/work",sample,"/design-system",...libraryRoutes];
 const noPageOverflow=async(page:Page)=>{
   const widths=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:window.innerWidth}));
   expect(widths.scroll,page.url()+" page width").toBeLessThanOrEqual(widths.viewport+1);
@@ -19,9 +19,8 @@ test("home → role → archive, with a recoverable unknown role",async({page})=
   await page.goto("/");
   await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
   await expect(page.getByText("I build intuitive, reliable software, using AI to spend more time solving the right problems.",{exact:true})).toBeVisible();
-  await expect(page.locator("#about")).toContainText("show people what could be better before it ever becomes a ticket");
-  await expect(page.locator("#about").getByRole("link",{name:"Levrx",exact:true})).toHaveAttribute("href",detail);
-  await expect(page.locator("#about a[href^=\"/experience/\"]")).toHaveCount(5);
+  await expect(page.locator("#about").getByRole("link",{name:"More about me",exact:true})).toHaveAttribute("href","/about");
+  await expect(page.locator("#about p")).toHaveCount(1);
   await page.getByRole("link",{name:/Full Stack Engineer · Levrx Technology Inc/}).click();
   await expect(page).toHaveURL(new RegExp(detail+"$"));
   await expect(page.getByRole("heading",{name:"Full Stack Engineer",exact:true})).toBeVisible();
@@ -118,7 +117,7 @@ test("reflow across all page types and at 200% text size",async({page})=>{
     await noPageOverflow(page);
   }
   // Enlarged text, not claimed as a physical-device browser-zoom test.
-  for(const route of ["/",detail,earlier,"/design-system",...libraryRoutes]){
+  for(const route of ["/","/about",detail,earlier,"/design-system",...libraryRoutes]){
     await page.goto(route);
     await page.addStyleTag({content:"html { font-size: 200% !important; }"});
     await noPageOverflow(page);
@@ -143,11 +142,16 @@ test("whole visitor journey uses visible navigation, keyboard and direct links",
   await nav.getByRole("link",{name:"Experience",exact:true}).click();
   await expect(page.getByRole("heading",{name:"Experience",exact:true})).toBeVisible();
   await nav.getByRole("link",{name:"About",exact:true}).click();
-  await expect(page).toHaveURL(/#about$/);
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole("heading",{name:"About me",exact:true})).toBeVisible();
+  await expect(page.locator("main a[href^=\"/experience/\"]")).toHaveCount(5);
+  await expect(page.getByRole("link",{name:"Levrx",exact:true})).toHaveAttribute("href",detail);
+  await expect(page.locator("main")).toContainText("show people what could be better before it ever becomes a ticket");
+  await expect(nav.getByRole("link",{name:"About",exact:true})).toHaveAttribute("aria-current","page");
+  await page.goto("/#about");
   await expect(page.locator("#about-heading")).toBeFocused();
   expect(await page.locator("#about").evaluate(el=>getComputedStyle(el).outlineStyle)).toBe("none");
   expect(await page.locator("#about-heading").evaluate(el=>getComputedStyle(el).outlineStyle)).toBe("none");
-  await expect(nav.getByRole("link",{name:"About",exact:true})).toHaveAttribute("aria-current","location");
   await expect(page.locator(".portfolio-site__header")).toHaveCSS("position","sticky");
   for(const fragment of ["work","experience"]){
     await page.goto("/#"+fragment);
@@ -352,6 +356,9 @@ test("sticky navigation and archive back-links work without hiding focused conte
   await page.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:"auto"}));
   await expect.poll(()=>header.evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThanOrEqual(1);
   await nav.getByRole("link",{name:"About",exact:true}).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole("heading",{name:"About me",exact:true})).toBeVisible();
+  await page.goto("/#about");
   const about=page.locator("#about-heading");
   await expect(about).toBeFocused();
   await expect.poll(()=>page.evaluate(()=>document.getElementById("about-heading")!.getBoundingClientRect().top >= document.querySelector(".portfolio-site__header")!.getBoundingClientRect().bottom-1)).toBeTruthy();
@@ -361,10 +368,28 @@ test("sticky navigation and archive back-links work without hiding focused conte
   await page.goto(sample);
   await page.getByRole("link",{name:"← Selected work",exact:true}).click();
   await expect(page).toHaveURL(/\/work$/);
-  await page.goto("/");
+  await page.goto("/#about");
   await page.addStyleTag({content:"html{font-size:200%!important}"});
-  await nav.getByRole("link",{name:"About",exact:true}).click();
+  await about.focus();
+  await about.evaluate(el=>el.scrollIntoView({block:"start",behavior:"auto"}));
   await expect(about).toBeFocused();
   await expect.poll(()=>page.evaluate(()=>document.getElementById("about-heading")!.getBoundingClientRect().top >= document.querySelector(".portfolio-site__header")!.getBoundingClientRect().bottom-1)).toBeTruthy();
+  await noPageOverflow(page);
+});
+
+
+test("home About teaser leads to the full approved personal story",async({page})=>{
+  await page.goto("/");
+  const teaser=page.locator("#about");
+  await expect(teaser.locator("p")).toHaveCount(1);
+  await expect(teaser).not.toContainText("heavy lifting in development");
+  await teaser.getByRole("link",{name:"More about me"}).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole("heading",{name:"A new life in America"})).toBeVisible();
+  await expect(page.getByText(/I studied Business at the University of Kent/)).toBeVisible();
+  await expect(page.locator("main")).toContainText("three children under the age of two");
+  await expect(page.getByRole("heading",{name:"How I work with AI"})).toBeVisible();
+  await expect(page.locator("main")).toContainText("I still own the decisions, testing and quality of the software.");
+  await expect(page.getByRole("link",{name:"Explore my experience"})).toHaveAttribute("href","/experience");
   await noPageOverflow(page);
 });

@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 
 const hostPattern = /^[0-9a-f]{8}\.portfolio-client-6vk\.pages\.dev$/;
 const accessHost='lukeweller.cloudflareaccess.com';
-const expectedHeadings={ '/': 'Luke Weller', '/experience': 'Experience', '/experience/earlier-career': 'Earlier Career', '/work': 'Selected Work', '/experience/levrx-full-stack-engineer': 'Full Stack Engineer', '/design-system': 'Design library', '/design-system/molecules': 'Molecules' };
+const expectedHeadings={ '/': 'Luke Weller', '/about': 'About me', '/experience': 'Experience', '/experience/earlier-career': 'Earlier Career', '/work': 'Selected Work', '/experience/levrx-full-stack-engineer': 'Full Stack Engineer', '/design-system': 'Design library', '/design-system/molecules': 'Molecules' };
 export function previewOrigin(value) {
   const url = new URL(value);
   if (url.protocol !== 'https:' || !hostPattern.test(url.hostname) ||
@@ -115,6 +115,7 @@ async function checkRenderedPreview() {
     }
     const home=await read('/');
     await read('/experience');
+    await read('/about');
     await read('/experience/levrx-full-stack-engineer');
     await read('/experience/earlier-career');
     await read('/design-system');

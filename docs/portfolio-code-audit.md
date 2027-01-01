@@ -36,3 +36,5 @@ The homepage introduction and first content section use the same single divider 
 
 
 The sticky primary navigation remains in document flow and measures its rendered height to set the scroll offset, including when enlarged text wraps links. Very short viewports return to normal in-flow navigation. Detail pages provide a single existing breadcrumb link to the relevant archive. Keep persistent keyboard focus visible below the header and check scroll/anchor behavior, screen-reader semantics, actual accessible names, states, reflow and reduced motion on every UI change.
+
+The dedicated About page reuses the detail template and article sections. The homepage teaser derives from the same approved narrative; the primary navigation links to the dedicated page while the original home fragment remains reachable.
