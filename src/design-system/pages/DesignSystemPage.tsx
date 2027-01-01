@@ -1,6 +1,6 @@
 import {useEffect,useState} from "react";
 import registry from "../foundations/token-registry.json";
-import {ArchiveTemplate,ContentSection,Heading,Text,Button,Link,BrandIcon,MetadataList,Actions,Panel,FilterGroup,PortfolioCard,StepSimulation,RelatedLink,CardSection,ArticleSection,ReferenceList,DirectoryList,Disclosure,ColourSwatches} from "../index";
+import {ArchiveTemplate,ContentSection,Heading,Text,Button,Link,BrandIcon,MetadataList,Actions,Panel,FilterGroup,PortfolioCard,StepSimulation,RelatedLink,CardSection,ArticleSection,ReferenceList,DirectoryList,Disclosure,ColourSwatches,PageLayoutExample,ResponsiveExamples,MotionExamples,ReadingExample} from "../index";
 
 const choices=["All","Professional","Personal"] as const;
 const swatches=registry.tokens.filter(token=>token.group==="colour"&&token.name!=="--focus-color");
@@ -19,7 +19,8 @@ const moleculeInventory=[
   {key:"prose",label:"LinkedParagraph",description:"About, articles and site credits."},
   {key:"comparison",label:"ResponsiveComparison",description:"Paired case-study evidence, table on wide screens and stacked on phones."},
   {key:"reference",label:"ReferenceList",description:"Earlier career history, comparisons and token references."},
-  {key:"directory",label:"DirectoryList / Disclosure / ColourSwatches",description:"Actual library navigation and token documentation."}
+  {key:"directory",label:"DirectoryList / Disclosure / ColourSwatches",description:"Actual library navigation and token documentation."},
+  {key:"proportion",label:"ProportionBars",description:"Proportional layout-width and motion-timing diagrams in Foundations."}
 ];
 const organismInventory=[
   {key:"collection",label:"CardList / CardSection",description:"Projects, experience and education collections."},
@@ -27,7 +28,8 @@ const organismInventory=[
   {key:"profile",label:"ProfilePanel",description:"Compact homepage introduction."},
   {key:"nav",label:"PrimaryNavigation / Breadcrumbs / RelatedNavigation",description:"Site, library and contextual article navigation."},
   {key:"footer",label:"PortfolioFooter",description:"Shared social links, library access and credits."},
-  {key:"walkthrough",label:"StepSimulation",description:"Interactive case-study walkthrough and disabled boundary states."}
+  {key:"walkthrough",label:"StepSimulation",description:"Interactive case-study walkthrough and disabled boundary states."},
+  {key:"foundation-examples",label:"Foundation examples",description:"Live layout, responsive, motion and reading demonstrations."}
 ];
 const chapters=[
   {id:"foundations",label:"Foundations",description:"Colour, typography, spacing, layout, responsiveness and motion.",parent:null},
@@ -82,44 +84,48 @@ export function DesignSystemPage({section=""}:{section?:string}) {
     layout:<>
       <ContentSection id="layout" title="Page layout">
         <Text>Start with the smallest usable content area. Compose pages from the existing templates; introduce a column only when it makes the content easier to scan.</Text>
-        <ReferenceList label="Page layout rules" entries={[
+        <PageLayoutExample/>
+        <Disclosure label="Page layout rules"><ReferenceList label="Page layout rules" entries={[
           {key:"shell",label:"Site and home",value:tokenValues["--max-width"],description:"Maximum width for shared navigation and homepage. Centre the shell and use fluid gutters; do not stretch content to fill every pixel."},
           {key:"archive",label:"Collections",value:tokenValues["--archive-width"],description:"Maximum archive width. Reuse the collection organism and let record content determine its layout."},
           {key:"article",label:"Detail and library",value:tokenValues["--content-width"],description:"Maximum reading column. Body copy generally uses a 65ch measure, up to 70ch in detailed articles; do not force wide lines."},
           {key:"gutter",label:"Page gutter",value:"16–48px nominal",description:"Fluid shared horizontal inset. Use the page-gutter token, not separate margins for devices or individual pages."},
           {key:"rhythm",label:"Section rhythm",value:"32–48px nominal",description:"Use the section-gap token between major groups. A stronger section boundary and a quieter item separator communicate hierarchy without double borders."}
-        ]}/>
+        ]}/></Disclosure>
         <Text>See the <Link href="/" variant="inline" showArrow={false}>home layout</Link>, <Link href="/experience" variant="inline" showArrow={false}>collection layout</Link> and <Link href="/experience/relocation" variant="inline" showArrow={false}>article layout</Link> in use. Nominal sizes assume a 16px root font.</Text>
       </ContentSection>
       <ContentSection id="responsive" title="Responsive rules">
         <Text>Use viewport queries only for site-wide behaviour; use named container queries for repeated components. Base layouts stack, images shrink without distortion, and intrinsic grids wrap when space runs out. Keep the visual and DOM reading order the same.</Text>
-        <Heading level={3} variant="item">Viewport</Heading>
+        <ResponsiveExamples/>
+        <Disclosure label="Viewport and container rules"><Heading level={3} variant="item">Viewport</Heading>
         <ReferenceList label="Viewport breakpoints" entries={[
           ...registry.breakpoints.map(bp=>({key:bp.name,label:bp.name,value:`${bp.maxWidth}px wide or less`,description:bp.usage})),
           ...registry.viewportHeights.map(bp=>({key:bp.name,label:bp.name,value:`${bp.maxHeight}px high or less`,description:bp.usage}))
         ]}/>
         <Heading level={3} variant="item">Available content width</Heading>
         <ReferenceList label="Container breakpoints" entries={registry.containers.map(rule=>({key:rule.name,label:rule.name,value:`${rule.minRem}rem or more (${rule.minRem*16}px nominal)`,description:rule.usage}))}/>
-        <Text>Use CSS grid with flexible tracks and flex wrapping, not a fixed 12-column layout or hard-coded phone sizes. Related navigation uses auto-fitting columns with an 18rem minimum constrained to the available width; one link fills its row. Never hide horizontal overflow to disguise a layout problem.</Text>
+        <Text>Use CSS grid with flexible tracks and flex wrapping, not a fixed 12-column layout or hard-coded phone sizes. Related navigation uses auto-fitting columns with an 18rem minimum constrained to the available width; one link fills its row. Never hide horizontal overflow to disguise a layout problem.</Text></Disclosure>
       </ContentSection>
       <ContentSection id="motion" title="Interaction and motion">
-        <ReferenceList label="Interaction and motion rules" entries={[
+        <MotionExamples/>
+        <Disclosure label="Interaction and motion rules"><ReferenceList label="Interaction and motion rules" entries={[
           {key:"target",label:"Standalone targets",value:`${tokenValues["--target-size"]} design target`,description:"Aim for at least 44 CSS px in each dimension for buttons and standalone links. Inline text links retain their normal text flow. WCAG 2.2 AA uses a 24px minimum with exceptions; our target is deliberately more generous."},
           {key:"focus",label:"Keyboard focus",value:`${tokenValues["--focus-ring-width"]} outline · ${tokenValues["--focus-ring-offset"]} offset`,description:"Keep focus visible until it moves. The sticky header measures its height and reserves scroll space; never cover the destination or rely on colour alone."},
           {key:"quick",label:"State feedback",value:`${tokenValues["--motion-fast"]} · ease`,description:"Use short, nonessential colour transitions for interactive feedback. Do not delay actions, animate layout or rely on hover for touch users."},
           {key:"destination",label:"Destination cue",value:`${tokenValues["--motion-destination"]} · ease-out`,description:"A temporary noninteractive heading underline can confirm where a fragment link landed. It is not keyboard focus and must not remove a focused control's indicator."},
           {key:"reduce",label:"Reduced motion",description:"Respect the system setting: make decorative transitions and destination highlights effectively immediate and use instant scrolling. No parallax, autoplay, loading theatrics or essential information conveyed only through motion."}
-        ]}/>
+        ]}/></Disclosure>
         <Disclosure label="Layout, motion and sizing tokens"><TokenList groups={["layout","motion"]} label="Layout and motion tokens"/></Disclosure>
       </ContentSection>
       <ContentSection id="layout-checks" title="Acceptance checks">
-        <ReferenceList label="Responsive acceptance criteria" entries={[
+        <ReadingExample/>
+        <Disclosure label="Responsive acceptance criteria"><ReferenceList label="Responsive acceptance criteria" entries={[
           {key:"reflow",label:"Reflow",value:"320 CSS px through 1920px",description:"No page-level horizontal scrolling, clipped text or lost controls. Check narrow phones, tablet and wide desktop, including widths on either side of a breakpoint."},
           {key:"zoom",label:"Text enlargement",value:"200% text",description:"Retain content and functionality as text grows; let containers stack rather than truncate the text. A 320px viewport also exercises reflow equivalent to a 1280px viewport at 400% browser zoom."},
           {key:"spacing",label:"User text spacing",description:"Allow line height 1.5×, paragraph spacing 2×, tracking 0.12em and word spacing 0.16em without content loss or page overflow."},
           {key:"input",label:"Keyboard and touch",description:"Maintain semantic landmarks, logical heading and tab order, persistent visible focus and usable touch targets; verify the sticky header in short viewports."},
           {key:"motion",label:"Motion preferences",description:"Verify both normal and reduced motion. Test actual routes in Chromium and mobile WebKit, run automated WCAG A/AA checks and review intentional visual changes. Manual assistive-technology and physical-device checks remain separate."}
-        ]}/>
+        ]}/></Disclosure>
         <Text variant="meta">Standards: <Link href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html" variant="inline" showArrow={false}>WCAG reflow</Link>, <Link href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html" variant="inline" showArrow={false}>resize text</Link>, <Link href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html" variant="inline" showArrow={false}>text spacing</Link>, <Link href="https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html" variant="inline" showArrow={false}>visible focus</Link>, <Link href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" variant="inline" showArrow={false}>target size</Link>, <Link href="https://www.w3.org/WAI/WCAG22/Techniques/css/C39.html" variant="inline" showArrow={false}>reduced motion</Link> and <Link href="https://web.dev/learn/css/container-queries" variant="inline" showArrow={false}>container queries</Link>.</Text>
       </ContentSection>
     </>,

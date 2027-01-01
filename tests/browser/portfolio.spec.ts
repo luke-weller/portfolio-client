@@ -468,6 +468,9 @@ test("layout standards are specific and linked to real compositions",async({page
   for(const name of ["Page layout","Responsive rules","Interaction and motion","Acceptance checks"]){
     await expect(page.getByRole("heading",{name,exact:true})).toBeVisible();
   }
+  await page.locator("summary").filter({hasText:"Viewport and container rules"}).click();
+  await page.locator("summary").filter({hasText:"Interaction and motion rules"}).click();
+  await page.locator("summary").filter({hasText:"Responsive acceptance criteria"}).click();
   const viewport=page.locator("dl[aria-label='Viewport breakpoints']");
   await expect(viewport).toContainText("360px high or less");
   const containers=page.locator("dl[aria-label='Container breakpoints']");
@@ -508,5 +511,41 @@ test("short viewports and reduced motion preserve usable navigation",async({page
   await page.setViewportSize({width:page.viewportSize()!.width,height:256});
   await expect(header).toHaveCSS("position","static");
   await expect(page.locator("html")).toHaveCSS("scroll-padding-top","0px");
+  await noPageOverflow(page);
+});
+
+
+test("foundation diagrams and live examples use the shared components and adapt to width",async({page})=>{
+  await page.goto("/design-system/layout");
+  await expect(page.locator("#layout .ds-proportion-row")).toHaveCount(3);
+  await expect(page.locator("#motion .ds-proportion-row")).toHaveCount(2);
+  const preview=page.locator(".ds-live-comparison");
+  const comparison=page.getByRole("group",{name:"Comparison preview width"});
+  await expect(comparison.getByRole("button",{name:"Available width"})).toHaveAttribute("aria-pressed","true");
+  const wide=await preview.evaluate(el=>el.clientWidth>=36*parseFloat(getComputedStyle(document.documentElement).fontSize));
+  await expect(preview.locator("table:visible")).toHaveCount(wide?1:0);
+  await comparison.getByRole("button",{name:"Compact",exact:true}).click();
+  await expect(preview.locator("table:visible")).toHaveCount(0);
+  await expect(preview.locator(".ds-mobile-cards:visible")).toHaveCount(1);
+  await comparison.getByRole("button",{name:"Available width"}).click();
+  await expect(preview.locator("table:visible")).toHaveCount(wide?1:0);
+  const toggle=page.getByRole("button",{name:"Toggle example"});
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByRole("status").filter({hasText:"Example state: Selected"})).toBeVisible();
+  await page.getByRole("link",{name:"Try destination cue"}).click();
+  await expect(page.locator("#destination-example-heading")).toBeFocused();
+  const reading=page.getByRole("group",{name:"Reading preview"});
+  const readingText=page.locator(".ds-reading-preview p").first();
+  const standard=await readingText.evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+  const larger=reading.getByRole("button",{name:"200% text"});
+  await larger.click();
+  await expect(larger).toHaveAttribute("aria-pressed","true");
+  await expect.poll(()=>readingText.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeCloseTo(standard*2);
+  await noPageOverflow(page);
+  const spaced=reading.getByRole("button",{name:"Text spacing"});
+  await spaced.click();
+  await expect(spaced).toHaveAttribute("aria-pressed","true");
+  await expect.poll(()=>readingText.evaluate(el=>parseFloat(getComputedStyle(el).letterSpacing))).toBeGreaterThan(0);
   await noPageOverflow(page);
 });

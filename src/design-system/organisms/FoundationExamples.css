@@ -1,0 +1,17 @@
+.ds-foundation-figure {margin:0;display:grid;gap:var(--space-2);min-width:0;}
+.ds-rhythm-frame {border:1px dashed var(--control-border);padding:var(--space-4) var(--page-gutter);display:grid;gap:var(--section-gap);min-width:0;}
+.ds-rhythm-group {background:var(--surface-subtle);border-top:1px solid var(--section-border);padding:var(--space-3);min-width:0;}
+.ds-demo-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--space-4);min-width:0;}
+.ds-record-diagram {display:grid;gap:var(--space-1);border:1px solid var(--surface-border);border-radius:var(--radius-sm);padding:var(--space-2);align-items:start;}
+.ds-record-diagram > span {display:block;min-width:0;background:var(--surface-subtle);padding:var(--space-2);overflow-wrap:anywhere;}
+.ds-record-diagram--columns {grid-template-columns:minmax(0,2fr) minmax(0,3fr);}
+.ds-record-diagram--columns .ds-diagram-title {grid-column:1;grid-row:1;}
+.ds-record-diagram--columns .ds-diagram-meta {grid-column:1;grid-row:2;}
+.ds-record-diagram--columns .ds-diagram-description {grid-column:2;grid-row:1/span 2;align-self:stretch;}
+.ds-live-comparison {width:100%;min-width:0;}
+.ds-target-figure {margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);min-width:0;}
+.ds-target-diagram {width:var(--target-size);height:var(--target-size);flex:0 0 var(--target-size);margin:var(--space-2);display:grid;place-items:center;color:var(--bg-primary);background:var(--accent);font-weight:600;outline:var(--focus-ring-width) solid var(--focus-color);outline-offset:var(--focus-ring-offset);border-radius:var(--radius-sm);}
+.ds-target-figure figcaption {flex:1 1 12rem;min-width:0;}
+.ds-reading-preview {display:grid;gap:var(--space-2);padding:var(--space-3);border:1px solid var(--surface-border);border-radius:var(--radius-sm);min-width:0;}
+.ds-reading-preview--large {font-size:200%;}
+.ds-reading-preview--spacing .ds-text {line-height:1.5;letter-spacing:.12em;word-spacing:.16em;margin-bottom:2em;}
