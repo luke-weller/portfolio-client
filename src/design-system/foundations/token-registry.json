@@ -12,154 +12,49 @@
       "value": "#cfd8e3",
       "group": "colour",
       "label": "Primary text",
-      "usage": "Headings, high-priority text and navigation."
+      "usage": "Headings, important labels and active controls."
     },
     {
       "name": "--text-secondary",
       "value": "#a8b3c7",
       "group": "colour",
-      "label": "Secondary text",
-      "usage": "Body copy and supporting content."
-    },
-    {
-      "name": "--text-muted",
-      "value": "#8693ab",
-      "group": "colour",
-      "label": "Muted text",
-      "usage": "Metadata, captions and low-emphasis labels."
+      "label": "Supporting text",
+      "usage": "Body copy, metadata, hints and inactive control labels."
     },
     {
       "name": "--surface-hover",
       "value": "rgba(39, 52, 74, 0.5)",
       "group": "colour",
-      "label": "Surface hover",
-      "usage": "Shared colour foundation."
+      "label": "Interactive surface",
+      "usage": "Hover and pressed background for interactive components."
     },
     {
       "name": "--surface-border",
       "value": "rgba(148, 163, 184, 0.24)",
       "group": "colour",
-      "label": "Decorative border",
-      "usage": "Subtle separation; not the required boundary of a control."
-    },
-    {
-      "name": "--surface-shadow",
-      "value": "rgba(2, 6, 23, 0.4)",
-      "group": "colour",
-      "label": "Surface shadow",
-      "usage": "Shared colour foundation."
+      "label": "Decorative separation",
+      "usage": "One divider and panel border; never substitute for the control boundary."
     },
     {
       "name": "--accent",
       "value": "#67d3ff",
       "group": "colour",
       "label": "Accent",
-      "usage": "Primary actions, interactive emphasis and focus."
+      "usage": "Links, primary actions, selected state and keyboard focus; not decorative headings."
     },
     {
       "name": "--accent-soft",
       "value": "rgba(56, 189, 248, 0.18)",
       "group": "colour",
       "label": "Accent surface",
-      "usage": "Low-emphasis tag and information surfaces."
-    },
-    {
-      "name": "--cursor-x",
-      "value": "50vw",
-      "group": "motion",
-      "label": "Cursor x",
-      "usage": "Shared motion foundation."
-    },
-    {
-      "name": "--cursor-y",
-      "value": "50vh",
-      "group": "motion",
-      "label": "Cursor y",
-      "usage": "Shared motion foundation."
-    },
-    {
-      "name": "--spotlight-size",
-      "value": "760px",
-      "group": "motion",
-      "label": "Spotlight size",
-      "usage": "Shared motion foundation."
-    },
-    {
-      "name": "--spotlight-opacity",
-      "value": "0",
-      "group": "motion",
-      "label": "Spotlight opacity",
-      "usage": "Shared motion foundation."
+      "usage": "Selected controls and information surfaces."
     },
     {
       "name": "--surface-subtle",
       "value": "rgba(39, 52, 74, .25)",
       "group": "colour",
-      "label": "Surface subtle",
-      "usage": "Shared colour foundation."
-    },
-    {
-      "name": "--border-subtle",
-      "value": "rgba(148, 163, 184, .16)",
-      "group": "colour",
-      "label": "Border subtle",
-      "usage": "Shared colour foundation."
-    },
-    {
-      "name": "--border-strong",
-      "value": "rgba(148, 163, 184, .35)",
-      "group": "colour",
-      "label": "Strong decorative border",
-      "usage": "Separates panels; use control border for identifying controls."
-    },
-    {
-      "name": "--nav-hover",
-      "value": "rgba(148, 163, 184, .10)",
-      "group": "colour",
-      "label": "Nav hover",
-      "usage": "Shared colour foundation."
-    },
-    {
-      "name": "--nav-mobile-hover",
-      "value": "rgba(148, 163, 184, .12)",
-      "group": "colour",
-      "label": "Nav mobile hover",
-      "usage": "Shared colour foundation."
-    },
-    {
-      "name": "--brand-glow-strong",
-      "value": "rgba(83, 157, 244, .45)",
-      "group": "colour",
-      "label": "Brand glow strong",
-      "usage": "Shared colour foundation."
-    },
-    {
-      "name": "--brand-glow-soft",
-      "value": "rgba(49, 107, 181, .15)",
-      "group": "colour",
-      "label": "Brand glow soft",
-      "usage": "Shared colour foundation."
-    },
-    {
-      "name": "--spotlight-inner",
-      "value": "rgba(47, 78, 128, .28)",
-      "group": "colour",
-      "label": "Spotlight inner",
-      "usage": "Shared colour foundation."
-    },
-    {
-      "name": "--spotlight-middle",
-      "value": "rgba(47, 78, 128, .18)",
-      "group": "colour",
-      "label": "Spotlight middle",
-      "usage": "Shared colour foundation."
-    },
-    {
-      "name": "--spotlight-outer",
-      "value": "rgba(47, 78, 128, .08)",
-      "group": "colour",
-      "label": "Spotlight outer",
-      "usage": "Shared colour foundation."
+      "label": "Surface",
+      "usage": "Cards, neutral feedback and inactive control surfaces."
     },
     {
       "name": "--status-success",
@@ -183,27 +78,6 @@
       "usage": "Error status with a text label."
     },
     {
-      "name": "--status-success-bg",
-      "value": "rgba(30, 124, 77, .18)",
-      "group": "colour",
-      "label": "Status success bg",
-      "usage": "Shared colour foundation."
-    },
-    {
-      "name": "--status-warning-bg",
-      "value": "rgba(138, 83, 18, .18)",
-      "group": "colour",
-      "label": "Status warning bg",
-      "usage": "Shared colour foundation."
-    },
-    {
-      "name": "--status-error-bg",
-      "value": "rgba(145, 42, 53, .18)",
-      "group": "colour",
-      "label": "Status error bg",
-      "usage": "Shared colour foundation."
-    },
-    {
       "name": "--focus-color",
       "value": "var(--accent)",
       "group": "colour",
@@ -218,32 +92,25 @@
       "usage": "Default typography across the portfolio."
     },
     {
-      "name": "--type-xs",
-      "value": ".75rem",
-      "group": "typography",
-      "label": "Small labels",
-      "usage": "Tags and small table labels."
-    },
-    {
       "name": "--type-sm",
       "value": ".875rem",
       "group": "typography",
-      "label": "Supporting text",
-      "usage": "Metadata, captions and controls."
+      "label": "Metadata and labels",
+      "usage": "14px nominal for metadata, small labels, buttons and tags."
     },
     {
       "name": "--type-base",
       "value": "1rem",
       "group": "typography",
-      "label": "Body and item text",
-      "usage": "Default readable body and card headings."
+      "label": "Body and item heading",
+      "usage": "16px nominal for body text and semibold item headings."
     },
     {
-      "name": "--type-lead",
-      "value": "1.15rem",
+      "name": "--type-emphasis",
+      "value": "1.125rem",
       "group": "typography",
-      "label": "Lead text",
-      "usage": "Introductory paragraphs."
+      "label": "Reading emphasis",
+      "usage": "18px nominal for lead paragraphs and card titles."
     },
     {
       "name": "--type-section",
@@ -403,8 +270,8 @@
       "name": "--control-border",
       "value": "#61748d",
       "group": "colour",
-      "label": "Control border",
-      "usage": "Use when the boundary identifies a control; at least 3:1 against the normal canvas and hover surface."
+      "label": "Control boundary",
+      "usage": "Visible boundaries for form inputs and secondary controls."
     },
     {
       "name": "--font-mono",
@@ -447,20 +314,6 @@
       "group": "layout",
       "label": "Card padding",
       "usage": "Consistent internal space for self-contained records."
-    },
-    {
-      "name": "--type-hero",
-      "value": "clamp(2.6rem,6vw,4.25rem)",
-      "group": "typography",
-      "label": "Hero title",
-      "usage": "Prominent identity heading for the introduction."
-    },
-    {
-      "name": "--type-card-title",
-      "value": "1.125rem",
-      "group": "typography",
-      "label": "Card title",
-      "usage": "Primary scan point of a portfolio record."
     }
   ],
   "breakpoints": [

@@ -34,11 +34,6 @@
   border-top:1px solid var(--surface-border);
   padding-top:var(--space-6);
 }
-.portfolio-main > .ds-section > .ds-heading,
-.portfolio-main > .ds-section > .ds-section-heading > .ds-heading {
-  border-left:3px solid var(--accent);
-  padding-left:var(--space-3);
-}
 .portfolio-main .ds-section-heading {padding-bottom:var(--space-2);}
 @media (max-width:600px) {
   .portfolio-main > .ds-section + .ds-section {padding-top:var(--space-8);}

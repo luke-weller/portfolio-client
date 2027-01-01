@@ -52,3 +52,6 @@ The site template owns one visible primary navigation and shared footer. Home ha
 
 
 The public library follows the code hierarchy: Foundations, Atoms, Molecules, Organisms, Templates, Pages. Foundation topics are nested under Foundations; state examples live with the nearest owning component. The layout guide documents the actual tokens, responsive breakpoints, widths, gutters, control sizing and focus rules. The site layout includes a keyboard skip link and one main landmark per page. Browser tests check native semantics, focus, labels, state and live feedback; a manual assistive-technology pass is still a separate verification step.
+
+
+Use the 13 role-based colour tokens and five type sizes in the source registry. Preserve the navy/blue identity, with two text levels and one accent for interaction. Semantic feedback colours retain text labels; no extra decorative colour families or cursor effects. Title sizes are fluid and the remaining type sizes are rem-based. New variants require a concrete accessibility or product need.
