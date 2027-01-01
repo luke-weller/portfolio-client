@@ -38,3 +38,9 @@ The homepage introduction and first content section use the same single divider 
 The sticky primary navigation remains in document flow and measures its rendered height to set the scroll offset, including when enlarged text wraps links. Very short viewports return to normal in-flow navigation. Detail pages provide a single existing breadcrumb link to the relevant archive. Keep persistent keyboard focus visible below the header and check scroll/anchor behavior, screen-reader semantics, actual accessible names, states, reflow and reduced motion on every UI change.
 
 The dedicated About page reuses the detail template and article sections. The homepage teaser derives from the same approved narrative; the primary navigation links to the dedicated page while the original home fragment remains reachable.
+
+## Responsive composition follow-up
+
+The existing palette is unchanged: a semantic section-boundary alias (42 foundation tokens, eleven colour roles) distinguishes major page groups from subtle row separators. Tighter records and stronger headings improve scanning while preserving the 44px target. The layout catalogue now declares two viewport rules (600px and 700px) and three named, rem-based container rules (records at 50rem, references at 40rem and comparisons at 36rem). Content determines the grid; related navigation wraps intrinsically and one card fills its row. No layout animation, hidden overflow or viewport-only table assumption.
+
+The colour and typography examples now share the semantic reference-list composition: each label, sample, token and explanation belongs to one visibly separated row. Spacing samples are likewise grouped, with no nested decorative card family.

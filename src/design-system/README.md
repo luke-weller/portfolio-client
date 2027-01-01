@@ -3,7 +3,7 @@
 One implementation, one theme. The library demonstrates components used by the portfolio, not speculative future functionality.
 
 ## Structure
-- **Foundations:** ten semantic colour tokens, five type sizes, system font, 4px spacing base, responsive content and archive widths, focus and motion. Preserve navy and blue, use two text levels, and reserve accent for navigation and interaction. Add status colours only when an actual feature needs them.
+- **Foundations:** eleven semantic colour roles (one new alias, no new palette colour), five type sizes, system font, 4px spacing base, responsive content and archive widths, focus and motion. Preserve navy and blue, use two text levels, and reserve accent for navigation and interaction. Add status colours only when an actual feature needs them.
 - **Atoms:** heading, text, link, button and brand icon. Use native semantic controls, sufficient contrast and visible keyboard focus.
 - **Molecules:** portfolio record, plain metadata list, actions, panels, figures, sections, filter group, related links, reference lists, responsive comparison and library directory/swatches/disclosure.
 - **Organisms:** record collection and section, article, profile, navigation, footer and interactive step walkthrough.
@@ -13,7 +13,7 @@ One implementation, one theme. The library demonstrates components used by the p
 Dependency direction: foundations → atoms → molecules → organisms → templates → pages. Pass portfolio data into higher-level compositions. Native semantic markup is preferable to adding an abstraction without reusable behavior.
 
 ## Layout, type and colour
-Use tighter spacing within an item and larger space between sections. Separators belong between sibling records; the surrounding page or section owns its boundary. Records stack on phones and use title/metadata beside description at wider widths. The foundations registry is authoritative; generate CSS with `yarn tokens:generate`. Maintain the readable content column, fluid gutters, type scale and reduced-motion preferences.
+Use tighter spacing within an item and larger space between sections. Separators belong between sibling records; the surrounding page or section owns its boundary. Records, reference rows and comparisons use named container queries, stacking as available width shrinks or text enlarges. Related navigation uses an intrinsic auto-fitting grid. Major section boundaries are stronger than between-record separators. The foundations registry is authoritative; generate CSS with `yarn tokens:generate`. Maintain the readable content column, fluid gutters, type scale and reduced-motion preferences.
 
 ## Interaction states
 - Links navigate; buttons perform an action. Primary action is prominent, secondary actions restrained. Native disabled applies to buttons only. Actual filter choices use aria-pressed and navigation uses aria-current. A record that navigates has one title link, full-record pointer target, subtle pointer hover/pressed surface and exactly one persistent keyboard focus outline. Noninteractive records have no arrow or focus target.

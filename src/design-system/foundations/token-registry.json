@@ -33,7 +33,7 @@
       "value": "rgba(148, 163, 184, 0.24)",
       "group": "colour",
       "label": "Decorative separation",
-      "usage": "One divider and panel border; never substitute for the control boundary."
+      "usage": "Subtle separators between records and panel boundaries."
     },
     {
       "name": "--accent",
@@ -93,10 +93,10 @@
     },
     {
       "name": "--type-section",
-      "value": "1.625rem",
+      "value": "clamp(1.625rem, 2.2vw, 1.875rem)",
       "group": "typography",
       "label": "Section heading",
-      "usage": "Section-level headings."
+      "usage": "Fluid, prominent headings separating major sections."
     },
     {
       "name": "--type-title",
@@ -232,6 +232,13 @@
       "usage": "Visible boundaries for buttons, link controls and token samples."
     },
     {
+      "name": "--section-border",
+      "value": "var(--control-border)",
+      "group": "colour",
+      "label": "Section boundary",
+      "usage": "Single stronger divider between major sections; aliases the existing control boundary."
+    },
+    {
       "name": "--font-mono",
       "value": "source-code-pro, Menlo, Monaco, Consolas, \"Courier New\", monospace",
       "group": "typography",
@@ -292,18 +299,30 @@
     {
       "name": "compact navigation",
       "maxWidth": 600,
-      "usage": "Tighten primary navigation and give major sections comfortable separation."
+      "usage": "Tighten primary navigation padding while preserving tap targets."
     },
     {
-      "name": "compact references",
+      "name": "compact breadcrumbs",
       "maxWidth": 700,
-      "usage": "Stack reference rows and related navigation; reduce breadcrumb spacing."
-    },
-    {
-      "name": "stacked records",
-      "maxWidth": 899,
-      "usage": "Stack record title, metadata and description, and display paired comparison as reference rows. Wider views use two-column records and a semantic table."
+      "usage": "Reduce breadcrumb spacing on narrow viewports."
     }
   ],
-  "responsive": []
+  "responsive": [],
+  "containers": [
+    {
+      "name": "records",
+      "minRem": 50,
+      "usage": "Stack title, metadata and description until the list has enough space for two columns."
+    },
+    {
+      "name": "references",
+      "minRem": 40,
+      "usage": "Stack label and description until the reference group has enough horizontal space."
+    },
+    {
+      "name": "comparison",
+      "minRem": 36,
+      "usage": "Use stacked reference rows until a semantic table fits its own container."
+    }
+  ]
 }
