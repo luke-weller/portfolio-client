@@ -76,6 +76,7 @@ function App() {
   else if (currentPath === "/experience") page = <ExperienceArchive />;
   else if (currentPath.startsWith("/experience/")) page = <ExperienceDetail slug={currentPath.slice(12)} />;
   else if (currentPath === "/design-system") page = <DesignSystemPage />;
+  else if (currentPath.startsWith("/design-system/")) page = <DesignSystemPage section={currentPath.slice(15)} />;
   else page = <DetailTemplate links={[{href:"/",label:"← Luke Weller"}]} title="Page not found"><Link href="/">Return home</Link></DetailTemplate>;
   return <div className="App-body">{page}</div>;
 }

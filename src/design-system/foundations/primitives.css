@@ -73,8 +73,6 @@
   margin-top: var(--space-6);
 }
 
-.ds-section-index { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2) var(--space-4); padding:var(--space-3) 0; border-bottom:1px solid var(--surface-border); margin-bottom:var(--space-6); }
-.ds-section-index a { min-height:var(--target-size); align-items:center; }
 .ds-token-name { font-family:var(--font-mono); overflow-wrap:anywhere; }
 .ds-token-table { overflow-wrap:anywhere; }
 
@@ -84,7 +82,6 @@
 .ds-swatch-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)); }
 .ds-spacing-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr)); }
 .ds-button { white-space:normal; overflow-wrap:anywhere; max-width:100%; }
-.ds-section-index a { overflow-wrap:anywhere; }
 
 /* Native controls share one field boundary, spacing and feedback system. */
 .ds-form, .ds-field, .ds-choice-group { display:grid; gap:var(--space-2); min-width:0; }
@@ -115,3 +112,29 @@
   .ds-field[data-tone] .ds-control { border-color:CanvasText; }
   .ds-button[aria-pressed="true"] { outline:2px solid Highlight; }
 }
+
+/* A mobile-first catalogue with short chapters and readable reference rows. */
+.ds-library-overview, .ds-library-chapter { max-width:var(--content-width); padding-inline:clamp(var(--space-4),4vw,var(--space-8)); }
+.ds-library-overview > .ds-section { gap:var(--space-3); }
+.ds-library-overview > .ds-text, .ds-library-chapter > .app-link { margin-top:var(--space-6); }
+.ds-directory-list { list-style:none; margin:0; padding:0; border:1px solid var(--surface-border); border-radius:var(--radius-md); }
+.ds-directory-list li + li { border-top:1px solid var(--border-subtle); }
+.ds-directory-link { display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); padding:var(--space-4); min-height:var(--target-size); text-decoration:none; color:var(--text-primary); border-radius:var(--radius-sm); }
+.ds-directory-link > span:first-child { display:grid; gap:var(--space-1); min-width:0; }
+.ds-directory-label { font-weight:600; color:var(--text-primary); }
+.ds-directory-arrow { flex-shrink:0; color:var(--accent); }
+.ds-directory-link:hover { background:var(--surface-hover); }
+.ds-directory-link:active .ds-directory-label { text-decoration:underline; }
+.ds-reference-list { margin:0; display:grid; min-width:0; }
+.ds-reference-row { display:grid; gap:var(--space-1); padding:var(--space-3) 0; min-width:0; overflow-wrap:anywhere; }
+.ds-reference-row + .ds-reference-row { border-top:1px solid var(--border-subtle); }
+.ds-reference-row dt { font-weight:600; color:var(--text-primary); }
+.ds-reference-row dd { margin:0; display:grid; gap:var(--space-1); min-width:0; }
+.ds-reference-value { overflow-wrap:anywhere; }
+.ds-library-chapter .ds-swatch-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); }
+@media (min-width:701px) {
+  .ds-reference-row { grid-template-columns:minmax(0,1fr) minmax(0,1.7fr); gap:var(--space-4); }
+}
+.ds-disclosure { min-width:0; }
+.ds-disclosure summary { min-height:var(--target-size); padding:var(--space-3) 0; color:var(--accent); cursor:pointer; font-weight:600; overflow-wrap:anywhere; }
+.ds-disclosure-content { display:grid; gap:var(--space-3); padding:var(--space-3) 0; }

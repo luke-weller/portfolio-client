@@ -5,7 +5,8 @@ import path from "node:path";
 
 const detail="/experience/levrx-full-stack-engineer";
 const sample="/work/example-order-status";
-const pageRoutes=["/","/experience",detail,"/work",sample,"/design-system"];
+const libraryRoutes=["colours","spacing","typography","layout","atoms","states","molecules","organisms","templates"].map(section=>"/design-system/"+section);
+const pageRoutes=["/","/experience",detail,"/work",sample,"/design-system",...libraryRoutes];
 const noPageOverflow=async(page:Page)=>{
   const widths=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:window.innerWidth}));
   expect(widths.scroll).toBeLessThanOrEqual(widths.viewport+1);
@@ -58,24 +59,27 @@ test("case study walkthrough, reset and disabled boundary states",async({page})=
 test("style guide navigates and changes real component state",async({page})=>{
   await page.goto("/design-system");
   await expect(page.getByRole("heading",{name:"Design library",exact:true})).toBeVisible();
-  await page.getByRole("navigation",{name:"On this page"}).getByRole("link",{name:"Atoms",exact:true}).click();
-  await expect(page).toHaveURL(/#atoms$/);
+  await page.getByRole("link",{name:/Buttons and links/}).click();
+  await expect(page).toHaveURL(/\/design-system\/atoms$/);
   await page.getByRole("button",{name:"Primary action",exact:true}).click();
   await expect(page.getByText("Sample interaction: Primary action selected")).toBeVisible();
   await expect(page.getByRole("button",{name:"Loading…"})).toBeDisabled();
+  await page.getByRole("link",{name:"All library sections",exact:true}).click();
+  await page.getByRole("link",{name:/Molecules/}).click();
   await page.getByRole("button",{name:"Professional",exact:true}).click();
   await expect(page.getByRole("button",{name:"Professional",exact:true})).toHaveAttribute("aria-pressed","true");
   await expect(page.getByText("Selected filter: Professional")).toBeVisible();
 });
 
 test("reflow across all page types and at 200% text size",async({page})=>{
+  test.setTimeout(75_000);
   for(const route of pageRoutes){
     await page.goto(route);
     await expect(page.getByRole("heading",{level:1})).toBeVisible();
     await noPageOverflow(page);
   }
   // Enlarged text, not claimed as a physical-device browser-zoom test.
-  for(const route of ["/",detail,"/design-system"]){
+  for(const route of ["/",detail,"/design-system","/design-system/states","/design-system/layout"]){
     await page.goto(route);
     await page.addStyleTag({content:"html { font-size: 200% !important; }"});
     await noPageOverflow(page);
@@ -100,7 +104,7 @@ test("keyboard navigation and focus remain visible beside pinned navigation",asy
 });
 
 test("automated WCAG A/AA accessibility checks across actual routes",async({page})=>{
-  test.setTimeout(90_000);
+  test.setTimeout(120_000);
   for(const route of pageRoutes){
     await page.goto(route);
     await expect(page.getByRole("heading",{level:1})).toBeVisible();
@@ -132,7 +136,7 @@ test("production-shaped hostname hides fictional work but retains public style g
 });
 
 test("shared field states, accessible validation, save, failure and recovery",async({page})=>{
-  await page.goto("/design-system#states");
+  await page.goto("/design-system/states");
   const states=page.locator("#states");
   const error=states.getByRole("textbox",{name:"Required field with error"});
   await expect(error).toHaveAttribute("aria-invalid","true");
@@ -169,9 +173,37 @@ test("shared field states, accessible validation, save, failure and recovery",as
   await expect(title).toHaveValue("");
   await expect(form.getByRole("radio",{name:"Personal"})).toBeChecked();
   await expect(form.getByText(/Example saved locally/)).toHaveCount(0);
-  const toggle=states.getByRole("button",{name:"Toggle selection"});
+  await page.goto("/design-system/atoms");
+  const actions=page.locator("#atoms");
+  const toggle=actions.getByRole("button",{name:"Toggle selection"});
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed","true");
-  await expect(states.getByRole("button",{name:"Disabled primary"})).toBeDisabled();
+  await expect(actions.getByRole("button",{name:"Disabled primary"})).toBeDisabled();
+  await noPageOverflow(page);
+});
+
+
+test("mobile-friendly library directory, chapter routes and backwards-compatible deep links",async({page})=>{
+  test.setTimeout(75_000);
+  await page.goto("/design-system");
+  const links=page.locator("a[href^='/design-system/']");
+  await expect(links).toHaveCount(libraryRoutes.length);
+  await expect(page.locator("table")).toHaveCount(0);
+  for(const route of libraryRoutes){
+    await page.locator(`a[href="${route}"]`).click();
+    await expect(page).toHaveURL(new RegExp(route+"$"));
+    await expect(page.getByRole("heading",{level:1})).toBeVisible();
+    await noPageOverflow(page);
+    if(page.viewportSize()!.width<=700)await expect(page.locator("table:visible")).toHaveCount(0);
+    await page.getByRole("link",{name:"All library sections",exact:true}).click();
+    await expect(page.getByRole("heading",{name:"Design library",exact:true})).toBeVisible();
+  }
+  await page.goto("/design-system#states");
+  await expect(page.getByRole("heading",{name:"Forms and states",exact:true})).toBeVisible();
+  await page.getByText("State coverage reference",{exact:true}).click();
+  await expect(page.locator("dt").filter({hasText:"Form workflow"})).toBeVisible();
+  await page.goto("/design-system/colours");
+  await page.getByText("All supporting surface and decoration tokens",{exact:true}).click();
+  await expect(page.getByText("Surface hover",{exact:true})).toBeVisible();
   await noPageOverflow(page);
 });

@@ -103,3 +103,10 @@ test("repeated card and article compositions stay in the shared organisms",()=>{
   }
   assert.doesNotMatch(fs.readFileSync(root+"/templates/PageTemplates.tsx","utf8"),/Luke Weller|function ResponsiveArchive/);
 });
+
+test("library reference content uses mobile-friendly directory and reference compositions",()=>{
+  const source=fs.readFileSync(root+"/pages/DesignSystemPage.tsx","utf8");
+  assert.match(source,/<DirectoryList\b/);
+  assert.match(source,/<ReferenceList\b/);
+  assert.doesNotMatch(source,/<DataTable\b/);
+});
