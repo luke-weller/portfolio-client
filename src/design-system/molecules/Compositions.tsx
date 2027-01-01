@@ -17,8 +17,4 @@ export type TableRow={key:string;cells:readonly ReactNode[]};
 export function DataTable({label,headers,rows,rowHeaders=false}:{label:string;headers:readonly string[];rows:readonly TableRow[];rowHeaders?:boolean}) {
   return <div className="ds-table-wrap" tabIndex={0} role="region" aria-label={label+" scroll area"}><table className="ds-table" aria-label={label}><thead><tr>{headers.map(header=><th key={header} scope="col">{header}</th>)}</tr></thead><tbody>{rows.map(row=><tr key={row.key}>{row.cells.map((cell,i)=>rowHeaders&&i===0?<th scope="row" key={i}>{cell}</th>:<td key={i}>{cell}</td>)}</tr>)}</tbody></table></div>;
 }
-/** One responsive presentation boundary; each consuming pattern retains its own semantics. */
-export function ResponsivePresentation({desktop,mobile}:{desktop:ReactNode;mobile:ReactNode}) {
-  return <><div className="ds-responsive-table">{desktop}</div><div className="ds-mobile-cards">{mobile}</div></>;
-}
 export function RelatedLink({label,title,href}:{label:string;title:string;href:string}) {return <Link href={href} variant="bare" showArrow={false} className="ds-related-link"><span><Text as="span" variant="meta">{label}</Text><Text as="span" className="ds-related-link__title">{title}</Text></span><span aria-hidden="true">→</span></Link>;}

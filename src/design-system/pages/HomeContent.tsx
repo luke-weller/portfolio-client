@@ -1,6 +1,6 @@
 import { visibleCaseStudies, studyCard } from "../../data/caseStudies";
 import { CardSection, Text, Link, ContentSection } from "../index";
-import { experienceDirectory, experienceCard } from "../../data/experienceData";
+import { experienceDirectory, experienceCard, earlierCareer } from "../../data/experienceData";
 
 function HomeContent() {
   const latestWork = [...visibleCaseStudies]
@@ -10,10 +10,9 @@ function HomeContent() {
   return (
     <>
       {latestWork.length > 0 && <CardSection id="work" title="Selected Work" layout="grid"
-        items={latestWork} action={{href:"/work",label:"See all selected work"}}/>}
+        items={latestWork} {...(visibleCaseStudies.length>latestWork.length?{action:{href:"/work",label:"See all selected work"}}:{})}/>}
 
-
-      <CardSection id="experience" title="Experience" items={experienceDirectory.map(experienceCard)} action={{href:"/experience",label:"See full experience"}}/>
+      <CardSection id="experience" title="Experience" items={experienceDirectory.filter(entry=>entry.slug!==earlierCareer.slug).map(experienceCard)} action={{href:"/experience",label:"See full experience"}}/>
 
       <ContentSection id="about" title="About">
         <Text>

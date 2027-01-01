@@ -88,19 +88,19 @@ test("style guide consumes the authoritative token registry",()=>{
   assert.match(source,/registry\.tokens\.filter/);
 });
 
-test("repeated card and article compositions stay in the shared organisms",()=>{
+test("one collection pattern and shared article compositions serve the actual pages",()=>{
   const pages=path.join(root,"pages");
-  for(const name of ["HomeContent.tsx","ExperiencePage.tsx"]){
-    const content=fs.readFileSync(path.join(pages,name),"utf8");
-    assert.match(content,/<CardSection\b/);
-    assert.doesNotMatch(content,/<CardList\b|<SectionFooterLink\b/);
-  }
+  const home=fs.readFileSync(path.join(pages,"HomeContent.tsx"),"utf8");
+  assert.match(home,/<CardSection\b/);
+  assert.doesNotMatch(home,/<CardList\b|<SectionFooterLink\b/);
   for(const name of ["ExperiencePage.tsx","WorkPage.tsx"]){
     const content=fs.readFileSync(path.join(pages,name),"utf8");
     assert.match(content,/<ArticleSection\b/);
     assert.doesNotMatch(content,/section\.paragraphs\.map/);
-    assert.match(content,/<ResponsiveArchive\b/);
+    assert.match(content,/<CardList\b/);
+    assert.doesNotMatch(content,/<ResponsiveArchive\b|<DataTable\b/);
   }
+  assert.equal(fs.existsSync(path.join(root,"organisms/ResponsiveArchive.tsx")),false);
   assert.doesNotMatch(fs.readFileSync(root+"/templates/PageTemplates.tsx","utf8"),/Luke Weller|function ResponsiveArchive/);
 });
 
@@ -117,20 +117,23 @@ test("editorial redesign retains the approved colour palette and uses shared com
     const digest=createHash("sha256").update(JSON.stringify(registry.tokens.filter(t=>t.group==="colour"))).digest("hex");
     assert.equal(digest,"93bbd0c6b7937d90e816cd446df5af55921316a6a45f8364384d0b60501c28e7","Colour changes require an intentional brand decision.");
     const profile=fs.readFileSync(root+"/organisms/ProfilePanel.tsx","utf8");
-    assert.match(profile,/<SectionNavigation\b/);
+    assert.doesNotMatch(profile,/<SectionNavigation\b|<PrimaryNavigation\b/);
+    const app=fs.readFileSync("src/App.tsx","utf8");
+    assert.equal((app.match(/<SiteLayout\b/g)||[]).length,1);
+    assert.equal((app.match(/<PrimaryNavigation\b/g)||[]).length,1);
     assert.doesNotMatch(profile,/isMobileNavPinned|navSentinelRef/);
     const template=fs.readFileSync(root+"/templates/PageTemplates.tsx","utf8");
     assert.equal((template.match(/<PageHeader\b/g)||[]).length,2);
   });
 });
 
-test("responsive presentation and colour swatches have one shared rendering owner",()=>{
+test("comparison semantics and colour swatches have one shared rendering owner",()=>{
   const read=file=>fs.readFileSync(path.join(root,file),"utf8");
-  for(const file of ["organisms/ResponsiveArchive.tsx","molecules/ResponsiveComparison.tsx"]){
-    const source=read(file);
-    assert.match(source,/<ResponsivePresentation\b/);
-    assert.doesNotMatch(source,/ds-responsive-table|ds-mobile-cards/);
-  }
+  const comparison=read("molecules/ResponsiveComparison.tsx");
+  assert.match(comparison,/<DataTable\b/);
+  assert.match(comparison,/<ReferenceList\b/);
+  assert.match(comparison,/ds-responsive-table/);
+  assert.match(comparison,/ds-mobile-cards/);
   const library=read("pages/DesignSystemPage.tsx");
   assert.equal((library.match(/<ColourSwatches\b/g)||[]).length,2);
   assert.doesNotMatch(library,/ds-swatch-grid|ds-swatch-colour/);

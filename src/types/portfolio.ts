@@ -7,11 +7,6 @@ export type ExternalLink = {
 
 export type SocialPlatform = "linkedin" | "github";
 
-export type NavSection = {
-  id: string;
-  label: string;
-};
-
 export type SocialLink = ExternalLink & {
   platform: SocialPlatform;
   name: string;

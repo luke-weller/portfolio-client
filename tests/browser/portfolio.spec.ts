@@ -22,8 +22,8 @@ test("home → role → archive, with a recoverable unknown role",async({page})=
   await expect(page).toHaveURL(new RegExp(detail+"$"));
   await expect(page.getByRole("heading",{name:"Full Stack Engineer",exact:true})).toBeVisible();
   await expect(page.getByRole("link",{name:/Visit Levrx/})).toBeVisible();
-  await page.getByRole("link",{name:"All experience",exact:true}).click();
-  await expect(page.getByRole("heading",{name:"Experience Archive"})).toBeVisible();
+  await page.getByRole("link",{name:"Experience",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Experience",exact:true})).toBeVisible();
   await expect(page.getByRole("heading",{name:"Education",exact:true})).toBeVisible();
   await page.goto("/experience/unknown-role");
   await expect(page.getByRole("heading",{name:"Experience not found"})).toBeVisible();
@@ -32,19 +32,21 @@ test("home → role → archive, with a recoverable unknown role",async({page})=
 test("four featured roles and one earlier-career page preserve the full history",async({page})=>{
   await page.goto("/");
   const cards=page.locator("#experience .portfolio-card");
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(4);
   await expect(cards.locator(".portfolio-card__tags")).toHaveCount(0);
-  await expect(cards.getByRole("link",{name:"Earlier Career",exact:true})).toHaveCount(1);
-  await cards.getByRole("link",{name:"Earlier Career",exact:true}).click();
+  await expect(cards.getByRole("link",{name:"Earlier Career",exact:true})).toHaveCount(0);
+  await page.getByRole("link",{name:"See full experience",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Experience",exact:true})).toBeVisible();
+  await page.locator("main > .card-list").getByRole("link",{name:"Earlier Career",exact:true}).click();
   await expect(page).toHaveURL(new RegExp(earlier+"$"));
   await expect(page.getByRole("heading",{name:"Earlier Career",exact:true})).toBeVisible();
   await expect(page.locator("#roles dt")).toHaveCount(13);
   await expect(page.locator("#roles").getByRole("link")).toHaveCount(0);
   await noPageOverflow(page);
-  await page.getByRole("link",{name:"All experience",exact:true}).click();
+  await page.getByRole("link",{name:"Experience",exact:true}).click();
   await expect(page).toHaveURL(/\/experience$/);
-  await expect(page.getByRole("heading",{name:"Experience Archive",exact:true})).toBeVisible();
-  const archiveLinks=page.locator("tbody a[href^='/experience/']");
+  await expect(page.getByRole("heading",{name:"Experience",exact:true})).toBeVisible();
+  const archiveLinks=page.locator("main > .card-list a[href^='/experience/']");
   await expect(archiveLinks).toHaveCount(5);
   const hrefs=await archiveLinks.evaluateAll(els=>els.map(el=>el.getAttribute("href")!));
   expect(hrefs).toHaveLength(5);
@@ -53,7 +55,7 @@ test("four featured roles and one earlier-career page preserve the full history"
   for(const href of hrefs){
     await page.goto(href);
     await expect(page.getByRole("heading",{level:1})).not.toHaveText("Experience not found");
-    await expect(page.getByRole("heading",{name:"Overview",exact:true})).toBeVisible();
+    await expect(page.locator(".ds-page-header .ds-text--lead")).toBeVisible();
     if(href!==earlier)await expect(page.locator("#experience-section-0")).toBeVisible();
     await noPageOverflow(page);
   }
@@ -111,22 +113,35 @@ test("reflow across all page types and at 200% text size",async({page})=>{
   }
 });
 
-test("visible navigation and keyboard focus follow the reading order",async({page})=>{
+test("whole visitor journey uses visible navigation, keyboard and direct links",async({page})=>{
   await page.goto("/");
-  const nav=page.getByRole("navigation",{name:"Section navigation"});
-  const anchor=nav.getByRole("link",{name:"Experience",exact:true});
-  await anchor.focus();
+  const nav=page.getByRole("navigation",{name:"Portfolio navigation"});
+  await expect(nav.getByRole("link",{name:"Home"})).toHaveAttribute("aria-current","page");
+  const work=nav.getByRole("link",{name:"Work",exact:true});
+  await work.focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#experience$/);
-  await expect(page.locator("#experience")).toBeFocused();
-  await expect(anchor).toHaveAttribute("aria-current","location");
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("link",{name:"See full experience",exact:true})).toBeFocused();
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("link",{name:/Full Stack Engineer · Levrx/})).toBeFocused();
-  expect(await page.getByRole("navigation",{name:"Section navigation"}).evaluate(el=>getComputedStyle(el).position)).not.toBe("fixed");
-  await page.goBack();
+  await expect(page).toHaveURL(/\/work$/);
+  await expect(page.getByRole("heading",{name:"Selected Work",exact:true})).toBeVisible();
+  await expect(work).toHaveAttribute("aria-current","page");
+  await page.locator("main > .card-list").getByRole("link",{name:"Making complex order progress understandable"}).click();
+  await expect(page).toHaveURL(new RegExp(sample+"$"));
+  await expect(page.getByRole("heading",{name:"Making complex order progress understandable"})).toBeVisible();
+  await expect(work).toHaveAttribute("aria-current","location");
+  await expect(page.getByRole("link",{name:"LinkedIn",exact:true})).toHaveAttribute("href","https://www.linkedin.com/in/wellerluke/");
+  await nav.getByRole("link",{name:"Experience",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Experience",exact:true})).toBeVisible();
+  await nav.getByRole("link",{name:"About",exact:true}).click();
+  await expect(page).toHaveURL(/#about$/);
+  await expect(page.locator("#about")).toBeFocused();
+  await expect(nav.getByRole("link",{name:"About",exact:true})).toHaveAttribute("aria-current","location");
+  expect(await nav.evaluate(el=>getComputedStyle(el).position)).not.toBe("fixed");
+  for(const fragment of ["work","experience"]){
+    await page.goto("/#"+fragment);
+    await expect(page.locator("#"+fragment)).toBeFocused();
+  }
+  await nav.getByRole("link",{name:"Home",exact:true}).click();
   await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
 });
 
 test("editorial composition adapts through phone, tablet and wide desktop",async({page},info)=>{
@@ -136,8 +151,8 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     await page.setViewportSize({width,height:900});
     await page.goto("/");
     await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
-    const nav=page.getByRole("navigation",{name:"Section navigation"});
-    await expect(nav.getByRole("link",{name:"Selected Work"})).toBeVisible();
+    const nav=page.getByRole("navigation",{name:"Portfolio navigation"});
+    await expect(nav.getByRole("link",{name:"Work",exact:true})).toBeVisible();
     await expect(nav.getByRole("link",{name:"Experience"})).toBeVisible();
     await expect(nav.getByRole("link",{name:"About"})).toBeVisible();
     const sizes=await nav.getByRole("link").evaluateAll(els=>els.map(el=>el.getBoundingClientRect().height));
@@ -147,6 +162,7 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     const sectionBounds=await page.locator(".portfolio-main > section").evaluateAll(items=>items.map(el=>({space:getComputedStyle(el).paddingTop,border:getComputedStyle(el).borderTopStyle})));
     expect(sectionBounds.slice(1).every(x=>x.border==="solid"&&parseFloat(x.space)>=24)).toBeTruthy();
     await expect(page.getByText(/Editorial preview:/)).toHaveCount(0);
+    await expect(page.locator("#work .portfolio-card__tags")).toHaveCount(0);
     await expect(page.getByRole("button",{name:"Download résumé"})).toHaveCount(0);
     const work=page.locator("#work .card-list");
     const columns=await work.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
@@ -159,12 +175,13 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     expect(await page.locator("#work-heading").evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(900);
     await noPageOverflow(page);
     await page.goto("/experience");
-    if(width>=900){await expect(page.locator(".ds-responsive-table")).toBeVisible();await expect(page.locator(".ds-mobile-cards")).toBeHidden();}
-    else {await expect(page.locator(".ds-responsive-table")).toBeHidden();await expect(page.locator(".ds-mobile-cards")).toBeVisible();}
+    await expect(page.locator("main > .card-list .portfolio-card")).toHaveCount(5);
+    await expect(page.locator("main table")).toHaveCount(0);
     await noPageOverflow(page);
     await page.goto(sample);
     await noPageOverflow(page);
     if(width<900)await expect(page.locator("table:visible")).toHaveCount(0);
+    else await expect(page.locator("table:visible")).toHaveCount(1);
   }
 });
 
@@ -193,6 +210,7 @@ test("production-shaped hostname hides fictional work but retains public style g
   await page.goto("http://portfolio-production.invalid/");
   await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
   await expect(page.getByText("Fictional example",{exact:true})).toHaveCount(0);
+  await expect(page.getByRole("navigation",{name:"Portfolio navigation"}).getByRole("link",{name:"Work",exact:true})).toHaveCount(0);
   await expect(page.getByRole("link",{name:"Design library",exact:true})).toBeVisible();
   await page.goto("http://portfolio-production.invalid/design-system");
   await expect(page.getByRole("heading",{name:"Design library",exact:true})).toBeVisible();

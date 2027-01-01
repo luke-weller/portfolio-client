@@ -30,3 +30,15 @@ Mobile review identified insufficient separation between major groups. The revis
 ## Simplification review
 
 The owner subsequently requested removal of the decorative name shimmer and original loading animation. No loading animation remains in the current application. Remove the name sweep, its dedicated wrapper and three effect-only colour tokens, and obsolete loading-animation credit; retain the remaining colour values, desktop pointer spotlight and reduced-motion support.
+
+
+## End-to-end visitor journey (January 1, 2027)
+
+The hiring audience needs to identify the candidate's product-engineering focus, find a few relevant work samples, understand the person's contribution and evidence, see career context, and contact them. [NN/g's portfolio study](https://www.nngroup.com/articles/ux-design-portfolios/) surveyed hiring professionals and recommends concentrating on a small number of relevant case studies, making them easy to scan and including the problem, contribution, process and verified results. [NN/g's minimalist heuristic](https://www.nngroup.com/articles/aesthetic-minimalist-design/) supports reducing low-value interface detail rather than hiding essential actions. [W3C's page structure tutorial](https://www.w3.org/WAI/tutorials/page-structure/) informs native landmarks and meaningful headings. These findings are design inputs, not evidence from actual hiring-manager testing of Luke's site.
+
+Decisions:
+- One ordinary visible portfolio navigation (Home, Work when there is published or review work, Experience and About) and one consistent footer. Direct routes and older homepage fragments remain usable; technical design-library chapters have local context navigation.
+- The home introduction has the candidate's name, role, concise existing statement and contact action. Make work the first substantial task; four recent role summaries link to the full career list, including the earlier-career page and education. The About section stays below work and experience, with existing contextual links.
+- Use the same card collection for work and experience archives, eliminating parallel desktop table and mobile card data/markup. Keep true comparison tables only when related values need comparison, with an alternative stacked presentation on narrow screens. Cards show title, concise teaser, and essential status/date; methods and technology context move into article pages.
+- Article headers provide context and the opening paragraph once. Put detailed contributions, diagrams, evidence and related work in the reading flow, with supporting tags and resources at the end. Preserve simulations, the factual distinction of fictional examples, all approved content and the palette.
+- Verify the end-to-end route from home to work, case study, experience, earlier career and contact in the existing Playwright projects, including keyboard navigation, direct routes, old fragments, reflow and accessibility. The first case-study tile remains visible on a 320px phone; no marketing surveys or invented human usability results are claimed.
