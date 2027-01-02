@@ -564,7 +564,6 @@ test("brighter primary text and tighter headings preserve the shared typography 
   const itemTracking=await page.locator(".portfolio-card__title").first().evaluate(el=>getComputedStyle(el).letterSpacing);
   expect(itemTracking==="normal"||parseFloat(itemTracking)===0).toBeTruthy();
   await page.addStyleTag({content:"*{letter-spacing:.12em!important}"});
-  const overridden=await title.evaluate(el=>{const css=getComputedStyle(el);return parseFloat(css.letterSpacing)/parseFloat(css.fontSize);});
-  expect(overridden).toBeCloseTo(.12,3);
+  await expect.poll(()=>title.evaluate(el=>{const css=getComputedStyle(el);return parseFloat(css.letterSpacing)/parseFloat(css.fontSize);})).toBeCloseTo(.12,3);
   await noPageOverflow(page);
 });
