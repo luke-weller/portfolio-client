@@ -215,6 +215,19 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     expect(sectionBounds.slice(1).every(x=>x.border==="2px"&&parseFloat(x.space)>=32)).toBeTruthy();
     const dividers=await page.evaluate(()=>({section:getComputedStyle(document.querySelector(".portfolio-main")!).borderTopColor,item:getComputedStyle(document.querySelector(".card-list > li + li")!).borderTopColor}));
     expect(dividers.section).not.toBe(dividers.item);
+    const navBoundary=await nav.evaluate(el=>{
+      const current=el.querySelector("a[aria-current=page]")!;
+      const navStyle=getComputedStyle(el);
+      const currentStyle=getComputedStyle(current);
+      return {width:navStyle.borderBottomWidth,colour:navStyle.borderBottomColor,
+        indicatorWidth:currentStyle.borderBottomWidth,indicatorColour:currentStyle.borderBottomColor,
+        bottom:el.getBoundingClientRect().bottom,indicatorBottom:current.getBoundingClientRect().bottom};
+    });
+    expect(navBoundary.width).toBe("2px");
+    expect(navBoundary.colour).toBe(dividers.section);
+    expect(navBoundary.indicatorWidth).toBe(navBoundary.width);
+    expect(navBoundary.indicatorColour).not.toBe(navBoundary.colour);
+    expect(Math.abs(navBoundary.bottom-navBoundary.indicatorBottom)).toBeLessThan(1);
     const boundaries=await page.locator(".ds-primary-nav, .portfolio-main, .portfolio-main > .ds-section + .ds-section, #work .card-list > li + li, .portfolio-footer").evaluateAll(items=>items.map(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right})));
     expect(boundaries.every(b=>width<=700?Math.abs(b.left)<1&&Math.abs(b.right-width)<1:b.left>0&&b.right<width)).toBeTruthy();
     const contentAlignment=await page.locator("#work .portfolio-card__heading").evaluateAll(items=>items.map(el=>el.getBoundingClientRect().left));

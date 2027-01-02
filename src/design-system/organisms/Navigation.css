@@ -4,9 +4,10 @@
 @media (max-width: 700px) {
   .ds-nav { gap:var(--space-2) var(--space-4); }
 }
-.ds-primary-nav {border-bottom:1px solid var(--surface-border);min-width:0;}
+.ds-primary-nav {border-bottom:var(--section-divider-width) solid var(--section-border);min-width:0;}
 .ds-primary-nav ul,.ds-nav ol {display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3);margin:0;padding:0;list-style:none;}
-.ds-primary-nav a {display:inline-flex;align-items:center;min-height:var(--target-size);min-width:var(--target-size);padding:var(--space-2) var(--space-3);border-bottom:2px solid transparent;max-width:100%;overflow-wrap:anywhere;color:var(--text-secondary);}
+.ds-primary-nav ul {margin-bottom:calc(-1 * var(--section-divider-width));}
+.ds-primary-nav a {display:inline-flex;align-items:center;min-height:var(--target-size);min-width:var(--target-size);padding:var(--space-2) var(--space-3);border-bottom:var(--section-divider-width) solid transparent;max-width:100%;overflow-wrap:anywhere;color:var(--text-secondary);}
 .ds-primary-nav a[aria-current] {color:var(--accent);border-bottom-color:var(--accent);}
 @media (hover:hover) and (pointer:fine) {.ds-primary-nav a:hover {color:var(--accent);}}
 .ds-nav li {display:flex;align-items:center;min-width:0;gap:var(--space-3);}
