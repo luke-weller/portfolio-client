@@ -9,3 +9,6 @@
   font-size:var(--type-emphasis);
   font-weight:600;
 }
+.profile-intro > .ds-actions {
+  margin-block-start:var(--space-1);
+}

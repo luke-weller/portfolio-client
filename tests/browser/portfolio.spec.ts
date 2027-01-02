@@ -18,6 +18,27 @@ const noPageOverflow=async(page:Page)=>{
   }).toBeLessThanOrEqual(1);
 };
 
+test("hero contact action has balanced vertical spacing",async({page})=>{
+  await page.goto("/");
+  const hero=page.locator(".profile-intro");
+  const action=hero.getByRole("link",{name:"Connect on LinkedIn",exact:true});
+  await expect(action).toBeVisible();
+  await expect(action).toHaveAttribute("href","https://www.linkedin.com/in/wellerluke/");
+  await expect(action).toHaveAttribute("target","_blank");
+  await expect(action).toHaveClass("app-link");
+  await expect(action).toHaveCSS("min-height","44px");
+  await expect(action.locator(".ds-link-arrow")).toHaveAttribute("aria-hidden","true");
+  const spacing=await hero.evaluate(el=>{
+    const role=el.querySelector(".profile-intro__role")!.getBoundingClientRect();
+    const summary=el.querySelector(".profile-intro__role + .ds-text")!.getBoundingClientRect();
+    const actions=el.querySelector(".ds-actions")!.getBoundingClientRect();
+    return {textGap:summary.top-role.bottom,actionGap:actions.top-summary.bottom};
+  });
+  expect(spacing.textGap).toBeGreaterThan(0);
+  expect(spacing.actionGap).toBeCloseTo(spacing.textGap*1.5);
+  await noPageOverflow(page);
+});
+
 test("home → role → archive, with a recoverable unknown role",async({page})=>{
   await page.goto("/");
   await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
