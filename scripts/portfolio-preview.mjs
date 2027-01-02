@@ -4,6 +4,8 @@ import { pathToFileURL } from 'node:url';
 
 const hostPattern = /^[0-9a-f]{8}\.portfolio-client-6vk\.pages\.dev$/;
 const accessHost='lukeweller.cloudflareaccess.com';
+const productionOrigin='https://lukeweller.uk';
+const previewOnlySlugs=['example-order-status','example-booking-journey','example-ai-assisted-modernisation'];
 const expectedHeadings={ '/': 'Luke Weller', '/about': 'About me', '/experience': 'Experience', '/experience/earlier-career': 'Earlier Career', '/experience/relocation': 'Moving from England to America', '/work': 'My projects', '/experience/levrx-full-stack-engineer': 'Full Stack Engineer', '/design-system': 'Design library', '/design-system/molecules': 'Molecules' };
 export function previewOrigin(value) {
   const url = new URL(value);
@@ -30,15 +32,75 @@ export function cloudflarePreview(checks, sha) {
   return [...found][0];
 }
 
-export function verifyRoute(route, html) {
+export function verifyRoute(route, html, expected = expectedHeadings[route]) {
   const headings = [...html.matchAll(/<h[12](?:\s[^>]*)?>([\s\S]*?)<\/h[12]>/gi)]
     .map(match => match[1].replace(/<[^>]+>/g, '').trim());
-  const expected = expectedHeadings[route];
   if (!expected || !headings.includes(expected)) {
     throw new Error('Missing rendered heading on ' + route + ': ' + expected);
   }
   if (route === '/' && !/href=["']\/experience["']/i.test(html)) {
     throw new Error('Home is missing the Experience archive link');
+  }
+}
+
+function assetPath(value) {
+  if (typeof value !== 'string' ||
+      !/^\/?static\/(js|css)\/[\w.-]+\.[a-f0-9]{8,}(?:\.chunk)?\.\1$/.test(value)) {
+    throw Error('Expected a relative, content-hashed JS or CSS asset');
+  }
+  return '/' + value.replace(/^\//, '');
+}
+
+export function deploymentAssets(manifest) {
+  if (!manifest || !manifest.files || typeof manifest.files !== 'object' ||
+      Array.isArray(manifest.files) || !Array.isArray(manifest.entrypoints) ||
+      Object.values(manifest.files).some(value => typeof value !== 'string')) {
+    throw Error('Invalid production asset manifest');
+  }
+  const files = [...new Set(Object.values(manifest.files)
+    .filter(path => /\.(js|css)(?:$|[?#])/.test(path)).map(assetPath))].sort();
+  const entrypoints = [...new Set(manifest.entrypoints.map(assetPath))].sort();
+  if (!entrypoints.some(path => path.endsWith('.js')) ||
+      !entrypoints.some(path => path.endsWith('.css')) ||
+      entrypoints.some(path => !files.includes(path))) {
+    throw Error('Production manifest must identify JS and CSS entrypoints');
+  }
+  return {files, entrypoints};
+}
+
+export async function readPublicManifest(origin, fetcher=fetch) {
+  const canonical = origin === productionOrigin ? productionOrigin : previewOrigin(origin);
+  const url = canonical + '/asset-manifest.json';
+  const response = await fetcher(url,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(15_000)});
+  if (response.status !== 200 || response.url !== url || response.redirected ||
+      !/^application\/json(?:\s*;|$)/i.test(response.headers.get('content-type')??'')) {
+    await response.body?.cancel();
+    throw Error('Cannot verify an ungated public manifest at ' + canonical + ' (HTTP ' + response.status + '); redirects and non-JSON responses are not accepted.');
+  }
+  return deploymentAssets(await response.json());
+}
+
+export async function waitForProductionAssets(immutable, fetcher=fetch, pause=delay) {
+  const expected=await readPublicManifest(previewOrigin(immutable),fetcher);
+  for(let attempt=0;attempt<4;attempt++) {
+    const observed=await readPublicManifest(productionOrigin,fetcher);
+    if(JSON.stringify(expected)===JSON.stringify(observed))return expected;
+    if(attempt<3)await pause(8_000);
+  }
+  throw Error('Live production assets do not match the exact Cloudflare deployment.');
+}
+
+export function verifyProductionContent(html) {
+  if(/href=["'](?:https:\/\/lukeweller\.uk)?\/work\/example-[^"']*["']/i.test(html) ||
+      />\s*Fictional example\s*</i.test(html)) {
+    throw Error('An illustrative project is exposed on the production site');
+  }
+}
+
+export function verifyLoadedEntrypoints(manifest, linked, loaded) {
+  if(manifest.entrypoints.some(path => !linked.includes(path) || !loaded.includes(path)) ||
+      linked.some(path => !manifest.files.includes(path))) {
+    throw Error('Rendered production page did not load the expected deployment JS and CSS');
   }
 }
 
@@ -92,7 +154,17 @@ async function checkRenderedPreview() {
     if(!ok)throw Error('Preview authentication failed. Check the scoped Access service credential and policy.');
   }else if(requireAuth)throw Error('Preview must require Access authentication; refusing to accept a public deployment.');
   else if(!probe.ok)throw Error('Preview returned HTTP '+probe.status+'; refusing cross-origin redirects.');
-  // Keep preview credentials out of URLs, storage and unrelated requests.
+  await checkRenderedRoutes(origin,accessHeaders);
+}
+
+async function checkRenderedProduction() {
+  const immutable=previewOrigin(process.env.PREVIEW_URL??'');
+  const assets=await waitForProductionAssets(immutable);
+  await checkRenderedRoutes(productionOrigin,{},assets,immutable);
+}
+
+async function checkRenderedRoutes(origin,accessHeaders,productionAssets,immutable) {
+  // Keep preview credentials restricted to their exact origin.
   const {chromium}=await import('playwright-core');
   const browser=await chromium.launch();
   try {
@@ -103,12 +175,27 @@ async function checkRenderedPreview() {
       await route.continue({headers:{...request.headers(),...accessHeaders}});
     });
     const page=await context.newPage();
-    async function read(route) {
-      const response=await page.goto(origin+route,{waitUntil:'domcontentloaded',timeout:30_000});
-      if(!response?.ok()||new URL(page.url()).origin!==origin)throw Error('Preview did not render '+route);
-      await page.getByRole('heading',{level:1,name:expectedHeadings[route],exact:true}).waitFor({state:'visible',timeout:10_000});
+    const loaded=new Set();
+    if(productionAssets)page.on('response',response=>{
+      const url=new URL(response.url());
+      if(url.origin===origin&&response.status()===200)loaded.add(url.pathname);
+    });
+    async function read(route,expected=expectedHeadings[route]) {
+      loaded.clear();
+      const response=await page.goto(origin+route,{waitUntil:productionAssets?'load':'domcontentloaded',timeout:30_000});
+      if(!response?.ok()||new URL(page.url()).origin!==origin||
+          (productionAssets&&page.url()!==origin+route))throw Error('Deployment did not render '+route);
+      await page.getByRole('heading',{level:1,name:expected,exact:true}).waitFor({state:'visible',timeout:10_000});
       const html=await page.content();
-      verifyRoute(route,html);
+      if(expectedHeadings[route]||expected==='Case study not found')verifyRoute(route,html,expected);
+      if(productionAssets) {
+        verifyProductionContent(html);
+        const linked=await page.locator('script[src],link[rel="stylesheet"][href]').evaluateAll(elements=>
+          elements.map(element=>new URL(element.getAttribute('src')??element.getAttribute('href'),document.baseURI))
+            .filter(url=>url.origin===location.origin)
+            .map(url=>url.pathname+url.search+url.hash));
+        verifyLoadedEntrypoints(productionAssets,linked,[...loaded]);
+      }
       console.log('Rendered '+route);
       return html;
     }
@@ -120,8 +207,22 @@ async function checkRenderedPreview() {
     await read('/experience/relocation');
     await read('/design-system');
     await read('/design-system/molecules');
-    if(/href=["']#work["']/i.test(home)||/href=["']\/work["']/i.test(home))await read('/work');
-    if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,'Verified preview: '+origin+'\n\nCommit: '+process.env.HEAD_SHA+'\n');
+    if(productionAssets) {
+      await read('/work');
+      const firstProject=page.locator('main a[href^="/work/"]').first();
+      if(await firstProject.count()) {
+        const route=await firstProject.getAttribute('href');
+        const title=(await firstProject.textContent())?.trim();
+        if(!/^\/work\/[a-z0-9-]+$/.test(route??'')||!title)throw Error('Unexpected production project link');
+        await read(route,title);
+      }
+      for(const slug of previewOnlySlugs)await read('/work/'+slug,'Case study not found');
+      if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+        'Verified production: '+origin+'\n\nExact Cloudflare deployment: '+immutable+'\n\nCommit: '+process.env.HEAD_SHA+'\n\nMatching deployment assets, rendered routes and preview-only route exclusion verified.\n');
+    }else{
+      if(/href=["']#work["']/i.test(home)||/href=["']\/work["']/i.test(home))await read('/work');
+      if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,'Verified preview: '+origin+'\n\nCommit: '+process.env.HEAD_SHA+'\n');
+    }
   }finally {await browser.close();}
 }
 
@@ -129,7 +230,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     if (process.argv[2] === 'resolve') await resolvePreview();
     else if (process.argv[2] === 'render') await checkRenderedPreview();
-    else throw new Error('Expected resolve or render');
+    else if (process.argv[2] === 'render-production') await checkRenderedProduction();
+    else throw new Error('Expected resolve, render or render-production');
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
