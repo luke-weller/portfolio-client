@@ -26,7 +26,7 @@ const moleculeInventory=[
 const organismInventory=[
   {key:"collection",label:"CardList / CardSection",description:"Projects, experience and education collections."},
   {key:"article",label:"ArticleSection",description:"Shared experience and case-study narratives."},
-  {key:"profile",label:"ProfilePanel",description:"Compact homepage introduction."},
+  {key:"profile",label:"ProfilePanel",description:"Compact homepage introduction and a stand-alone external text link."},
   {key:"nav",label:"PrimaryNavigation / Breadcrumbs / RelatedNavigation",description:"Site, library and contextual article navigation."},
   {key:"footer",label:"PortfolioFooter",description:"Shared social links, library access and credits."},
   {key:"walkthrough",label:"StepSimulation",description:"Interactive case-study walkthrough and disabled boundary states."},
@@ -50,14 +50,14 @@ function TokenList({groups,label}:{groups:readonly string[];label:string}) {
 }
 function ActionStateExample() {
   const [sampleAction,setSampleAction]=useState("Ready");
-  return <Panel><Heading level={3} variant="item">Actions and navigation states</Heading><Text>Use a Button for an action, a Link for navigation. One primary action per group is a useful default; disable an action only when it cannot be performed.</Text>
-      <Actions><Button variant="primary" onClick={()=>setSampleAction("Primary action selected")}>Primary action</Button><Button onClick={()=>setSampleAction("Ready")}>Secondary action</Button><Button disabled>Unavailable</Button><Button variant="primary" disabled>Disabled primary</Button><Link href="/" variant="secondary">Internal link</Link><Link href="https://github.com/luke-weller">External link</Link></Actions>
+  return <Panel><Heading level={3} variant="item">Actions and navigation states</Heading><Text>Use a Button for an action and a text Link for navigation, including the homepage contact link. The outlined link is reserved for the keyboard skip link. One primary action per group is a useful default; disable an action only when it cannot be performed.</Text>
+      <Actions><Button variant="primary" onClick={()=>setSampleAction("Primary action selected")}>Primary action</Button><Button onClick={()=>setSampleAction("Ready")}>Secondary action</Button><Button disabled>Unavailable</Button><Button variant="primary" disabled>Disabled primary</Button><Link href="/">Internal link</Link><Link href="https://github.com/luke-weller">External link</Link></Actions>
       <Text role="status" variant="meta">Sample interaction: {sampleAction}</Text><Text>Hover or focus a control, press Tab to see its focus indicator, or select an available button to change the example state.</Text>
     </Panel>;
 }
 function CompositionStateExample() {
   const [selection,setSelection]=useState<typeof choices[number]>("All");
-  return <Panel><Text>Combine atoms for one purpose. Use the same record for experience and projects; use text labels for meaningful status.</Text><MetadataList label="Example skills" values={["Design","Engineering","Research"]}/><Actions><Link href="/experience">View experience</Link><Link href="/work" variant="secondary">View projects</Link></Actions><FilterGroup label="Example filters" values={choices} value={selection} onChange={setSelection}/><Text role="status" variant="meta">Selected filter: {selection}</Text></Panel>;
+  return <Panel><Text>Combine atoms for one purpose. Use the same record for experience and projects; use text labels for meaningful status.</Text><MetadataList label="Example skills" values={["Design","Engineering","Research"]}/><Actions><Link href="/experience">View experience</Link><Link href="/work">View projects</Link></Actions><FilterGroup label="Example filters" values={choices} value={selection} onChange={setSelection}/><Text role="status" variant="meta">Selected filter: {selection}</Text></Panel>;
 }
 export function DesignSystemPage({section=""}:{section?:string}) {
   const [hash,setHash]=useState(()=>window.location.hash.slice(1));

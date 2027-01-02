@@ -7,7 +7,7 @@ export default function HomePage() {
     name={profileData.name}
     title={profileData.title}
     summary={profileData.summary}
-    actions={<Actions><Link href={profileData.contact.href} variant="secondary">{profileData.contact.label}</Link></Actions>}
+    actions={<Actions><Link href={profileData.contact.href}>{profileData.contact.label}</Link></Actions>}
   />}>
     <HomeContent/>
   </HomeTemplate>;
