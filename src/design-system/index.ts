@@ -1,4 +1,3 @@
-// Route-level consumers use this explicit public surface; lower layers import directly.
 export {default as Link} from "./atoms/Link";
 export {Heading, Text, Button} from "./atoms/Primitives";
 export {BrandIcon} from "./atoms/BrandIcon";

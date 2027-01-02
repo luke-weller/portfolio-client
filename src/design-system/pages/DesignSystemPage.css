@@ -1,0 +1,9 @@
+.ds-spacing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr)); gap:var(--space-4); align-items:start; }
+.ds-spacing-grid > div {display:grid;gap:var(--space-1);border-top:1px solid var(--surface-border);padding-top:var(--space-3);min-width:0;}
+.ds-spacing-label {font-weight:600;color:var(--text-primary);}
+.ds-space-example { display:block; height:var(--space-3); max-width:100%; background:var(--accent); border-radius:var(--space-1); }
+.ds-token-name { font-family:var(--font-mono); overflow-wrap:anywhere; }
+.ds-spacing-grid {min-width:0;max-width:100%;}
+.ds-archive.ds-library-overview, .ds-archive.ds-library-chapter { max-width:var(--content-width); padding-inline:clamp(var(--space-4),4vw,var(--space-8)); }
+.ds-library-overview > .ds-text, .ds-library-chapter > .app-link { margin-top:var(--space-6); }
+.ds-section:has(> .portfolio-card) {container:records / inline-size;}

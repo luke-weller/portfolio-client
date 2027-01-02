@@ -92,8 +92,7 @@ async function checkRenderedPreview() {
     if(!ok)throw Error('Preview authentication failed. Check the scoped Access service credential and policy.');
   }else if(requireAuth)throw Error('Preview must require Access authentication; refusing to accept a public deployment.');
   else if(!probe.ok)throw Error('Preview returned HTTP '+probe.status+'; refusing cross-origin redirects.');
-  // Browser binaries are release-matched in the official CI image. No token is
-  // put in a URL, browser storage, logs or arbitrary outbound requests.
+  // Keep preview credentials out of URLs, storage and unrelated requests.
   const {chromium}=await import('playwright-core');
   const browser=await chromium.launch();
   try {

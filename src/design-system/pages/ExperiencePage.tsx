@@ -28,7 +28,7 @@ function EarlierCareerPage() {
 export function ExperienceDetail({slug}:{slug:string}) {
   const canonical=canonicalExperienceSlug(slug);
   useEffect(()=>{
-    // Existing bookmarked URLs resolve to the consolidated career archive.
+    // Preserve existing bookmarks.
     if(canonical!==slug)window.history.replaceState(null,"",`/experience/${canonical}`);
   },[slug,canonical]);
   if(canonical===earlierCareer.slug)return <EarlierCareerPage/>;

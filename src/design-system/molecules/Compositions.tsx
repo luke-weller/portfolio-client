@@ -1,9 +1,9 @@
+import "./Compositions.css";
 import type {ReactNode} from "react";
 import type {ParagraphContent} from "../../types/portfolio";
 import {Button, Heading, Text} from "../atoms/Primitives";
-import Link from "../atoms/Link";
+import Link, {LinkArrow} from "../atoms/Link";
 
-/** A readable, noninteractive metadata list that keeps native list semantics. */
 export function MetadataList({values, label}: {
   values: readonly string[];
   label: string;
@@ -72,12 +72,11 @@ export function RelatedLink({label, title, href}: {label:string; title:string; h
         <Text as="span" variant="meta">{label}</Text>
         <Text as="span" className="ds-related-link__title">{title}</Text>
       </span>
-      <span aria-hidden="true">→</span>
+      <LinkArrow href={href}/>
     </Link>
   );
 }
 
-/** Use the same actual Text and Link atoms for every structured paragraph. */
 export function LinkedParagraph({content, variant="body", className}: {
   content: ParagraphContent;
   variant?: "body" | "meta";

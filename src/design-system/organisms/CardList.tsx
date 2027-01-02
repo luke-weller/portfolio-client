@@ -1,3 +1,4 @@
+import "./CardList.css";
 import type {PortfolioCard} from "../../types/portfolio";
 import Card from "../molecules/PortfolioCard";
 

@@ -28,8 +28,7 @@ export type PreviewCaseStudy = Omit<CaseStudy, "status" | "deliveredDate" | "las
 };
 type VisibleCaseStudy = CaseStudy | PreviewCaseStudy;
 
-// Even if this branch is accidentally deployed to the production domain,
-// the fictional entries remain outside the approved public content list.
+// Never expose fictional examples on production.
 const isEditorialPreview = (hostname: string) =>
   hostname === "localhost" || hostname === "127.0.0.1" ||
   hostname === "develop.lukeweller.uk" || hostname === "develop.portfolio-client-6vk.pages.dev" ||

@@ -1,7 +1,6 @@
 import type { PreviewCaseStudy } from "./caseStudies";
 
-// Fictional editorial fixtures only. These do not describe Luke's employment,
-// a real client, a shipped product, or measured results.
+// Fictional fixtures, not verified work or results.
 export const previewCaseStudies: readonly PreviewCaseStudy[] = [
   {
     slug: "example-order-status",

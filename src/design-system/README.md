@@ -4,7 +4,7 @@ One implementation, one theme. The library demonstrates components used by the p
 
 ## Structure
 - **Foundations:** eleven semantic colour roles (one new alias, no new palette colour), five type sizes, system font, 4px spacing base, responsive content and archive widths, focus and motion. Preserve navy and blue, use two text levels, and reserve accent for navigation and interaction. Add status colours only when an actual feature needs them.
-- **Atoms:** heading, text, link, button and brand icon. Use native semantic controls, sufficient contrast and visible keyboard focus.
+- **Atoms:** heading, text, link (with a shared decorative direction indicator), button and brand icon. Use native semantic controls, sufficient contrast and visible keyboard focus.
 - **Molecules:** portfolio record, plain metadata list, actions, panels, figures, sections, filter group, related links, reference lists, responsive comparison and library directory/swatches/disclosure.
 - **Organisms:** record collection and section, article, profile, navigation, footer and interactive step walkthrough.
 - **Templates:** site shell, home, archive and detail. Work, experience and education share a single responsive record layout.
@@ -37,3 +37,5 @@ Foundations use the same visible components for practical demonstrations: propor
 The primary text is #e2e8f0 against the existing #0b1220 canvas. Large title and section headings share the -0.015em tracking token; body text, metadata and item headings keep natural tracking. The existing five size roles, system font, softer supporting text and accent remain unchanged.
 
 The shared detail template deliberately differs from list browsing: the article opens with more whitespace, a title, metadata and lead, then uses the section rhythm rather than repeated dividers. The 65ch reading track centres prose; figures, comparisons, reference collections and related navigation can occupy the existing 760px content width using the same grid. At narrow widths both tracks become one, preserving semantic order and reflow.
+
+Component styles live beside their atoms, molecules, organisms, templates and library page. Foundations contain tokens and global document defaults only. The same LinkArrow handles the visual direction for links, records, directory entries and related navigation; context-specific sizing and positioning remain with the owning component. The library demonstrations own their interaction state, and the shared walkthrough adapts its heading levels to the surrounding document.

@@ -1,3 +1,4 @@
+import "./Navigation.css";
 import {useEffect,type ReactNode} from "react";
 import Link from "../atoms/Link";
 
@@ -13,11 +14,10 @@ export function RelatedNavigation({children}:{children:ReactNode}) {
   return <nav className="ds-related-nav" aria-label="Related experience">{children}</nav>;
 }
 
-/** One visible, ordinary link-based navigation across visitor pages. */
 export function PrimaryNavigation({links,currentPath}:{links:readonly NavLink[];currentPath:string}) {
   useEffect(()=>{
     const update=()=>{
-      // Focus the destination heading, not the entire article or section.
+      // Avoid focusing a container with a large focus outline.
       if(!window.location.hash)return;
       const id=window.location.hash.slice(1);
       const target=document.getElementById(id);

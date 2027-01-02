@@ -1,3 +1,4 @@
+import "./Primitives.css";
 import type { ButtonHTMLAttributes, HTMLAttributes } from "react";
 type HeadingLevel = 1 | 2 | 3 | 4;
 export function Heading({level=2,variant="section",className="",children,...props}: HTMLAttributes<HTMLHeadingElement> & {level?:HeadingLevel; variant?:"title"|"section"|"item"}) {

@@ -3,7 +3,6 @@ import "./ProportionBars.css";
 
 type Bar={label:string;value:number;unit:string};
 
-/** A labelled, proportional diagram; the bars duplicate visible numeric text. */
 export function ProportionBars({items,caption}:{items:readonly Bar[];caption:string}) {
   const max=Math.max(...items.map(item=>item.value));
   return <figure className="ds-proportion-bars">

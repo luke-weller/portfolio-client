@@ -5,6 +5,7 @@ import path from "node:path";
 const root="src/design-system";
 const layers=["foundations","atoms","molecules","organisms","templates","pages"];
 const list=(dir)=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?list(path.join(dir,entry.name)):[path.join(dir,entry.name)]);
+const authoredCss=()=>list(root).filter(file=>file.endsWith(".css")&&!file.endsWith("/tokens.css")).map(file=>fs.readFileSync(file,"utf8")).join("\n");
 test("all active UI components are in one atomic hierarchy",()=>{
   for(const layer of layers) assert.ok(fs.statSync(path.join(root,layer)).isDirectory());
   for(const file of list("src").filter(f=>f.endsWith(".tsx"))) assert.ok(file.startsWith(root+"/")||["src/index.tsx","src/App.tsx"].includes(file),file);
@@ -153,7 +154,7 @@ test("comparison semantics and colour swatches have one shared rendering owner",
 
 test("no speculative standalone form components or gallery-only feedback variants",()=>{
   for(const file of ["atoms/FormControls.tsx","molecules/FormFields.tsx","organisms/FormStateExample.tsx"])assert.equal(fs.existsSync(path.join(root,file)),false);
-  const css=fs.readFileSync(path.join(root,"foundations/primitives.css"),"utf8");
+  const css=authoredCss();
   assert.doesNotMatch(css,/\.ds-(field|choice|control|form|notice)\b/);
 });
 
@@ -196,7 +197,41 @@ test("every authored CSS file is reachable through a source or stylesheet import
 });
 
 test("skills are rendered through actual metadata lists, not a pill component",()=>{
-  const css=fs.readFileSync(path.join(root,"foundations/primitives.css"),"utf8");
+  const css=authoredCss();
   assert.doesNotMatch(css,/\.ds-tag(?:\b|-)/);
   for(const page of ["ExperiencePage.tsx","WorkPage.tsx"])assert.match(fs.readFileSync(path.join(root,"pages",page),"utf8"),/<MetadataList\b/);
+});
+
+
+test("styles are co-located with their atomic owner and foundations remain global",()=>{
+  assert.equal(fs.existsSync(path.join(root,"foundations/primitives.css")),false);
+  const base=fs.readFileSync(path.join(root,"foundations/base.css"),"utf8");
+  assert.doesNotMatch(base,/\.(?:ds|app|portfolio|profile|card)-[a-z0-9-]+/);
+  const owned=[
+    ["atoms/Primitives","ds-button"],["atoms/Link","ds-link-arrow"],
+    ["molecules/Compositions","ds-section"],["molecules/PageHeader","ds-page-header"],
+    ["molecules/ReferenceList","ds-reference-list"],["molecules/ResponsiveComparison","ds-comparison"],
+    ["organisms/CardList","card-list"],["organisms/Navigation","ds-primary-nav"],
+    ["organisms/PortfolioFooter","portfolio-footer"],["templates/PageTemplates","ds-detail"],
+    ["pages/DesignSystemPage","ds-spacing-grid"]
+  ];
+  for(const [owner,selector] of owned){
+    const css=fs.readFileSync(path.join(root,owner+".css"),"utf8");
+    const tsx=fs.readFileSync(path.join(root,owner+".tsx"),"utf8");
+    assert.ok(css.includes("."+selector),owner+" owns "+selector);
+    assert.ok(tsx.includes('import "./'+owner.split("/").pop()+'.css"'),owner+" imports its styles");
+  }
+  assert.doesNotMatch(authoredCss(),/max-width:\s*65ch\b|\.portfolio-card__period\b|\.ds-table td p\b/);
+});
+
+test("navigation direction has a shared decorative atom and no unused link class variants",()=>{
+  const read=file=>fs.readFileSync(path.join(root,file),"utf8");
+  const link=read("atoms/Link.tsx");
+  assert.match(link,/export function LinkArrow/);
+  assert.match(link,/aria-hidden="true"/);
+  assert.doesNotMatch(link,/app-link--/);
+  for(const file of ["molecules/PortfolioCard.tsx","molecules/ReferenceList.tsx","molecules/Compositions.tsx"]){
+    assert.match(read(file),/<LinkArrow\b/,file);
+    assert.doesNotMatch(read(file),/>[→↗]<\/span>/,file);
+  }
 });

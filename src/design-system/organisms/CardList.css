@@ -1,0 +1,4 @@
+.card-list {list-style:none;padding:0;margin:0;display:grid;min-width:0;gap:0;container:records / inline-size;}
+.card-list > li {min-width:0;}
+.card-list > li:first-child .portfolio-card {padding-block-start:var(--space-2);}
+.card-list > li + li {border-top:1px solid var(--surface-border);}

@@ -1,4 +1,3 @@
-/* One title-led record; content, not record type, determines the optional fields. */
 .portfolio-card {
   position:relative;
   display:grid;
@@ -37,8 +36,7 @@
   gap:var(--space-1) var(--space-3);
   align-items:baseline;
 }
-.portfolio-card__period {color:var(--text-secondary);}
-.portfolio-card__description {max-width:65ch;}
+.portfolio-card__description {max-width:var(--reading-width);}
 @container records (min-width:50rem) {
   .portfolio-card {
     grid-template-columns:minmax(0,2fr) minmax(0,3fr);
@@ -48,11 +46,7 @@
   .portfolio-card__meta {grid-column:1;grid-row:2;display:grid;}
   .portfolio-card__description {grid-column:2;grid-row:1 / span 2;}
 }
-/* A list owns only the separators between records; never its outer edges. */
-.card-list > li:first-child .portfolio-card {padding-block-start:var(--space-2);}
-.card-list > li + li {border-top:1px solid var(--surface-border);}
-
-/* One actual title link with a full-record pointer target and one keyboard-only focus ring. */
+/* Stretch the real link without adding a second focus target. */
 .portfolio-card__link {color:inherit;font:inherit;}
 .portfolio-card__link::after {content:"";position:absolute;inset:0;border-radius:var(--radius-sm);}
 .portfolio-card__link:focus-visible {outline:none;color:var(--accent);}

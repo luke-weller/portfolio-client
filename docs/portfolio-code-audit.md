@@ -56,3 +56,7 @@ The standards chapter now opens each group with a reusable proportion diagram, a
 ## Colour and typography refinement
 
 Owner-approved primary text change to #e2e8f0 and subtle -0.015em tracking for title and section heading variants. The palette still has eleven semantic colour roles, the same background and accent, and five type sizes. Three illustrative SVGs use the updated text value; no fonts or colour roles were added. The heading tracking is an actual shared token (43 total foundation tokens). Existing contrast, reflow and user-spacing checks remain required.
+
+## Atomic ownership cleanup
+
+After the editorial layout update (44 foundation tokens), the mixed foundations/primitives stylesheet was split among the existing component owners and removed. Collection separators belong to CardList; footer and navigation styles belong to their organisms. Only tokens and site-level defaults remain in foundations. Reuse the shared reading measure, remove redundant classes and unused table rules, and keep link direction with the LinkArrow atom. Library samples own local interaction state; the nested simulation uses the same heading-level contract as other organisms. This is a scoped maintenance pass, not another visual redesign.
