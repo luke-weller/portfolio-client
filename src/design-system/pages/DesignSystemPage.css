@@ -4,5 +4,5 @@
 .ds-space-example { display:block; height:var(--space-3); max-width:100%; background:var(--accent); border-radius:var(--space-1); }
 .ds-token-name { font-family:var(--font-mono); overflow-wrap:anywhere; }
 .ds-spacing-grid {min-width:0;max-width:100%;}
-.ds-archive.ds-library-overview, .ds-archive.ds-library-chapter { max-width:var(--content-width); padding-inline:clamp(var(--space-4),4vw,var(--space-8)); }
+.ds-archive.ds-library-overview, .ds-archive.ds-library-chapter { max-width:calc(var(--content-width) + 2 * var(--page-gutter)); }
 .ds-library-overview > .ds-text, .ds-library-chapter > .app-link { margin-top:var(--space-6); }

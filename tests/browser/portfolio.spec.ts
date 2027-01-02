@@ -331,6 +331,21 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     }
     expect(await page.locator("#work-heading").evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(900);
     await noPageOverflow(page);
+    await page.goto("/design-system/colours");
+    await noPageOverflow(page);
+    const library=page.locator(".ds-library-chapter");
+    await expect(library).toBeVisible();
+    const libraryGeometry=await library.evaluate(el=>{
+      const pageGutter=parseFloat(getComputedStyle(document.querySelector(".portfolio-site__header")!).paddingLeft);
+      const libraryGutter=parseFloat(getComputedStyle(el).paddingLeft);
+      const heading=el.querySelector(".ds-page-header")!.getBoundingClientRect();
+      return {pageGutter,libraryGutter,left:heading.left,right:heading.right};
+    });
+    expect(libraryGeometry.libraryGutter).toBeCloseTo(libraryGeometry.pageGutter);
+    if(width<=700){
+      expect(Math.abs(libraryGeometry.left)).toBeLessThan(1);
+      expect(Math.abs(libraryGeometry.right-width)).toBeLessThan(1);
+    }
     await page.goto("/experience");
     await expect(page.locator("main > .card-list .portfolio-card")).toHaveCount(6);
     await expect(page.locator("main table")).toHaveCount(0);
