@@ -1,168 +1,36 @@
-import { useEffect, useState } from "react";
-import type {
-  AppRevealStage,
-  SpotlightVarName,
-  SpotlightVars,
-} from "./types/app";
-import "./App.css";
-import IntroLoader from "./components/introLoader/IntroLoader";
-import PortfolioLayout from "./components/portfolioLayout/PortfolioLayout";
-import WorkPage from "./components/workPage/WorkPage";
-import ExperiencePage from "./components/experiencePage/ExperiencePage";
+import HomePage from "./design-system/pages/HomePage";
+import {AboutPage} from "./design-system/pages/AboutPage";
+import {WorkArchive, CaseStudyDetail} from "./design-system/pages/WorkPage";
+import {ExperienceArchive, ExperienceDetail} from "./design-system/pages/ExperiencePage";
+import {DesignSystemPage} from "./design-system/pages/DesignSystemPage";
+import {DetailTemplate,Link,PrimaryNavigation,PortfolioFooter,SiteLayout,BrandIcon} from "./design-system";
+import {profileData} from "./data/profileData";
+import {visibleCaseStudies} from "./data/caseStudies";
 
-const REVEAL_SEQUENCE_DURATION_MS = 3600;
-const INTRO_SEEN_STORAGE_KEY = "portfolio-intro-seen";
-
-const getHasSeenIntro = () => {
-  try {
-    return globalThis.sessionStorage.getItem(INTRO_SEEN_STORAGE_KEY) === "1";
-  } catch {
-    return false;
-  }
-};
-
-const isReloadNavigation = () => {
-  const navigationEntries =
-    globalThis.performance.getEntriesByType("navigation");
-  const navigationEntry = navigationEntries[0] as
-    | PerformanceNavigationTiming
-    | undefined;
-  return navigationEntry?.type === "reload";
-};
-
-const markIntroSeen = () => {
-  try {
-    globalThis.sessionStorage.setItem(INTRO_SEEN_STORAGE_KEY, "1");
-  } catch {
-    // Ignore storage access failures and keep default behavior.
-  }
-};
+const navigationLinks=[
+  {href:"/",label:"Home"},
+  ...(visibleCaseStudies.length?[{href:"/work",label:"Projects"}]:[]),
+  {href:"/experience",label:"Experience"},
+  {href:"/about",label:"About"}
+];
+const socials=profileData.socials.map(social=>({...social,icon:<BrandIcon platform={social.platform}/>}));
 
 function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
-  const isExperienceArchiveRoute = currentPath === "/experience";
-  const isWorkRoute = currentPath === "/work" || currentPath.startsWith("/work/");
-  const isStandaloneRoute = isExperienceArchiveRoute || isWorkRoute;
-  const [shouldRunIntro] = useState(
-    () =>
-      !globalThis.matchMedia?.(
-        "(max-width: 1024px), (prefers-reduced-motion: reduce)",
-      )?.matches &&
-      (isReloadNavigation() || !getHasSeenIntro()),
-  );
-
-  const [revealStage, setRevealStage] = useState<AppRevealStage>(
-    shouldRunIntro ? "idle" : "done",
-  );
-
-  useEffect(() => {
-    const root = document.documentElement;
-    let rafId: number | null = null;
-    let cursorX = window.innerWidth / 2;
-    let cursorY = window.innerHeight / 2;
-
-    const setSpotlightVar = (name: SpotlightVarName, value: string) => {
-      root.style.setProperty(name, value);
-    };
-
-    const initialSpotlight: Partial<SpotlightVars> = {
-      "--cursor-x": `${cursorX}px`,
-      "--cursor-y": `${cursorY}px`,
-      "--spotlight-opacity": "0",
-    };
-    setSpotlightVar("--cursor-x", initialSpotlight["--cursor-x"] ?? "0px");
-    setSpotlightVar("--cursor-y", initialSpotlight["--cursor-y"] ?? "0px");
-    setSpotlightVar(
-      "--spotlight-opacity",
-      initialSpotlight["--spotlight-opacity"] ?? "0",
-    );
-
-    const updateSpotlightPosition = () => {
-      setSpotlightVar("--cursor-x", `${cursorX}px`);
-      setSpotlightVar("--cursor-y", `${cursorY}px`);
-      rafId = null;
-    };
-
-    const handleMouseMove = (event: MouseEvent) => {
-      cursorX = event.clientX;
-      cursorY = event.clientY;
-      setSpotlightVar("--spotlight-opacity", "1");
-
-      rafId ??= globalThis.requestAnimationFrame(updateSpotlightPosition);
-    };
-
-    const hideSpotlight = () => {
-      setSpotlightVar("--spotlight-opacity", "0");
-    };
-
-    globalThis.addEventListener("mousemove", handleMouseMove, {
-      passive: true,
-    });
-    globalThis.addEventListener("mouseleave", hideSpotlight);
-    globalThis.addEventListener("blur", hideSpotlight);
-
-    return () => {
-      globalThis.removeEventListener("mousemove", handleMouseMove);
-      globalThis.removeEventListener("mouseleave", hideSpotlight);
-      globalThis.removeEventListener("blur", hideSpotlight);
-
-      if (rafId !== null) {
-        globalThis.cancelAnimationFrame(rafId);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isStandaloneRoute) {
-      markIntroSeen();
-    }
-  }, [isStandaloneRoute]);
-
-  useEffect(() => {
-    if (isStandaloneRoute) {
-      return undefined;
-    }
-
-    if (revealStage !== "revealing") {
-      return undefined;
-    }
-
-    const doneTimeoutId = globalThis.setTimeout(() => {
-      setRevealStage("done");
-    }, REVEAL_SEQUENCE_DURATION_MS);
-
-    return () => {
-      globalThis.clearTimeout(doneTimeoutId);
-    };
-  }, [isStandaloneRoute, revealStage]);
-
-  const handleIntroComplete = () => {
-    markIntroSeen();
-
-    globalThis.requestAnimationFrame(() => {
-      setRevealStage("revealing");
-    });
-  };
-
-  if (isStandaloneRoute) {
-    return (
-      <div className="App-body">
-        {isWorkRoute ? (currentPath === "/work" ? <WorkPage /> : <WorkPage slug={currentPath.slice(6)} />) : <ExperiencePage />}
-      </div>
-    );
-  }
-
-  const isRevealAnimationEnabled = shouldRunIntro;
-  const isRevealActive = isRevealAnimationEnabled && revealStage !== "idle";
-
-  return (
-    <div
-      className={`App-body${isRevealAnimationEnabled ? " App-body--staged" : ""}${isRevealActive ? " App-body--reveal" : ""}`}
-    >
-      {shouldRunIntro && <IntroLoader onComplete={handleIntroComplete} />}
-      <PortfolioLayout />
-    </div>
-  );
+  let page;
+  if (currentPath === "/") page = <HomePage />;
+  else if (currentPath === "/about") page = <AboutPage />;
+  else if (currentPath === "/work") page = <WorkArchive />;
+  else if (currentPath.startsWith("/work/")) page = <CaseStudyDetail slug={currentPath.slice(6)} />;
+  else if (currentPath === "/experience") page = <ExperienceArchive />;
+  else if (currentPath.startsWith("/experience/")) page = <ExperienceDetail slug={currentPath.slice(12)} />;
+  else if (currentPath === "/design-system") page = <DesignSystemPage />;
+  else if (currentPath.startsWith("/design-system/")) page = <DesignSystemPage section={currentPath.slice(15)} />;
+  else page = <DetailTemplate title="Page not found"><Link href="/">Return home</Link></DetailTemplate>;
+  return <SiteLayout navigation={<PrimaryNavigation links={navigationLinks} currentPath={currentPath}/>}
+      footer={<PortfolioFooter socialLinks={socials} utilityLinks={<Link href="/design-system">Design library</Link>} credits={currentPath==="/"?profileData.credits:undefined}/>}>
+      {page}
+    </SiteLayout>;
 }
 
 export default App;

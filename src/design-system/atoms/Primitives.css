@@ -1,0 +1,25 @@
+.ds-heading { margin: 0; color: var(--text-primary); font-weight:600; }
+.ds-heading--title { font-size: var(--type-title); line-height: var(--line-tight); font-weight:700; }
+.ds-heading--section { font-size: var(--type-section); line-height: 1.25; font-weight:700; }
+.ds-heading--title,.ds-heading--section {letter-spacing:var(--heading-tracking);}
+.ds-heading--item { font-size: var(--type-base); line-height: 1.4; }
+.ds-text { color: var(--text-secondary); line-height: var(--line-copy); margin: 0; }
+.ds-text--meta { font-size: var(--type-sm); }
+.ds-text--lead { font-size: var(--type-emphasis); }
+.ds-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--target-size); min-width: var(--target-size); padding: var(--space-2) var(--space-4); background: transparent; color: var(--text-primary); border: 1px solid var(--control-border); border-radius: var(--radius-sm); font: inherit; font-size: var(--type-sm); font-weight: 600; text-decoration: none; cursor: pointer; white-space:normal; overflow-wrap:anywhere; max-width:100%; }
+.ds-button--primary { background: var(--accent); border-color: var(--accent); color: var(--bg-primary); }
+.ds-button[aria-pressed="true"] {color:var(--accent);}
+.ds-button--primary:focus-visible {background:var(--text-primary);color:var(--bg-primary);}
+@media (hover:hover) and (pointer:fine) {
+  .ds-button:hover:not(:disabled) {border-color:var(--accent);color:var(--accent);}
+  .ds-button--primary:hover:not(:disabled) {background:var(--text-primary);color:var(--bg-primary);}
+}
+.ds-button:disabled { color: var(--text-secondary); cursor: default; }
+.ds-button--primary:disabled { background:var(--surface-subtle); border-color:var(--control-border); color:var(--text-secondary); }
+.ds-button:active:not(:disabled) { background:var(--surface-hover); color:var(--accent); border-color:var(--accent); }
+.ds-button[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); }
+@media (forced-colors:active) {
+  .ds-button { border-color:ButtonText; }
+  .ds-button[aria-pressed="true"] { outline:2px solid Highlight; }
+}
+.ds-heading, .ds-text {overflow-wrap:anywhere;}

@@ -1,0 +1,44 @@
+import "./Navigation.css";
+import {useEffect,type ReactNode} from "react";
+import Link from "../atoms/Link";
+
+type NavLink={href:string;label:string};
+
+export function Breadcrumbs({links}:{links:readonly NavLink[]}) {
+  return <nav className="ds-nav" aria-label="Page navigation">
+    <ol>{links.map(link=><li key={link.href}><Link href={link.href} showArrow={false}>{link.label}</Link></li>)}</ol>
+  </nav>;
+}
+
+export function RelatedNavigation({children}:{children:ReactNode}) {
+  return <nav className="ds-related-nav" aria-label="Related experience">{children}</nav>;
+}
+
+export function PrimaryNavigation({links,currentPath}:{links:readonly NavLink[];currentPath:string}) {
+  useEffect(()=>{
+    const update=()=>{
+      // Avoid focusing a container with a large focus outline.
+      if(!window.location.hash)return;
+      const id=window.location.hash.slice(1);
+      const target=document.getElementById(id);
+      if(target){
+        const heading=document.getElementById(id+"-heading");
+        (heading??target).focus({preventScroll:true});
+        target.scrollIntoView({block:"start",behavior:"auto"});
+      }
+    };
+    update();
+    window.addEventListener("hashchange",update);
+    return ()=>window.removeEventListener("hashchange",update);
+  },[currentPath]);
+
+  return <nav className="ds-primary-nav" aria-label="Portfolio navigation">
+    <ul>{links.map(({href,label})=>{
+      const current=href==="/" ? currentPath==="/" : currentPath===href||currentPath.startsWith(href+"/");
+      return <li key={href}>
+        <Link href={href} variant="bare" showArrow={false}
+          aria-current={current?(href===currentPath?"page":"location"):undefined}>{label}</Link>
+      </li>;
+    })}</ul>
+  </nav>;
+}

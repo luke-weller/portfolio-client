@@ -1,0 +1,25 @@
+import {useId} from "react";
+import "./PortfolioCard.css";
+import Link, {LinkArrow} from "../atoms/Link";
+import {Heading,Text} from "../atoms/Primitives";
+import type {PortfolioCard} from "../../types/portfolio";
+
+function PortfolioCardComponent({period,title,location,description,href,headingLevel=3}:Readonly<PortfolioCard & {headingLevel?:2|3|4}>) {
+  const id=useId();
+  const interactive=Boolean(href);
+  const className=`portfolio-card${interactive?" portfolio-card--interactive":" portfolio-card--inactive"}`;
+  return <article className={className} aria-labelledby={id+"-title"}>
+    <div className="portfolio-card__heading">
+      <Heading id={id+"-title"} level={headingLevel} variant="item" className="portfolio-card__title">
+        {href?<Link href={href} variant="bare" showArrow={false} className="portfolio-card__link">{title}</Link>:title}
+      </Heading>
+      {href&&<LinkArrow href={href} className="portfolio-card__arrow"/>}
+    </div>
+    {(period||location)&&<div className="portfolio-card__meta">
+      {period&&<Text variant="meta">{period}</Text>}
+      {location&&<Text variant="meta">{location}</Text>}
+    </div>}
+    {description&&<Text className="portfolio-card__description">{description}</Text>}
+  </article>;
+}
+export default PortfolioCardComponent;

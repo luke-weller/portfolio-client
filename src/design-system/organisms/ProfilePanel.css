@@ -1,0 +1,14 @@
+.profile-intro {
+  display:grid;
+  gap:var(--space-2);
+  min-width:0;
+  max-width:var(--content-width);
+}
+.profile-intro__role {
+  color:var(--text-primary);
+  font-size:var(--type-emphasis);
+  font-weight:600;
+}
+.profile-intro > .ds-actions {
+  margin-block-start:var(--space-1);
+}

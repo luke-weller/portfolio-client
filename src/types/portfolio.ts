@@ -1,36 +1,30 @@
 import type { ReactNode } from "react";
 
-export type ExternalLink = {
-  href: string;
-  label?: string;
+export type ParagraphContent = string | readonly (string | {label:string; href:string})[];
+
+export type ArticleContent = {
+  heading: string;
+  paragraphs: readonly ParagraphContent[];
+  bullets?: readonly string[];
+  comparison?: {
+    headers: readonly [string, string];
+    rows: readonly (readonly [string, string])[];
+  };
+  images?: readonly {src:string; alt:string; caption?:string}[];
 };
 
-export type PortfolioSectionId = "about" | "experience" | "work";
-export type SocialPlatform = "linkedin" | "github" | "instagram";
+export type SocialPlatform = "linkedin" | "github";
 
-export type NavSection = {
-  id: PortfolioSectionId;
-  label: string;
-};
-
-export type SocialLink = ExternalLink & {
-  platform: SocialPlatform;
+export type SocialLink = {
   name: string;
+  href: string;
   icon: ReactNode;
 };
 
-export type TimelineEntry = {
-  period: string;
+export type PortfolioCard = {
+  period?: string;
   title: string;
   location?: string;
-};
-
-export type PortfolioCard = TimelineEntry & {
   description?: string;
   href?: string;
-  tags?: string[];
-};
-
-export type CardListSectionProps = {
-  items: PortfolioCard[];
 };

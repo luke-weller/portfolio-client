@@ -1,4 +1,7 @@
-export type CaseStudy = {
+import type {ArticleContent} from "../types/portfolio";
+import { previewCaseStudies } from "./previewCaseStudies";
+
+type CaseStudy = {
   slug: string;
   title: string;
   summary: string;
@@ -7,15 +10,8 @@ export type CaseStudy = {
   focus: string;
   deliveredDate?: string;
   lastReviewed: string;
-  tags: readonly string[];
-  sections: readonly {
-    heading: string;
-    paragraphs: readonly string[];
-    quote?: string;
-    bullets?: readonly string[];
-    comparison?: { headers: readonly [string, string]; rows: readonly (readonly [string, string])[] };
-    images?: readonly { src: string; alt: string; caption?: string }[];
-  }[];
+  methods: readonly string[];
+  sections: readonly ArticleContent[];
   demo?: { kind: "live"; href: string; label: string } | {
     kind: "simulation";
     steps: readonly { title: string; description: string }[];
@@ -25,10 +21,27 @@ export type CaseStudy = {
 // Only exact owner-approved, public-safe case studies belong here.
 export const caseStudies: readonly CaseStudy[] = [];
 
-export const findCaseStudy = (slug: string) =>
-  caseStudies.find((study) => study.slug === slug);
+export type PreviewCaseStudy = Omit<CaseStudy, "status" | "deliveredDate" | "lastReviewed"> & {
+  status: "Illustrative";
+  deliveredDate?: never;
+  lastReviewed?: never;
+};
+type VisibleCaseStudy = CaseStudy | PreviewCaseStudy;
 
-export const filterCaseStudies = (studies: readonly CaseStudy[], category: "All" | CaseStudy["category"]) =>
+// Never expose fictional examples on production.
+const isEditorialPreview = (hostname: string) =>
+  hostname === "localhost" || hostname === "127.0.0.1" ||
+  hostname === "develop.lukeweller.uk" || hostname === "develop.portfolio-client-6vk.pages.dev" ||
+  /^[a-z0-9-]+\.portfolio-client-6vk\.pages\.dev$/.test(hostname);
+
+const showPreviewExamples = isEditorialPreview(window.location.hostname);
+export const visibleCaseStudies: readonly VisibleCaseStudy[] =
+  showPreviewExamples ? [...caseStudies, ...previewCaseStudies] : caseStudies;
+
+export const findCaseStudy = (slug: string) =>
+  visibleCaseStudies.find((study) => study.slug === slug);
+
+export const filterCaseStudies = (studies: readonly VisibleCaseStudy[], category: "All" | CaseStudy["category"]) =>
   category === "All" ? studies : studies.filter((study) => study.category === category);
 
 export const isSafeDemoUrl = (href: string) => {
@@ -37,3 +50,5 @@ export const isSafeDemoUrl = (href: string) => {
 
 export const isSafeImagePath = (src: string) =>
   /^\/case-studies\/[a-zA-Z0-9/_-]+\.(png|jpg|jpeg|webp|svg)$/.test(src);
+
+export const studyCard=(study:VisibleCaseStudy)=>({period:study.status==="Illustrative"?"Fictional example":[study.category,study.deliveredDate].filter(Boolean).join(" · "),title:study.title,description:study.summary,href:`/work/${study.slug}`});

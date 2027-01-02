@@ -1,0 +1,16 @@
+.ds-swatch-colour {display:block;flex:0 0 var(--target-size);height:var(--target-size);border:1px solid var(--control-border);border-radius:var(--radius-sm);}
+.ds-reference-list {margin:0;display:grid;min-width:0;container:references / inline-size;}
+.ds-reference-row { display:grid; gap:var(--space-1); padding:var(--space-3) 0; min-width:0; overflow-wrap:anywhere; }
+.ds-reference-row + .ds-reference-row { border-top:1px solid var(--surface-border); }
+.ds-reference-row dt { font-weight:600; color:var(--text-primary); }
+.ds-reference-row dd { margin:0; display:grid; gap:var(--space-1); min-width:0; }
+.ds-reference-value { overflow-wrap:anywhere; }
+@container references (min-width:40rem) {
+  .ds-reference-row { grid-template-columns:minmax(0,1fr) minmax(0,1.7fr); gap:var(--space-4); }
+}
+.ds-disclosure { min-width:0; }
+.ds-disclosure summary { min-height:var(--target-size); padding:var(--space-3) 0; color:var(--accent); cursor:pointer; font-weight:600; overflow-wrap:anywhere; }
+.ds-disclosure-content { display:grid; gap:var(--space-3); padding:var(--space-3) 0; }
+.ds-reference-row dt > span {display:block;}
+.ds-reference-row dt > .ds-swatch-label {display:flex;align-items:center;gap:var(--space-3);}
+.ds-swatch-label > span:last-child {min-width:0;}

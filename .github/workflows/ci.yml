@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [develop, main]
   push:
-    branches: [develop, main]
+    branches: [develop, main, "feature/**-preflight"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,7 +14,11 @@ jobs:
   checks:
     name: Checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # Release-matched browser image pinned by digest.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --ipc=host
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -22,12 +26,62 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version-file: .nvmrc
+      - name: Validate release branch
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        env:
+          RELEASE_SOURCE: ${{ github.event.pull_request.head.ref }}
+          RELEASE_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [ "$RELEASE_SOURCE" != "develop" ] || [ "$RELEASE_REPOSITORY" != "$GITHUB_REPOSITORY" ]; then
+            echo "Release PRs must promote this repository's develop branch to main."
+            exit 1
+          fi
+      - name: Review introduced dependencies
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          fail-on-scopes: runtime, development, unknown
+          vulnerability-check: true
+          license-check: false
+          warn-only: false
+          comment-summary-in-pr: never
+          show-openssf-scorecard: false
       - run: corepack enable
       - run: yarn install --immutable
+      - run: yarn tokens:check
+      - run: yarn test:design
       - run: yarn tsc --noEmit
+      - run: yarn tsc --noEmit -p tsconfig.browser.json
       - run: yarn build
         env:
           CI: 'true'
+      - name: Verify pinned browser test engines
+        run: |
+          yarn playwright --version
+          node -e 'const fs=require("node:fs"); const {chromium,webkit}=require("playwright-core"); for(const browser of [chromium,webkit]) { const path=browser.executablePath(); if(!fs.existsSync(path)) throw Error("Missing pinned browser: "+path); }'
+      - name: Browser, accessibility and visual regression checks
+        run: yarn test:browser
+        env:
+          CI: 'true'
+          # Capture-only mode is for feature preflight, never protected branches or PRs.
+          PORTFOLIO_VISUAL_CANDIDATES_ONLY: ${{ github.ref_type == 'branch' && github.ref_name != 'main' && github.ref_name != 'develop' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref_name, 'feature/') && endsWith(github.ref_name, '-preflight'))) && 'true' || 'false' }}
+      - name: Publish visual review candidates
+        if: success() && github.ref_type == 'branch' && github.ref_name != 'main' && github.ref_name != 'develop' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref_name, 'feature/') && endsWith(github.ref_name, '-preflight')))
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portfolio-visual-review-candidates
+          path: test-results/visual-candidates/
+          retention-days: 3
+          if-no-files-found: error
+      - name: Preserve failure evidence
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portfolio-browser-evidence
+          path: test-results/
+          retention-days: 3
+          if-no-files-found: ignore
   secrets:
     name: Secret scan
     runs-on: ubuntu-24.04

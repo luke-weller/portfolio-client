@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" role="img" aria-labelledby="title">
+<title id="title">Illustrative before and after mobile booking</title>
+<rect width="720" height="410" rx="18" fill="#111d30"/>
+<g font-family="system-ui,sans-serif" fill="#e2e8f0">
+<text x="32" y="38" fill="#67d3ff" font-size="14" font-weight="700">ILLUSTRATIVE DESIGN COMPARISON</text>
+<rect x="80" y="64" width="248" height="310" rx="18" fill="#0b1220" stroke="#536983"/>
+<rect x="392" y="64" width="248" height="310" rx="18" fill="#0b1220" stroke="#536983"/>
+<text x="100" y="95" font-size="14" fill="#a8b3c7">BEFORE</text><text x="412" y="95" font-size="14" fill="#a8b3c7">AFTER</text>
+<text x="100" y="127" font-size="20" font-weight="700">Reservation</text><text x="412" y="127" font-size="20" font-weight="700">Choose a time</text>
+<g fill="#192942" stroke="#536983"><rect x="100" y="146" width="208" height="34" rx="5"/><rect x="100" y="190" width="208" height="34" rx="5"/><rect x="100" y="234" width="208" height="34" rx="5"/><rect x="100" y="278" width="208" height="34" rx="5"/><rect x="412" y="146" width="208" height="44" rx="7"/><rect x="412" y="200" width="208" height="44" rx="7"/></g>
+<g font-size="13" fill="#a8b3c7"><text x="112" y="168">Name</text><text x="112" y="212">Email</text><text x="112" y="256">Time</text><text x="112" y="300">Additional details</text><text x="428" y="173">10:30 available</text><text x="428" y="227">11:00 available</text></g>
+<rect x="412" y="260" width="208" height="41" rx="7" fill="#192942"/><text x="428" y="286" font-size="14">Example total  £20</text>
+<rect x="412" y="310" width="208" height="43" rx="7" fill="#67d3ff"/><text x="516" y="337" text-anchor="middle" font-size="14" font-weight="700" fill="#0b1220">Review booking</text>
+<path d="M341 220H379" stroke="#67d3ff" stroke-width="2"/><path d="M371 213L380 220L371 227" fill="none" stroke="#67d3ff" stroke-width="2"/>
+</g></svg>

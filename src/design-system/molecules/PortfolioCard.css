@@ -1,0 +1,58 @@
+.portfolio-card {
+  position:relative;
+  display:grid;
+  align-content:start;
+  gap:var(--space-2);
+  min-width:0;
+  min-height:var(--target-size);
+  padding:var(--space-4) var(--space-2);
+  margin-inline:calc(-1 * var(--space-2));
+  border-radius:var(--radius-sm);
+  color:inherit;
+  font-weight:400;
+  overflow-wrap:anywhere;
+}
+.portfolio-card__heading {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  gap:var(--space-3);
+}
+.portfolio-card--inactive .portfolio-card__heading {grid-template-columns:minmax(0,1fr);}
+.portfolio-card__title {
+  font-size:var(--type-emphasis);
+  font-weight:600;
+  margin:0;
+  line-height:1.4;
+}
+.portfolio-card__arrow {
+  color:var(--accent);
+  font-size:var(--type-emphasis);
+  line-height:1.4;
+}
+.portfolio-card__meta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--space-1) var(--space-3);
+  align-items:baseline;
+}
+.portfolio-card__description {max-width:var(--reading-width);}
+@container records (min-width:50rem) {
+  .portfolio-card {
+    grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+    gap:var(--space-2) clamp(var(--space-4),3cqi,var(--space-8));
+  }
+  .portfolio-card__heading {grid-column:1;grid-row:1;}
+  .portfolio-card__meta {grid-column:1;grid-row:2;display:grid;}
+  .portfolio-card__description {grid-column:2;grid-row:1 / span 2;}
+}
+/* Stretch the real link without adding a second focus target. */
+.portfolio-card__link {color:inherit;font:inherit;}
+.portfolio-card__link::after {content:"";position:absolute;inset:0;border-radius:var(--radius-sm);}
+.portfolio-card__link:focus-visible {outline:none;color:var(--accent);}
+.portfolio-card__link:focus-visible::after {outline:var(--focus-ring-width) solid var(--focus-color);outline-offset:var(--focus-ring-offset);}
+@media (hover:hover) and (pointer:fine) {
+  .portfolio-card--interactive:hover {background:var(--surface-subtle);}
+  .portfolio-card--interactive:hover .portfolio-card__link {color:var(--accent);}
+}
+.portfolio-card:has(.portfolio-card__link:active) {background:var(--surface-hover);}
