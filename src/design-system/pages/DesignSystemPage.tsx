@@ -101,7 +101,7 @@ export function DesignSystemPage({section=""}:{section?:string}) {
           {key:"article",label:"Detail and library",value:tokenValues["--content-width"],description:"Maximum width for detail media and the library. Article prose uses a centred reading track, and figures and comparisons may use the wider track."},
           {key:"reading",label:"Reading measure",value:tokenValues["--reading-width"],description:"The shared maximum prose width used in editorial details, regular paragraphs and card descriptions."},
           {key:"gutter",label:"Page gutter",value:"16–48px nominal",description:"Fluid shared horizontal inset. Use the page-gutter token, not separate margins for devices or individual pages."},
-          {key:"rhythm",label:"Section rhythm",value:"32–48px nominal",description:"Use the section-gap token between major groups. Major boundaries are 2px and record separators are 1px. At 700px and below, page-level dividers reach the viewport edge while text and controls retain their gutters."}
+          {key:"rhythm",label:"Section rhythm",value:"32–48px nominal",description:"Use the section-gap token between major groups and before the footer, without an additional template bottom inset. Major boundaries are 2px and record separators are 1px. At 700px and below, page-level dividers reach the viewport edge while text and controls retain their gutters."}
         ]}/></Disclosure>
         <Text>See the <Link href="/" variant="inline" showArrow={false}>home layout</Link>, <Link href="/experience" variant="inline" showArrow={false}>collection layout</Link> and <Link href="/experience/relocation" variant="inline" showArrow={false}>article layout</Link> in use. Nominal sizes assume a 16px root font.</Text>
       </ContentSection>
@@ -172,7 +172,7 @@ export function DesignSystemPage({section=""}:{section?:string}) {
     </ContentSection>,
     templates:<ContentSection id="templates" title="Reusable page layouts">
       <ReferenceList label="Shared templates" entries={[
-        {key:"site",label:"Site layout",description:"Shared header, main content and footer landmarks; one predictable compact sticky navigation across the site."},
+        {key:"site",label:"Site layout",description:"Shared header, main content and footer landmarks; the compact sticky navigation has a 4px current-page accent on the same lower edge as the 2px boundary."},
         {key:"home",label:"Home template",description:"Compact profile and work-first collections; a single reading sequence at every width."},
         {key:"archive",label:"Archive template",description:"Consistent heading and collection content with fluid gutters and stacked rows on mobile."},
         {key:"detail",label:"Detail template",description:"Editorial article: generous opening space, a distinct title and lead, a 65ch reading track, wider evidence and contextual navigation. Sections use whitespace rather than repeated dividers."}

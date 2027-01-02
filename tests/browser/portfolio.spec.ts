@@ -39,6 +39,34 @@ test("hero contact action has balanced vertical spacing",async({page})=>{
   await noPageOverflow(page);
 });
 
+test("shared terminal rhythm avoids duplicated padding before the footer",async({page})=>{
+  await page.goto("/");
+  const home=page.locator(".portfolio-layout");
+  const footer=page.locator(".portfolio-site__footer");
+  await expect(home).toBeVisible();
+  await expect(footer).toBeVisible();
+  const geometry=await page.evaluate(()=>{
+    const main=document.querySelector(".portfolio-layout")!;
+    const section=document.querySelector(".portfolio-main")!;
+    const last=section.lastElementChild!;
+    const footer=document.querySelector(".portfolio-site__footer")!;
+    return {
+      templatePadding:getComputedStyle(main).paddingBottom,
+      sectionGap:parseFloat(getComputedStyle(section).rowGap),
+      footerGap:parseFloat(getComputedStyle(footer).marginTop),
+      terminalGap:footer.getBoundingClientRect().top-last.getBoundingClientRect().bottom,
+      contentGaps:[...section.children].map(el=>getComputedStyle(el).rowGap)
+    };
+  });
+  expect(geometry.templatePadding).toBe("0px");
+  expect(geometry.footerGap).toBeCloseTo(geometry.sectionGap);
+  expect(geometry.terminalGap).toBeCloseTo(geometry.footerGap,0);
+  expect(new Set(geometry.contentGaps).size).toBe(1);
+  await page.goto("/experience");
+  await expect(page.locator(".ds-archive")).toHaveCSS("padding-bottom","0px");
+  await noPageOverflow(page);
+});
+
 test("home → role → archive, with a recoverable unknown role",async({page})=>{
   await page.goto("/");
   await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
@@ -225,7 +253,7 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     });
     expect(navBoundary.width).toBe("2px");
     expect(navBoundary.colour).toBe(dividers.section);
-    expect(navBoundary.indicatorWidth).toBe(navBoundary.width);
+    expect(navBoundary.indicatorWidth).toBe("4px");
     expect(navBoundary.indicatorColour).not.toBe(navBoundary.colour);
     expect(Math.abs(navBoundary.bottom-navBoundary.indicatorBottom)).toBeLessThan(1);
     const boundaries=await page.locator(".ds-primary-nav, .portfolio-main, .portfolio-main > .ds-section + .ds-section, #work .card-list > li + li, .portfolio-footer").evaluateAll(items=>items.map(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right})));

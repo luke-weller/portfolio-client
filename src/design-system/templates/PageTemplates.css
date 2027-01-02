@@ -23,7 +23,7 @@
 .portfolio-layout {
   width:min(100%,var(--max-width));
   margin-inline:auto;
-  padding:var(--space-6) var(--page-gutter);
+  padding:var(--space-6) var(--page-gutter) 0;
   display:grid;
   gap:var(--section-gap);
   align-content:start;
@@ -51,7 +51,7 @@
 }
 .ds-skip-link:focus {clip-path:none;background:var(--bg-primary);}
 
-.ds-archive {width:min(100%,var(--archive-width));margin:0 auto;padding:var(--space-6) var(--page-gutter);min-width:0;max-width:100%;}
+.ds-archive {width:min(100%,var(--archive-width));margin:0 auto;padding:var(--space-6) var(--page-gutter) 0;min-width:0;max-width:100%;}
 
 .ds-archive.ds-archive--detail {
   max-width:calc(var(--content-width) + 2 * var(--page-gutter));
