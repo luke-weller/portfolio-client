@@ -1,9 +1,11 @@
-export {default as Link} from "./atoms/Link";
+export {default as Link, LinkArrow} from "./atoms/Link";
 export {Heading, Text, Button} from "./atoms/Primitives";
 export {BrandIcon} from "./atoms/BrandIcon";
-export {MetadataList, Actions, Panel, ContentSection, FilterGroup, RelatedLink, LinkedParagraph} from "./molecules/Compositions";
+export {MetadataList, Actions, Panel, Figure, ContentSection, FilterGroup, RelatedLink, LinkedParagraph} from "./molecules/Compositions";
+export {ProportionBars} from "./molecules/ProportionBars";
+export {ResponsiveComparison} from "./molecules/ResponsiveComparison";
 export {default as PortfolioCard} from "./molecules/PortfolioCard";
-export {ReferenceList, DirectoryList, Disclosure, ColourSwatches} from "./molecules/ReferenceList";
+export {ReferenceList, Disclosure, ColourSwatches} from "./molecules/ReferenceList";
 export {default as CardList} from "./organisms/CardList";
 export {PrimaryNavigation, RelatedNavigation} from "./organisms/Navigation";
 export {StepSimulation} from "./organisms/StepSimulation";

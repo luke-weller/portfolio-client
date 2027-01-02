@@ -22,7 +22,7 @@ export type SocialLink = {
 };
 
 export type PortfolioCard = {
-  period: string;
+  period?: string;
   title: string;
   location?: string;
   description?: string;

@@ -1,6 +1,7 @@
 import type { PortfolioCard, ArticleContent } from "../types/portfolio";
 
 type ExperienceEntry = PortfolioCard & {
+  period: string;
   slug: string;
   featured?: boolean;
   skills?: readonly string[];

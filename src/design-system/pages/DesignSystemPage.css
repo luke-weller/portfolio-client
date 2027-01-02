@@ -6,4 +6,3 @@
 .ds-spacing-grid {min-width:0;max-width:100%;}
 .ds-archive.ds-library-overview, .ds-archive.ds-library-chapter { max-width:var(--content-width); padding-inline:clamp(var(--space-4),4vw,var(--space-8)); }
 .ds-library-overview > .ds-text, .ds-library-chapter > .app-link { margin-top:var(--space-6); }
-.ds-section:has(> .portfolio-card) {container:records / inline-size;}
