@@ -130,6 +130,7 @@ export function DesignSystemPage({section=""}:{section?:string}) {
       </ContentSection>
     </>,
     typography:<ContentSection id="typography" title="Five size roles">
+      <Text>Large headings share slightly tighter letter spacing. Body text and metadata retain natural tracking for readability.</Text>
       <ReferenceList label="Type examples" entries={[
         {key:"title",label:"Page title",value:"--type-title (fluid)",description:<Heading level={3} variant="title">Product-minded Software Engineer</Heading>},
         {key:"section",label:"Section heading",value:"--type-section (fluid)",description:<Heading level={3}>Selected projects</Heading>},
