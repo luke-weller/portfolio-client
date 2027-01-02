@@ -14,7 +14,7 @@ jobs:
   checks:
     name: Checks
     runs-on: ubuntu-24.04
-    # Official release-matched browser image, pinned to Microsoft's immutable OCI index.
+    # Release-matched browser image pinned by digest.
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       options: --ipc=host
@@ -36,6 +36,17 @@ jobs:
             echo "Release PRs must promote this repository's develop branch to main."
             exit 1
           fi
+      - name: Review introduced dependencies
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          fail-on-scopes: runtime, development, unknown
+          vulnerability-check: true
+          license-check: false
+          warn-only: false
+          comment-summary-in-pr: never
+          show-openssf-scorecard: false
       - run: corepack enable
       - run: yarn install --immutable
       - run: yarn tokens:check
@@ -53,9 +64,7 @@ jobs:
         run: yarn test:browser
         env:
           CI: 'true'
-          # Manual or explicitly named feature preflight captures candidates without comparing
-          # intentionally changing designs to the old references. PRs and protected
-          # branches always compare the committed, reviewed visual baselines.
+          # Capture-only mode is for feature preflight, never protected branches or PRs.
           PORTFOLIO_VISUAL_CANDIDATES_ONLY: ${{ github.ref_type == 'branch' && github.ref_name != 'main' && github.ref_name != 'develop' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref_name, 'feature/') && endsWith(github.ref_name, '-preflight'))) && 'true' || 'false' }}
       - name: Publish visual review candidates
         if: success() && github.ref_type == 'branch' && github.ref_name != 'main' && github.ref_name != 'develop' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref_name, 'feature/') && endsWith(github.ref_name, '-preflight')))
