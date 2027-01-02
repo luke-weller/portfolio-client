@@ -9,7 +9,7 @@
     },
     {
       "name": "--text-primary",
-      "value": "#cfd8e3",
+      "value": "#e2e8f0",
       "group": "colour",
       "label": "Primary text",
       "usage": "Headings, important labels and active controls."
@@ -104,6 +104,13 @@
       "group": "typography",
       "label": "Page title",
       "usage": "Responsive article and archive title."
+    },
+    {
+      "name": "--heading-tracking",
+      "value": "-.015em",
+      "group": "typography",
+      "label": "Large heading tracking",
+      "usage": "Subtly tighter letter spacing on page titles and section headings only; user overrides remain supported."
     },
     {
       "name": "--line-tight",

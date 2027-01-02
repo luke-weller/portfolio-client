@@ -549,3 +549,21 @@ test("foundation diagrams and live examples use the shared components and adapt 
   await expect.poll(()=>readingText.evaluate(el=>parseFloat(getComputedStyle(el).letterSpacing))).toBeGreaterThan(0);
   await noPageOverflow(page);
 });
+
+
+test("brighter primary text and tighter headings preserve the shared typography rules",async({page})=>{
+  await page.goto("/");
+  const title=page.getByRole("heading",{name:"Luke Weller",exact:true});
+  const section=page.getByRole("heading",{name:"Selected projects",exact:true});
+  await expect(title).toHaveCSS("color","rgb(226, 232, 240)");
+  await expect(section).toHaveCSS("color","rgb(226, 232, 240)");
+  for(const heading of [title,section]){
+    const metrics=await heading.evaluate(el=>{const css=getComputedStyle(el);return {font:parseFloat(css.fontSize),tracking:parseFloat(css.letterSpacing)};});
+    expect(metrics.tracking/metrics.font).toBeCloseTo(-.015,3);
+  }
+  const itemTracking=await page.locator(".portfolio-card__title").first().evaluate(el=>getComputedStyle(el).letterSpacing);
+  expect(itemTracking==="normal"||parseFloat(itemTracking)===0).toBeTruthy();
+  await page.addStyleTag({content:"*{letter-spacing:.12em!important}"});
+  await expect.poll(()=>title.evaluate(el=>{const css=getComputedStyle(el);return parseFloat(css.letterSpacing)/parseFloat(css.fontSize);})).toBeCloseTo(.12,3);
+  await noPageOverflow(page);
+});

@@ -52,3 +52,7 @@ The layout chapter now distinguishes page composition, viewport and container be
 ## Visual-first layout foundations
 
 The standards chapter now opens each group with a reusable proportion diagram, actual responsive comparison, sizing/focus and motion controls, or text reflow example. The bars derive from the token registry; static diagrams are captioned and do not impersonate interactive controls. Shared atoms and molecules power the interactive samples, which respect system motion and are covered by browser assertions. Precise standards remain under labelled disclosures.
+
+## Colour and typography refinement
+
+Owner-approved primary text change to #e2e8f0 and subtle -0.015em tracking for title and section heading variants. The palette still has eleven semantic colour roles, the same background and accent, and five type sizes. Three illustrative SVGs use the updated text value; no fonts or colour roles were added. The heading tracking is an actual shared token (43 total foundation tokens). Existing contrast, reflow and user-spacing checks remain required.

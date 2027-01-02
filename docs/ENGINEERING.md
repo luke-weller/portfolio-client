@@ -28,3 +28,5 @@ For every UI change, retain the role/landmark, accessible name and state, keyboa
 ## Local preflight before remote checks
 
 Before pushing changes, run `yarn install --immutable`, `yarn tokens:check`, `yarn test:design`, `yarn tsc --noEmit`, `yarn tsc --noEmit -p tsconfig.browser.json` and `CI=true yarn build`. If matching browser engines are available, run `yarn playwright test tests/browser/portfolio.spec.ts` against the built site before submitting the visual preflight. If local engines are unavailable, report that limitation; CI still runs the full pinned Chromium/WebKit suite. Genuine failures must block promotion; do not mute notifications, skip required checks or accept unreviewed image differences.
+
+For browser assertions following user actions or injected style overrides, use web-first state assertions and bounded polling of the actual rendered measurement. Keep the expected behaviour and tolerance unchanged rather than checking an intermediate frame or adding fixed sleeps. Persistent layout, accessibility or rendering failures must still fail CI.
