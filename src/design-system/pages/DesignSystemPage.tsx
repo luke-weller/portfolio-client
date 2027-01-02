@@ -88,7 +88,7 @@ export function DesignSystemPage({section=""}:{section?:string}) {
         <Disclosure label="Page layout rules"><ReferenceList label="Page layout rules" entries={[
           {key:"shell",label:"Site and home",value:tokenValues["--max-width"],description:"Maximum width for shared navigation and homepage. Centre the shell and use fluid gutters; do not stretch content to fill every pixel."},
           {key:"archive",label:"Collections",value:tokenValues["--archive-width"],description:"Maximum archive width. Reuse the collection organism and let record content determine its layout."},
-          {key:"article",label:"Detail and library",value:tokenValues["--content-width"],description:"Maximum reading column. Body copy generally uses a 65ch measure, up to 70ch in detailed articles; do not force wide lines."},
+          {key:"article",label:"Detail and library",value:tokenValues["--content-width"],description:"Maximum width for detail media and the library. Article prose uses a centred 65ch reading track, and figures and comparisons may use the wider track."},
           {key:"gutter",label:"Page gutter",value:"16–48px nominal",description:"Fluid shared horizontal inset. Use the page-gutter token, not separate margins for devices or individual pages."},
           {key:"rhythm",label:"Section rhythm",value:"32–48px nominal",description:"Use the section-gap token between major groups. A stronger section boundary and a quieter item separator communicate hierarchy without double borders."}
         ]}/></Disclosure>
@@ -167,7 +167,7 @@ export function DesignSystemPage({section=""}:{section?:string}) {
         {key:"site",label:"Site layout",description:"Shared header, main content and footer landmarks; one predictable compact sticky navigation across the site."},
         {key:"home",label:"Home template",description:"Compact profile and work-first collections; a single reading sequence at every width."},
         {key:"archive",label:"Archive template",description:"Consistent heading and collection content with fluid gutters and stacked rows on mobile."},
-        {key:"detail",label:"Detail template",description:"Narrow reading column with an article, a back-to-archive link and contextual navigation."}
+        {key:"detail",label:"Detail template",description:"Editorial article: generous opening space, a distinct title and lead, a 65ch reading track, wider evidence and contextual navigation. Sections use whitespace rather than repeated dividers."}
       ]}/>
       <Text>Reuse the templates before creating a new layout. Verify real content, empty content, narrow viewports, enlarged text and keyboard operation.</Text><Link href="/design-system/pages">See the actual pages</Link>
     </ContentSection>,

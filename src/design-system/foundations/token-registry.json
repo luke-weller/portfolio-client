@@ -222,7 +222,14 @@
       "value": "760px",
       "group": "layout",
       "label": "Content width",
-      "usage": "Readable detail and library column width."
+      "usage": "Maximum detail media and library width."
+    },
+    {
+      "name": "--reading-width",
+      "value": "65ch",
+      "group": "layout",
+      "label": "Reading measure",
+      "usage": "Maximum prose column in editorial details and ordinary paragraph measure."
     },
     {
       "name": "--archive-width",
