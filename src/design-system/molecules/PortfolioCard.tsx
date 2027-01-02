@@ -15,10 +15,10 @@ function PortfolioCardComponent({period,title,location,description,href,headingL
       </Heading>
       {href&&<LinkArrow href={href} className="portfolio-card__arrow"/>}
     </div>
-    <div className="portfolio-card__meta">
-      <Text variant="meta">{period}</Text>
+    {(period||location)&&<div className="portfolio-card__meta">
+      {period&&<Text variant="meta">{period}</Text>}
       {location&&<Text variant="meta">{location}</Text>}
-    </div>
+    </div>}
     {description&&<Text className="portfolio-card__description">{description}</Text>}
   </article>;
 }

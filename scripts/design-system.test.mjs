@@ -105,11 +105,40 @@ test("one collection pattern and shared article compositions serve the actual pa
   assert.doesNotMatch(fs.readFileSync(root+"/templates/PageTemplates.tsx","utf8"),/Luke Weller|function ResponsiveArchive/);
 });
 
-test("library reference content uses mobile-friendly directory and reference compositions",()=>{
+test("library navigation reuses the actual record list and reference compositions",()=>{
   const source=fs.readFileSync(root+"/pages/DesignSystemPage.tsx","utf8");
-  assert.match(source,/<DirectoryList\b/);
+  assert.match(source,/<CardList\b/);
+  assert.doesNotMatch(source,/<DirectoryList\b/);
+  assert.doesNotMatch(authoredCss(),/\.ds-directory-/);
   assert.match(source,/<ReferenceList\b/);
   assert.doesNotMatch(source,/<DataTable\b/);
+});
+
+test("live library references exactly cover exported components and routed page patterns",()=>{
+  const references=fs.readFileSync(root+"/pages/ComponentReferences.tsx","utf8");
+  const groups=[["atoms","AtomReferences"],["molecules","MoleculeReferences"],["organisms","OrganismReferences"],["templates","TemplateReferences"],["pages","PageReferences"]];
+  const titles=fn=>{
+    const start=references.indexOf("export function "+fn+"(");
+    assert.ok(start>=0,fn+" reference chapter exists");
+    const end=references.indexOf("export function ",start+1);
+    return [...references.slice(start,end<0?undefined:end).matchAll(/\{id:"[^"]+",title:"([^"]+)"/g)]
+      .map(match=>match[1]).sort();
+  };
+  for(const [layer,fn] of groups.slice(0,-1)){
+    const exported=[];
+    for(const file of list(path.join(root,layer)).filter(name=>name.endsWith(".tsx"))){
+      const source=fs.readFileSync(file,"utf8");
+      for(const match of source.matchAll(/export (?:default )?function ([A-Z]\w*)/g))exported.push(match[1]);
+      if(file.endsWith("/PortfolioCard.tsx")&&/export default PortfolioCardComponent/.test(source))exported.push("PortfolioCard");
+    }
+    assert.deepEqual(titles(fn),exported.sort(),layer+" contains missing or stale references");
+  }
+  const app=fs.readFileSync("src/App.tsx","utf8");
+  const routed=[...app.matchAll(/import (\{[^}]+\}|[A-Z]\w*) from "\.\/design-system\/pages\/[^"]+"/g)]
+    .flatMap(match=>match[1].replace(/[{}]/g,"").split(",").map(name=>name.trim()));
+  assert.match(app,/title="Page not found"/);
+  assert.deepEqual(titles("PageReferences"),[...routed,"Not-found page"].sort(),"actual page routes have missing or stale references");
+  assert.doesNotMatch(references,/DirectoryList|FormControls|FormFields/);
 });
 
 test("simplified palette retains the approved navy and blue identity and shared compositions",()=>{
@@ -230,7 +259,7 @@ test("navigation direction has a shared decorative atom and no unused link class
   assert.match(link,/export function LinkArrow/);
   assert.match(link,/aria-hidden="true"/);
   assert.doesNotMatch(link,/app-link--/);
-  for(const file of ["molecules/PortfolioCard.tsx","molecules/ReferenceList.tsx","molecules/Compositions.tsx"]){
+  for(const file of ["molecules/PortfolioCard.tsx","molecules/Compositions.tsx","pages/ComponentReferences.tsx"]){
     assert.match(read(file),/<LinkArrow\b/,file);
     assert.doesNotMatch(read(file),/>[→↗]<\/span>/,file);
   }

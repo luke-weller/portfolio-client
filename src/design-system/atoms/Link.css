@@ -13,6 +13,8 @@
 .app-link:focus-visible {color:var(--accent);}
 @media (hover:hover) and (pointer:fine) {.app-link:hover {color:var(--accent);}}
 
-.ds-inline-link { text-decoration:underline; text-underline-offset:.18em; text-decoration-thickness: .08em; }
+.ds-inline-link { color:var(--text-primary); font-weight:700; text-decoration:none; }
+.ds-inline-link:focus-visible { text-decoration:underline; text-underline-offset:.18em; }
+@media (hover:hover) and (pointer:fine) {.ds-inline-link:hover {text-decoration:underline;text-underline-offset:.18em;}}
 
 .app-link:active, .ds-inline-link:active { text-decoration:underline; text-underline-offset:.18em; }

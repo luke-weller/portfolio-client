@@ -161,11 +161,58 @@ test("style guide navigates and changes real component state",async({page})=>{
   await page.getByRole("button",{name:"Professional",exact:true}).click();
   await expect(page.getByRole("button",{name:"Professional",exact:true})).toHaveAttribute("aria-pressed","true");
   await expect(page.getByText("Selected filter: Professional")).toBeVisible();
-  await page.getByText("Actual molecule inventory",{exact:true}).click();
-  await expect(page.getByText("PortfolioCard",{exact:true})).toBeVisible();
+  await page.getByText("Jump to a reference",{exact:true}).click();
+  await page.getByRole("list",{name:"Reference index"}).getByRole("link",{name:"PortfolioCard",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"PortfolioCard",exact:true,level:2})).toBeFocused();
   await page.goto("/design-system/organisms");
-  await page.getByText("Actual organism inventory",{exact:true}).click();
-  await expect(page.getByText("ProfilePanel",{exact:true})).toBeVisible();
+  await page.getByText("Jump to a reference",{exact:true}).click();
+  await page.getByRole("list",{name:"Reference index"}).getByRole("link",{name:"ProfilePanel",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"ProfilePanel",exact:true,level:2})).toBeFocused();
+});
+
+test("library references expose every real component, variants and states through the shared record navigation",async({page})=>{
+  test.setTimeout(120_000);
+  const categories={
+    atoms:["button","link","heading","text","brand-icon","link-arrow"],
+    molecules:["record-states","metadata-list","actions","filter-group","content-section","page-header","linked-paragraph","related-link","panel","figure","reference-list","disclosure","colour-swatches","proportion-bars","responsive-comparison"],
+    organisms:["profile-panel","primary-navigation","breadcrumbs","related-navigation","card-list","collection-example","article-example","step-simulation","portfolio-footer","page-layout-example","responsive-examples","motion-examples","reading-example"],
+    templates:["site-layout","home-template","archive-template","detail-template"],
+    pages:["home-page","work-archive","case-study-detail","experience-archive","experience-detail","about-page","design-system-page","not-found-page"]
+  };
+  await page.goto("/design-system");
+  await expect(page.getByRole("list",{name:"Atomic design hierarchy"}).locator(".portfolio-card")).toHaveCount(6);
+  await expect(page.locator("main .portfolio-card__meta")).toHaveCount(0);
+  for(const [chapter,ids] of Object.entries(categories)){
+    await page.goto("/design-system/"+chapter);
+    await page.getByText("Jump to a reference",{exact:true}).click();
+    const index=page.getByRole("list",{name:"Reference index"});
+    await expect(index.getByRole("link")).toHaveCount(ids.length);
+    for(const id of ids){
+      await expect(index.locator(`a[href="#${id}"]`)).toHaveCount(1);
+      const section=page.locator("#"+id);
+      await expect(section.locator(":scope > h2")).toBeVisible();
+      await expect(section.locator(":scope > .ds-text--meta").first()).toContainText("Variants:");
+      await expect(section.locator(":scope > .ds-text--meta").first()).toContainText("States:");
+    }
+    await expect(page.locator(".ds-directory-list")).toHaveCount(0);
+    await expect(page.locator("main .ds-panel")).toHaveCount(chapter==="organisms"?1:0);
+    await noPageOverflow(page);
+  }
+});
+
+test("inline links use strong primary text and persistent keyboard focus rather than a default underline",async({page})=>{
+  await page.goto("/about");
+  const example=page.locator("article .ds-inline-link").first();
+  await expect(example).toBeVisible();
+  await expect(example).toHaveCSS("text-decoration-line","none");
+  await expect(example).toHaveCSS("font-weight","700");
+  await expect(example).toHaveCSS("color","rgb(226, 232, 240)");
+  await page.keyboard.press("Tab");
+  await example.focus();
+  await expect(example).toBeFocused();
+  await expect(example).toHaveCSS("outline-style","solid");
+  await expect(example).toHaveCSS("text-decoration-line","underline");
+  await noPageOverflow(page);
 });
 
 test("reflow across all page types and at 200% text size",async({page})=>{
@@ -350,7 +397,7 @@ test("mobile-friendly library directory, chapter routes and backwards-compatible
   await page.goto("/design-system#states");
   await expect(page.getByRole("heading",{name:"Molecules",exact:true})).toBeVisible();
   await expect(page).toHaveURL(/\/design-system\/molecules#record-states$/);
-  await expect(page.getByRole("heading",{name:"Record states",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"PortfolioCard",exact:true})).toBeVisible();
   await page.goto("/design-system/colours");
   await page.getByText("All supporting surface and border tokens",{exact:true}).click();
   await expect(page.getByText("Interactive surface",{exact:true})).toBeVisible();
@@ -685,7 +732,10 @@ test("editorial details have a shared reading track and wider evidence",async({p
 test("library examples keep local state and walkthrough headings are correctly nested",async({page})=>{
   await page.goto("/design-system/atoms");
   await page.getByRole("button",{name:"Primary action",exact:true}).click();
-  await expect(page.getByRole("status")).toHaveText("Sample interaction: Primary action selected");
+  await expect(page.getByRole("status")).toHaveText("Sample interaction: Primary action selected. Toggle: Not selected.");
+  await page.getByRole("button",{name:"Toggle selected",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Toggle selected",exact:true})).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByRole("status")).toContainText("Toggle: Selected");
   await page.goto("/design-system/molecules");
   await page.getByRole("button",{name:"Professional",exact:true}).click();
   await expect(page.getByRole("status")).toHaveText("Selected filter: Professional");
