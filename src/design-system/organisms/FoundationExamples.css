@@ -1,6 +1,6 @@
 .ds-foundation-figure {margin:0;display:grid;gap:var(--space-2);min-width:0;}
 .ds-rhythm-frame {border:1px dashed var(--control-border);padding:var(--space-4) var(--page-gutter);display:grid;gap:var(--section-gap);min-width:0;}
-.ds-rhythm-group {background:var(--surface-subtle);border-top:1px solid var(--section-border);padding:var(--space-3);min-width:0;}
+.ds-rhythm-group {background:var(--surface-subtle);border-top:var(--section-divider-width) solid var(--section-border);padding:var(--space-3);min-width:0;}
 .ds-demo-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--space-4);min-width:0;}
 .ds-record-diagram {display:grid;gap:var(--space-1);border:1px solid var(--surface-border);border-radius:var(--radius-sm);padding:var(--space-2);align-items:start;}
 .ds-record-diagram > span {display:block;min-width:0;background:var(--surface-subtle);padding:var(--space-2);overflow-wrap:anywhere;}

@@ -253,6 +253,13 @@
       "usage": "Single stronger divider between major sections; aliases the existing control boundary."
     },
     {
+      "name": "--section-divider-width",
+      "value": "2px",
+      "group": "layout",
+      "label": "Major section divider",
+      "usage": "Two-pixel boundary between major page sections; ordinary record separators remain one pixel."
+    },
+    {
       "name": "--font-mono",
       "value": "source-code-pro, Menlo, Monaco, Consolas, \"Courier New\", monospace",
       "group": "typography",
@@ -316,9 +323,9 @@
       "usage": "Tighten primary navigation padding while preserving tap targets."
     },
     {
-      "name": "compact breadcrumbs",
+      "name": "compact page layout",
       "maxWidth": 700,
-      "usage": "Reduce breadcrumb spacing on narrow viewports."
+      "usage": "Reduce breadcrumb spacing and extend page-level dividers to the viewport edges without moving the content gutters."
     }
   ],
   "responsive": [],

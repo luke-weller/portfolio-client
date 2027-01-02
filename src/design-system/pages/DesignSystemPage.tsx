@@ -101,7 +101,7 @@ export function DesignSystemPage({section=""}:{section?:string}) {
           {key:"article",label:"Detail and library",value:tokenValues["--content-width"],description:"Maximum width for detail media and the library. Article prose uses a centred reading track, and figures and comparisons may use the wider track."},
           {key:"reading",label:"Reading measure",value:tokenValues["--reading-width"],description:"The shared maximum prose width used in editorial details, regular paragraphs and card descriptions."},
           {key:"gutter",label:"Page gutter",value:"16–48px nominal",description:"Fluid shared horizontal inset. Use the page-gutter token, not separate margins for devices or individual pages."},
-          {key:"rhythm",label:"Section rhythm",value:"32–48px nominal",description:"Use the section-gap token between major groups. A stronger section boundary and a quieter item separator communicate hierarchy without double borders."}
+          {key:"rhythm",label:"Section rhythm",value:"32–48px nominal",description:"Use the section-gap token between major groups. Major boundaries are 2px and record separators are 1px. At 700px and below, page-level dividers reach the viewport edge while text and controls retain their gutters."}
         ]}/></Disclosure>
         <Text>See the <Link href="/" variant="inline" showArrow={false}>home layout</Link>, <Link href="/experience" variant="inline" showArrow={false}>collection layout</Link> and <Link href="/experience/relocation" variant="inline" showArrow={false}>article layout</Link> in use. Nominal sizes assume a 16px root font.</Text>
       </ContentSection>

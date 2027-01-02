@@ -41,7 +41,7 @@
 }
 .portfolio-main,
 .portfolio-main > .ds-section + .ds-section {
-  border-top:1px solid var(--section-border);
+  border-top:var(--section-divider-width) solid var(--section-border);
   padding-top:var(--space-8);
 }
 
@@ -98,5 +98,21 @@
 .ds-archive > .ds-section + .ds-section {
   margin-top:var(--section-gap);
   padding-top:var(--space-8);
-  border-top:1px solid var(--section-border);
+  border-top:var(--section-divider-width) solid var(--section-border);
+}
+
+@media (max-width:700px) {
+  .portfolio-site__header > .ds-primary-nav,
+  .portfolio-site__footer > .portfolio-footer,
+  .portfolio-main,
+  .portfolio-main > .ds-section + .ds-section,
+  .ds-archive > .ds-page-header,
+  .ds-archive > .card-list + .ds-section,
+  .ds-archive > .ds-section + .ds-section,
+  .portfolio-main > .ds-section > .card-list > li + li,
+  .ds-archive > .card-list > li + li,
+  .ds-archive > .ds-section > .card-list > li + li {
+    margin-inline:calc(-1 * var(--page-gutter));
+    padding-inline:var(--page-gutter);
+  }
 }
