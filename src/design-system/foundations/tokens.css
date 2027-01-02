@@ -38,6 +38,7 @@
   --archive-width: 1100px;
   --control-border: #61748d;
   --section-border: var(--control-border);
+  --section-divider-width: 2px;
   --font-mono: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
   --focus-ring-width: 2px;
   --focus-ring-offset: 3px;

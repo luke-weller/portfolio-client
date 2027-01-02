@@ -175,7 +175,7 @@ test("whole visitor journey uses visible navigation, keyboard and direct links",
 test("editorial composition adapts through phone, tablet and wide desktop",async({page},info)=>{
   test.skip(info.project.name!=="chromium-desktop","Chromium viewport sweep complements the mobile projects.");
   test.setTimeout(120_000);
-  for(const width of [320,390,768,899,900,1024,1365,1920]){
+  for(const width of [320,390,700,701,768,899,900,1024,1365,1920]){
     await page.setViewportSize({width,height:900});
     await page.goto("/");
     await expect(page.getByRole("heading",{name:"Luke Weller",exact:true})).toBeVisible();
@@ -186,14 +186,18 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     const sizes=await nav.getByRole("link").evaluateAll(els=>els.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})));
     expect(sizes.every(size=>size.width>=44&&size.height>=44)).toBeTruthy();
     const heroBoundary=await page.locator(".portfolio-main").evaluate(el=>({top:getComputedStyle(el).borderTopWidth,space:getComputedStyle(el).paddingTop}));
-    expect(heroBoundary.top).toBe("1px");
+    expect(heroBoundary.top).toBe("2px");
     expect(parseFloat(heroBoundary.space)).toBeGreaterThanOrEqual(24);
     const order=await page.locator(".portfolio-main > section").evaluateAll(sections=>sections.map(section=>section.id));
     expect(order).toEqual(["work","experience","about"]);
-    const sectionBounds=await page.locator(".portfolio-main > section").evaluateAll(items=>items.map(el=>({space:getComputedStyle(el).paddingTop,border:getComputedStyle(el).borderTopStyle})));
-    expect(sectionBounds.slice(1).every(x=>x.border==="solid"&&parseFloat(x.space)>=32)).toBeTruthy();
+    const sectionBounds=await page.locator(".portfolio-main > section").evaluateAll(items=>items.map(el=>({space:getComputedStyle(el).paddingTop,border:getComputedStyle(el).borderTopWidth})));
+    expect(sectionBounds.slice(1).every(x=>x.border==="2px"&&parseFloat(x.space)>=32)).toBeTruthy();
     const dividers=await page.evaluate(()=>({section:getComputedStyle(document.querySelector(".portfolio-main")!).borderTopColor,item:getComputedStyle(document.querySelector(".card-list > li + li")!).borderTopColor}));
     expect(dividers.section).not.toBe(dividers.item);
+    const boundaries=await page.locator(".ds-primary-nav, .portfolio-main, .portfolio-main > .ds-section + .ds-section, #work .card-list > li + li, .portfolio-footer").evaluateAll(items=>items.map(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right})));
+    expect(boundaries.every(b=>width<=700?Math.abs(b.left)<1&&Math.abs(b.right-width)<1:b.left>0&&b.right<width)).toBeTruthy();
+    const contentAlignment=await page.locator("#work .portfolio-card__heading").evaluateAll(items=>items.map(el=>el.getBoundingClientRect().left));
+    expect(contentAlignment.every(x=>Math.abs(x-contentAlignment[0]!)<1)).toBeTruthy();
     await expect(page.getByText(/Editorial preview:/)).toHaveCount(0);
     await expect(page.locator("#work .ds-metadata-list")).toHaveCount(0);
     await expect(page.getByRole("button",{name:"Download résumé"})).toHaveCount(0);
@@ -346,6 +350,15 @@ test("work and experience use one record pattern, with single separators and a s
   const first=page.locator("main > .card-list > li").first();
   await expect(first).toBeVisible();
   expect(await first.evaluate(el=>getComputedStyle(el).borderTopWidth)).toBe("0px");
+  const archiveBoundaries=await page.locator("main > .ds-page-header, main > .card-list > li + li").evaluateAll(items=>items.map(el=>({
+    left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,
+    border:el.matches(".ds-page-header")?getComputedStyle(el).borderBottomWidth:getComputedStyle(el).borderTopWidth
+  })));
+  expect(archiveBoundaries[0]!.border).toBe("2px");
+  expect(archiveBoundaries.slice(1).every(b=>b.border==="1px")).toBeTruthy();
+  const width=page.viewportSize()!.width;
+  expect(archiveBoundaries.every(b=>width<=700?Math.abs(b.left)<1&&Math.abs(b.right-width)<1:b.left>0&&b.right<width)).toBeTruthy();
+  await noPageOverflow(page);
 });
 
 

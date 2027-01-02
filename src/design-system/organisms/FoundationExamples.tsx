@@ -33,7 +33,7 @@ export function PageLayoutExample() {
         <div className="ds-rhythm-group"><Text variant="meta">First content group</Text></div>
         <div className="ds-rhythm-group"><Text variant="meta">Next content group</Text></div>
       </div>
-      <figcaption><Text variant="meta">Dashed edge to content: fluid page gutter. Gap between groups: shared section spacing. The example uses the actual spacing tokens.</Text></figcaption>
+      <figcaption><Text variant="meta">Dashed edge to content: fluid page gutter. Gap between groups: shared section spacing; the 2px section boundary is stronger than a 1px record separator. On narrow portfolio pages, dividers extend to the viewport edges.</Text></figcaption>
     </figure>
   </Panel>;
 }

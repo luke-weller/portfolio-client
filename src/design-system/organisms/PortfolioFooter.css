@@ -1,5 +1,5 @@
 .portfolio-footer {
-  border-top:1px solid var(--section-border);
+  border-top:var(--section-divider-width) solid var(--section-border);
   padding-block:var(--space-5);
   display:grid;
   gap:var(--space-3);
