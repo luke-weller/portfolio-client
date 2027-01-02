@@ -1,6 +1,6 @@
 import {useId} from "react";
 import "./PortfolioCard.css";
-import Link from "../atoms/Link";
+import Link, {LinkArrow} from "../atoms/Link";
 import {Heading,Text} from "../atoms/Primitives";
 import type {PortfolioCard} from "../../types/portfolio";
 
@@ -13,10 +13,10 @@ function PortfolioCardComponent({period,title,location,description,href,headingL
       <Heading id={id+"-title"} level={headingLevel} variant="item" className="portfolio-card__title">
         {href?<Link href={href} variant="bare" showArrow={false} className="portfolio-card__link">{title}</Link>:title}
       </Heading>
-      {interactive&&<span aria-hidden="true" className="portfolio-card__arrow">{href?.startsWith("/")?"→":"↗"}</span>}
+      {href&&<LinkArrow href={href} className="portfolio-card__arrow"/>}
     </div>
     <div className="portfolio-card__meta">
-      <Text variant="meta" className="portfolio-card__period">{period}</Text>
+      <Text variant="meta">{period}</Text>
       {location&&<Text variant="meta">{location}</Text>}
     </div>
     {description&&<Text className="portfolio-card__description">{description}</Text>}

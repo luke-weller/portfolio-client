@@ -1,3 +1,4 @@
+import "./DesignSystemPage.css";
 import {useEffect,useState} from "react";
 import registry from "../foundations/token-registry.json";
 import {ArchiveTemplate,ContentSection,Heading,Text,Button,Link,BrandIcon,MetadataList,Actions,Panel,FilterGroup,PortfolioCard,StepSimulation,RelatedLink,CardSection,ArticleSection,ReferenceList,DirectoryList,Disclosure,ColourSwatches,PageLayoutExample,ResponsiveExamples,MotionExamples,ReadingExample} from "../index";
@@ -47,6 +48,17 @@ type ChapterId=typeof chapters[number]["id"];
 function TokenList({groups,label}:{groups:readonly string[];label:string}) {
   return <ReferenceList label={label} entries={registry.tokens.filter(token=>groups.includes(token.group)).map(token=>({key:token.name,label:token.label,value:<span className="ds-token-name">{token.name} · {token.value}</span>,description:token.usage}))}/>;
 }
+function ActionStateExample() {
+  const [sampleAction,setSampleAction]=useState("Ready");
+  return <Panel><Heading level={3} variant="item">Actions and navigation states</Heading><Text>Use a Button for an action, a Link for navigation. One primary action per group is a useful default; disable an action only when it cannot be performed.</Text>
+      <Actions><Button variant="primary" onClick={()=>setSampleAction("Primary action selected")}>Primary action</Button><Button onClick={()=>setSampleAction("Ready")}>Secondary action</Button><Button disabled>Unavailable</Button><Button variant="primary" disabled>Disabled primary</Button><Link href="/" variant="secondary">Internal link</Link><Link href="https://github.com/luke-weller">External link</Link></Actions>
+      <Text role="status" variant="meta">Sample interaction: {sampleAction}</Text><Text>Hover or focus a control, press Tab to see its focus indicator, or select an available button to change the example state.</Text>
+    </Panel>;
+}
+function CompositionStateExample() {
+  const [selection,setSelection]=useState<typeof choices[number]>("All");
+  return <Panel><Text>Combine atoms for one purpose. Use the same record for experience and projects; use text labels for meaningful status.</Text><MetadataList label="Example skills" values={["Design","Engineering","Research"]}/><Actions><Link href="/experience">View experience</Link><Link href="/work" variant="secondary">View projects</Link></Actions><FilterGroup label="Example filters" values={choices} value={selection} onChange={setSelection}/><Text role="status" variant="meta">Selected filter: {selection}</Text></Panel>;
+}
 export function DesignSystemPage({section=""}:{section?:string}) {
   const [hash,setHash]=useState(()=>window.location.hash.slice(1));
   useEffect(()=>{
@@ -61,8 +73,6 @@ export function DesignSystemPage({section=""}:{section?:string}) {
     if(section==="organisms"&&hash==="form-workflow")window.history.replaceState(null,"","/design-system/organisms");
   },[legacyHash,section,hash]);
   const chapter=chapters.find(item=>item.id===selectedId);
-  const [selection,setSelection]=useState<typeof choices[number]>("All");
-  const [sampleAction,setSampleAction]=useState("Ready");
   if(!chapter)return <ArchiveTemplate title="Design library" intro="A practical guide to the reusable visual language and components behind this portfolio." className="ds-library-overview">
     {section&&<Text>That library section was not found. Choose a topic below.</Text>}
     <DirectoryList label="Atomic design hierarchy" entries={chapters.filter(item=>item.parent===null).map(item=>({href:"/design-system/"+item.id,label:item.label,description:item.description}))}/>
@@ -88,7 +98,8 @@ export function DesignSystemPage({section=""}:{section?:string}) {
         <Disclosure label="Page layout rules"><ReferenceList label="Page layout rules" entries={[
           {key:"shell",label:"Site and home",value:tokenValues["--max-width"],description:"Maximum width for shared navigation and homepage. Centre the shell and use fluid gutters; do not stretch content to fill every pixel."},
           {key:"archive",label:"Collections",value:tokenValues["--archive-width"],description:"Maximum archive width. Reuse the collection organism and let record content determine its layout."},
-          {key:"article",label:"Detail and library",value:tokenValues["--content-width"],description:"Maximum width for detail media and the library. Article prose uses a centred 65ch reading track, and figures and comparisons may use the wider track."},
+          {key:"article",label:"Detail and library",value:tokenValues["--content-width"],description:"Maximum width for detail media and the library. Article prose uses a centred reading track, and figures and comparisons may use the wider track."},
+          {key:"reading",label:"Reading measure",value:tokenValues["--reading-width"],description:"The shared maximum prose width used in editorial details, regular paragraphs and card descriptions."},
           {key:"gutter",label:"Page gutter",value:"16–48px nominal",description:"Fluid shared horizontal inset. Use the page-gutter token, not separate margins for devices or individual pages."},
           {key:"rhythm",label:"Section rhythm",value:"32–48px nominal",description:"Use the section-gap token between major groups. A stronger section boundary and a quieter item separator communicate hierarchy without double borders."}
         ]}/></Disclosure>
@@ -143,15 +154,12 @@ export function DesignSystemPage({section=""}:{section?:string}) {
       ]}/>
       <Disclosure label="Font and type token registry"><TokenList groups={["typography"]} label="Typography tokens"/></Disclosure>
     </ContentSection>,
-    atoms:<ContentSection id="atoms" title="Atomic controls"><Panel><Heading level={3} variant="item">Actions and navigation states</Heading><Text>Use a Button for an action, a Link for navigation. One primary action per group is a useful default; disable an action only when it cannot be performed.</Text>
-      <Actions><Button variant="primary" onClick={()=>setSampleAction("Primary action selected")}>Primary action</Button><Button onClick={()=>setSampleAction("Ready")}>Secondary action</Button><Button disabled>Unavailable</Button><Button variant="primary" disabled>Disabled primary</Button><Link href="/" variant="secondary">Internal link</Link><Link href="https://github.com/luke-weller">External link</Link></Actions>
-      <Text role="status" variant="meta">Sample interaction: {sampleAction}</Text><Text>Hover or focus a control, press Tab to see its focus indicator, or select an available button to change the example state.</Text>
-    </Panel>
+    atoms:<ContentSection id="atoms" title="Atomic controls"><ActionStateExample/>
       <Text>Selected is reserved for the filter group's toggle buttons in Molecules. Links never have a disabled state.</Text>
       <Panel><Heading level={3} variant="item">Text and icons</Heading><Text>Use Heading and Text for semantic type and clear reading order.</Text><Text><BrandIcon platform="github"/> GitHub · <BrandIcon platform="linkedin"/> LinkedIn</Text><Text>Decorative icons are hidden from screen readers; icon-only links need an accessible name.</Text><Link href="/design-system/typography">Typography foundations</Link></Panel>
     </ContentSection>,
     molecules:<ContentSection id="molecules" title="Shared compositions">
-      <Panel><Text>Combine atoms for one purpose. Use the same record for experience and projects; use text labels for meaningful status.</Text><MetadataList label="Example skills" values={["Design","Engineering","Research"]}/><Actions><Link href="/experience">View experience</Link><Link href="/work" variant="secondary">View projects</Link></Actions><FilterGroup label="Example filters" values={choices} value={selection} onChange={setSelection}/><Text role="status" variant="meta">Selected filter: {selection}</Text></Panel>
+      <CompositionStateExample/>
       <ContentSection id="record-states" title="Record states" headingLevel={3}>
         <Text>Projects, experience and education use the same record. Optional metadata and descriptions are content, not new visual styles. A connected record has one title link and a full-record target. Hover is a subtle surface on pointer devices; keyboard focus has one persistent outline; pressing has a temporary surface. There is no selected state for a link that navigates to another page. Non-interactive records have no arrow or focus target.</Text>
         <PortfolioCard period="Example role" title="Product discovery workshop" description="The same record used for experience and projects." href="/experience"/>
@@ -159,7 +167,7 @@ export function DesignSystemPage({section=""}:{section?:string}) {
       </ContentSection>
       <Disclosure label="Actual molecule inventory"><ReferenceList label="Molecules in use" entries={moleculeInventory}/></Disclosure>
     </ContentSection>,
-    organisms:<ContentSection id="organisms" title="Complete interactions"><Text>Organisms coordinate a complete interaction. Keep the state local to the interaction and pass business information in as data.</Text><CardSection id="collection-example" title="Card collection" headingLevel={3} items={[{period:"Example",title:"A reusable collection",description:"The same section composition used on the homepage.",href:"/work"}]} action={{href:"/work",label:"Browse projects"}}/><ArticleSection id="article-example" headingLevel={3} content={{heading:"Article content",paragraphs:["The same content composition used in position write-ups and case studies."],bullets:["Text and supporting evidence stay in a consistent reading order."],comparison:{headers:["Context","Example decision"],rows:[["Mobile comparison","Stack related values"]]}}}/><StepSimulation steps={[{title:"Understand",description:"Identify the problem."},{title:"Validate",description:"Test the solution."}]}/><RelatedLink label="Example related navigation" title="Browse experience" href="/experience"/>
+    organisms:<ContentSection id="organisms" title="Complete interactions"><Text>Organisms coordinate a complete interaction. Keep the state local to the interaction and pass business information in as data.</Text><CardSection id="collection-example" title="Card collection" headingLevel={3} items={[{period:"Example",title:"A reusable collection",description:"The same section composition used on the homepage.",href:"/work"}]} action={{href:"/work",label:"Browse projects"}}/><ArticleSection id="article-example" headingLevel={3} content={{heading:"Article content",paragraphs:["The same content composition used in position write-ups and case studies."],bullets:["Text and supporting evidence stay in a consistent reading order."],comparison:{headers:["Context","Example decision"],rows:[["Mobile comparison","Stack related values"]]}}}/><StepSimulation headingLevel={3} steps={[{title:"Understand",description:"Identify the problem."},{title:"Validate",description:"Test the solution."}]}/><RelatedLink label="Example related navigation" title="Browse experience" href="/experience"/>
       <Disclosure label="Actual organism inventory"><ReferenceList label="Organisms in use" entries={organismInventory}/></Disclosure>
     </ContentSection>,
     templates:<ContentSection id="templates" title="Reusable page layouts">

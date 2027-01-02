@@ -9,7 +9,6 @@ type ProfilePanelProps={
   actions?:ReactNode;
 };
 
-/** A short, content-led introduction; navigation belongs to the site shell. */
 export default function ProfilePanel({name,title,summary,actions}:ProfilePanelProps) {
   return <header className="profile-intro">
     <Heading level={1} variant="title">{name}</Heading>

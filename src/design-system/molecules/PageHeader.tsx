@@ -1,3 +1,4 @@
+import "./PageHeader.css";
 import {Heading,Text} from "../atoms/Primitives";
 
 export function PageHeader({title,meta,intro,variant="archive"}:{title:string;meta?:string|undefined;intro?:string|undefined;variant?:"archive"|"detail"}) {

@@ -2,10 +2,7 @@ import {test,expect} from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 
-// A missing reference fails CI. Never learn or update snapshots automatically.
-// A manually requested feature-branch preflight can capture review candidates
-// without failing for intentional design differences. PRs and protected branch
-// runs remain strict, with no automatic reference acceptance.
+// Capture-only mode is limited to feature preflight; never auto-accept references.
 const cases=[{name:"home",route:"/"},{name:"role-detail",route:"/experience/levrx-full-stack-engineer"},{name:"experience-archive",route:"/experience"},{name:"work-archive",route:"/work"},{name:"earlier-career",route:"/experience/earlier-career"},{name:"relocation",route:"/experience/relocation"},{name:"case-study",route:"/work/example-order-status"},{name:"style-guide-controls",route:"/design-system/atoms",section:"#atoms"},{name:"library-directory",route:"/design-system"},{name:"foundations-directory",route:"/design-system/foundations"},{name:"colour-foundations",route:"/design-system/colours",section:"#colours"},{name:"typography-foundations",route:"/design-system/typography",section:"#typography"},{name:"home-about",route:"/#about",section:"#about"},{name:"about-page",route:"/about"},{name:"record-states",route:"/design-system/molecules",section:"#record-states"},{name:"home-experience",route:"/#experience",section:"#experience"},{name:"spacing-foundations",route:"/design-system/spacing",section:"#spacing"},{name:"layout-foundations",route:"/design-system/layout",section:"#layout",fitSection:true},{name:"responsive-foundations",route:"/design-system/layout",section:"#responsive",fitSection:true},{name:"motion-foundations",route:"/design-system/layout",section:"#motion",fitSection:true},{name:"layout-acceptance",route:"/design-system/layout",section:"#layout-checks",fitSection:true},{name:"role-skills",route:"/experience/levrx-full-stack-engineer",section:"#role-context"},{name:"case-methods",route:"/work/example-order-status",section:"#methods"}] as const;
 for(const example of cases){
   test("visual reference "+example.name,async({page},info)=>{
@@ -18,8 +15,7 @@ for(const example of cases){
     const candidate=path.join("test-results/visual-candidates",info.project.name,filename);
     fs.mkdirSync(path.dirname(candidate),{recursive:true});
     const section="section" in example?page.locator(example.section):null;
-    // A tall section capture must include its heading below the real sticky header.
-    // Fit the viewport vertically without altering the page styles or responsive width.
+    // Fit tall sections below the real sticky header without changing width.
     if(section && "fitSection" in example && example.fitSection){
       const viewport=page.viewportSize()!;
       const contentHeight=await section.evaluate(el=>el.getBoundingClientRect().height);

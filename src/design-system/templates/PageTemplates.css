@@ -9,7 +9,6 @@
   margin-inline:auto;
   padding-inline:var(--page-gutter);
 }
-/* Sticky, in-flow navigation is compact and never overlays target content. */
 .portfolio-site__header {
   position:sticky;
   top:0;
@@ -46,51 +45,15 @@
   padding-top:var(--space-8);
 }
 
-.portfolio-footer {
-  border-top:1px solid var(--section-border);
-  padding-block:var(--space-5);
-  display:grid;
-  gap:var(--space-3);
-  min-width:0;
-}
-.portfolio-footer__utilities {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:var(--space-3);
-}
-.portfolio-footer__socials {
-  display:flex;
-  gap:var(--space-2);
-  margin:0;
-  padding:0;
-  list-style:none;
-}
-.portfolio-footer__social {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:var(--target-size);
-  min-height:var(--target-size);
-  border-radius:var(--radius-sm);
-  color:var(--text-secondary);
-}
-.portfolio-footer__social svg {width:1.35rem;height:1.35rem;fill:currentColor;}
-@media (hover:hover) and (pointer:fine) {.portfolio-footer__social:hover {background:var(--surface-hover);color:var(--accent);}}
-.portfolio-footer__credits {max-width:65ch;overflow-wrap:anywhere;}
-
-/* The skip link is visible only when reached by keyboard navigation. */
 .ds-skip-link {
   position:absolute;top:var(--space-2);left:var(--page-gutter);z-index:10;
   clip-path:inset(50%);white-space:nowrap;
 }
 .ds-skip-link:focus {clip-path:none;background:var(--bg-primary);}
 
-/* Editorial detail: the reading track is shared by the title, text and
-   navigation. Wider evidence stays in the same semantic reading order.
-   The side tracks naturally collapse when the viewport is narrow. */
-.ds-archive--detail {
+.ds-archive {width:min(100%,var(--archive-width));margin:0 auto;padding:var(--space-6) var(--page-gutter);min-width:0;max-width:100%;}
+
+.ds-archive.ds-archive--detail {
   max-width:calc(var(--content-width) + 2 * var(--page-gutter));
   padding-block-start:var(--section-gap);
 }
@@ -126,4 +89,14 @@
 .ds-detail .ds-section ul:not(.ds-metadata-list):not(.card-list) {
   margin:0;padding-inline-start:var(--space-6);
   line-height:var(--line-copy);color:var(--text-secondary);
+}
+
+.ds-archive > .ds-actions + .card-list { margin-top:var(--space-6); }
+#main-content:focus {outline:none;}
+#main-content:focus-visible h1 {text-decoration:underline;text-decoration-color:var(--focus-color);text-decoration-thickness:var(--focus-ring-width);text-underline-offset:.22em;}
+.ds-archive > .card-list + .ds-section,
+.ds-archive > .ds-section + .ds-section {
+  margin-top:var(--section-gap);
+  padding-top:var(--space-8);
+  border-top:1px solid var(--section-border);
 }

@@ -12,8 +12,7 @@ const foundationRoutes=["colours","spacing","typography","layout"].map(section=>
 const libraryRoutes=[...libraryLayers,...foundationRoutes];
 const pageRoutes=["/","/about","/experience",detail,earlier,move,"/work",sample,"/design-system",...libraryRoutes];
 const noPageOverflow=async(page:Page)=>{
-  // Navigation can briefly report stale scroll geometry while WebKit completes layout.
-  // Use the same one-pixel limit, but wait for the rendered page to settle.
+  // WebKit may briefly report stale scroll geometry after navigation.
   await expect.poll(async()=>page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth),{
     message:page.url()+" page width",timeout:3000
   }).toBeLessThanOrEqual(1);
@@ -235,8 +234,7 @@ test("automated WCAG A/AA accessibility checks across actual routes",async({page
 });
 
 test("production-shaped hostname hides fictional work but retains public style guide",async({page})=>{
-  // Serve exact built assets in a reserved, synthetic hostname. No live
-  // domain requests, credentials, or production writes.
+  // Synthetic hostname: no live production requests.
   const root=path.resolve("build");
   const mime:Record<string,string>={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".svg":"image/svg+xml"};
   await page.route("http://portfolio-production.invalid/**",async route=>{
@@ -606,4 +604,27 @@ test("editorial details have a shared reading track and wider evidence",async({p
   await page.goto("/work");
   await expect(page.locator("main > article")).toHaveCount(0);
   await expect(page.locator(".ds-page-header--archive")).toBeVisible();
+});
+
+
+test("library examples keep local state and walkthrough headings are correctly nested",async({page})=>{
+  await page.goto("/design-system/atoms");
+  await page.getByRole("button",{name:"Primary action",exact:true}).click();
+  await expect(page.getByRole("status")).toHaveText("Sample interaction: Primary action selected");
+  await page.goto("/design-system/molecules");
+  await page.getByRole("button",{name:"Professional",exact:true}).click();
+  await expect(page.getByRole("status")).toHaveText("Selected filter: Professional");
+  await page.goto("/design-system/organisms");
+  const demo=page.getByRole("region",{name:"Interactive simulation"});
+  await expect(demo.getByRole("heading",{name:"Try the workflow",level:3})).toBeVisible();
+  await expect(demo.getByRole("heading",{name:"Understand",level:4})).toBeVisible();
+  await demo.getByRole("button",{name:"Next",exact:true}).click();
+  await expect(demo.getByRole("heading",{name:"Validate",level:4})).toBeVisible();
+  await page.goto(sample);
+  const studyDemo=page.getByRole("region",{name:"Interactive simulation"});
+  await expect(studyDemo.getByRole("heading",{name:"Try the workflow",level:2})).toBeVisible();
+  await expect(studyDemo.getByRole("heading",{level:3})).toBeVisible();
+  const internal=page.getByRole("link",{name:"← Projects",exact:true});
+  await expect(internal).toHaveAttribute("href","/work");
+  await noPageOverflow(page);
 });

@@ -1,3 +1,4 @@
+import "./PortfolioFooter.css";
 import type {ReactNode} from "react";
 import type {ParagraphContent,SocialLink} from "../../types/portfolio";
 import Link from "../atoms/Link";

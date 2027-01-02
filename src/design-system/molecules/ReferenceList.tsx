@@ -1,5 +1,6 @@
+import "./ReferenceList.css";
 import type {ReactNode} from "react";
-import Link from "../atoms/Link";
+import Link, {LinkArrow} from "../atoms/Link";
 import {Text} from "../atoms/Primitives";
 
 type ReferenceEntry={key:string;label:ReactNode;value?:ReactNode;description:ReactNode};
@@ -14,7 +15,7 @@ export function DirectoryList({entries,label}:{entries:readonly DirectoryEntry[]
   return <ul className="ds-directory-list" aria-label={label}>{entries.map(entry=><li key={entry.href}>
     <Link href={entry.href} variant="bare" showArrow={false} className="ds-directory-link">
       <span><Text as="span" className="ds-directory-label">{entry.label}</Text><Text as="span" variant="meta">{entry.description}</Text></span>
-      <span className="ds-directory-arrow" aria-hidden="true">→</span>
+      <LinkArrow href={entry.href} className="ds-directory-arrow"/>
     </Link>
   </li>)}</ul>;
 }

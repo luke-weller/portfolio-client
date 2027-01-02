@@ -1,8 +1,8 @@
+import "./ResponsiveComparison.css";
 import type {ArticleContent} from "../../types/portfolio";
 import {ReferenceList} from "./ReferenceList";
 import {Text} from "../atoms/Primitives";
 
-/** One paired-evidence pattern: a semantic table when the container has room, stacked relationships otherwise. */
 export function ResponsiveComparison({label, headers, rows}: {
   label: string;
 } & NonNullable<ArticleContent["comparison"]>) {
