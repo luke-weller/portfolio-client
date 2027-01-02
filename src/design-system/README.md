@@ -3,7 +3,7 @@
 One implementation, one theme. The library demonstrates components used by the portfolio, not speculative future functionality. Its directory and reference jumps reuse CardList and PortfolioCard. Every actual component has a named reference, its real variants and supported states, and a live example or link to the actual component in context.
 
 ## Structure
-- **Foundations:** eleven semantic colour roles (one new alias, no new palette colour), five type sizes, system font, 4px spacing base, responsive content and archive widths, focus and motion. Preserve navy and blue, use two text levels, and reserve accent for navigation and interaction. Add status colours only when an actual feature needs them.
+- **Foundations:** eleven semantic colour roles, five type sizes, system font, 4px spacing base, responsive content and archive widths, focus and motion. Use a warm light canvas, two dark text levels, and reserve accent for navigation and interaction. Add status colours only when an actual feature needs them.
 - **Atoms:** heading, text, link (with a shared decorative direction indicator), button and brand icon. Use native semantic controls, sufficient contrast and visible keyboard focus.
 - **Molecules:** portfolio record, plain metadata list, actions, panels, figures, sections, filter group, related links, reference lists, responsive comparison, swatches, proportion bars and disclosure.
 - **Organisms:** record collection and section, article, profile, navigation, footer and interactive step walkthrough.
@@ -34,7 +34,7 @@ The layout chapter defines measurable page width and spacing rules from the actu
 
 Foundations use the same visible components for practical demonstrations: proportion bars show actual token values, compact/wide diagrams explain record composition, a real comparison reacts to its container, and shared controls demonstrate focus, motion and readable enlarged text. Detailed rules remain available in disclosures.
 
-The primary text is #e2e8f0 against the existing #0b1220 canvas. Large title and section headings share the -0.015em tracking token; body text, metadata and item headings keep natural tracking. The existing five size roles, system font, softer supporting text and accent remain unchanged.
+The editorial candidate uses #19232f primary text on #faf9f6, #4b5563 supporting text and #1d4ed8 accent. Large title and section headings share the -0.015em tracking token; body text, metadata and item headings keep natural tracking. Five size roles and the system font remain; the larger page-title range helps distinguish introductions from section headings.
 
 The shared detail template deliberately differs from list browsing: the article opens with more whitespace, a title, metadata and lead, then uses the section rhythm rather than repeated dividers. The 65ch reading track centres prose; figures, comparisons, reference collections and related navigation can occupy the existing 760px content width using the same grid. At narrow widths both tracks become one, preserving semantic order and reflow.
 

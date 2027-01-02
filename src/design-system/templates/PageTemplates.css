@@ -23,9 +23,9 @@
 .portfolio-layout {
   width:min(100%,var(--max-width));
   margin-inline:auto;
-  padding:var(--space-6) var(--page-gutter) 0;
+  padding:var(--space-8) var(--page-gutter) 0;
   display:grid;
-  gap:var(--section-gap);
+  gap:var(--space-6);
   align-content:start;
   min-width:0;
 }
@@ -44,6 +44,7 @@
   border-top:var(--section-divider-width) solid var(--section-border);
   padding-top:var(--space-8);
 }
+.portfolio-main {padding-top:var(--space-6);}
 
 .ds-skip-link {
   position:absolute;top:var(--space-2);left:var(--page-gutter);z-index:10;
@@ -72,7 +73,7 @@
 .ds-detail > .ds-page-header {
   gap:var(--space-4);
   margin-bottom:0;
-  padding-bottom:var(--space-8);
+  padding-bottom:var(--space-6);
 }
 .ds-detail .ds-page-header .ds-text--lead {color:var(--text-primary);}
 .ds-detail > .ds-section {

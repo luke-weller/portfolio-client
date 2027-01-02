@@ -14,6 +14,6 @@
 .ds-nav li+li {border-left:1px solid var(--surface-border);padding-left:var(--space-3);}
 .ds-nav a {overflow-wrap:anywhere;}
 @media(max-width:600px) {
-  .ds-primary-nav ul {gap:0 var(--space-1);}
+  .ds-primary-nav ul {gap:0 var(--space-1);justify-content:space-between;}
   .ds-primary-nav a {padding-inline:var(--space-2);font-size:var(--type-sm);}
 }

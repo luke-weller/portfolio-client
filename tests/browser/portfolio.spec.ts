@@ -28,6 +28,7 @@ test("hero contact action has balanced vertical spacing",async({page})=>{
   await expect(action).toHaveClass("app-link");
   await expect(action).toHaveCSS("min-height","44px");
   await expect(action.locator(".ds-link-arrow")).toHaveAttribute("aria-hidden","true");
+  await expect(action.locator(".ds-link-arrow svg")).toHaveAttribute("focusable","false");
   const spacing=await hero.evaluate(el=>{
     const role=el.querySelector(".profile-intro__role")!.getBoundingClientRect();
     const summary=el.querySelector(".profile-intro__role + .ds-text")!.getBoundingClientRect();
@@ -87,8 +88,10 @@ test("home → role → archive, with a recoverable unknown role",async({page})=
 test("featured roles, relocation and earlier-career page preserve the full history",async({page})=>{
   await page.goto("/");
   const cards=page.locator("#experience .portfolio-card");
-  await expect(cards).toHaveCount(5);
-  await expect(cards.nth(1).getByRole("link",{name:"Moving from England to America"})).toHaveAttribute("href",move);
+  await expect(cards).toHaveCount(3);
+  await expect(cards.locator("a")).toHaveCount(3);
+  expect(await cards.locator("a").evaluateAll(links=>links.map(link=>link.getAttribute("href")))).toEqual([detail,"/experience/netcompany-software-developer-consultant","/experience/flight-centre-ux-designer"]);
+  await expect(cards.locator(`a[href="${move}"]`)).toHaveCount(0);
   await expect(cards.locator(".ds-metadata-list")).toHaveCount(0);
   await expect(cards.getByRole("link",{name:"Earlier Career",exact:true})).toHaveCount(0);
   await page.getByRole("link",{name:"See full experience",exact:true}).click();
@@ -206,7 +209,7 @@ test("inline links use strong primary text and persistent keyboard focus rather 
   await expect(example).toBeVisible();
   await expect(example).toHaveCSS("text-decoration-line","none");
   await expect(example).toHaveCSS("font-weight","700");
-  await expect(example).toHaveCSS("color","rgb(226, 232, 240)");
+  await expect(example).toHaveCSS("color","rgb(25, 35, 47)");
   await page.keyboard.press("Tab");
   await example.focus();
   await expect(example).toBeFocused();
@@ -317,8 +320,14 @@ test("editorial composition adapts through phone, tablet and wide desktop",async
     const recordWidth=await work.evaluate(el=>({width:el.clientWidth,root:parseFloat(getComputedStyle(document.documentElement).fontSize)}));
     expect(recordColumns).toBe(recordWidth.width>=50*recordWidth.root?2:1);
     if(width<=390){
-      expect(await page.locator("#work-heading").evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(490);
-      expect(await page.locator("#work .portfolio-card").first().evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(620);
+      const visibleNav=await nav.getByRole("link").evaluateAll(links=>links.map(link=>{
+        const rect=link.getBoundingClientRect();
+        return {left:rect.left,right:rect.right,top:rect.top};
+      }));
+      expect(visibleNav).toHaveLength(4);
+      expect(visibleNav.every(link=>link.left>=0&&link.right<=width&&Math.abs(link.top-visibleNav[0]!.top)<1)).toBeTruthy();
+      expect(await page.locator("#work-heading").evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(440);
+      expect(await page.locator("#work .portfolio-card").first().evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(550);
     }
     expect(await page.locator("#work-heading").evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(900);
     await noPageOverflow(page);
@@ -568,7 +577,7 @@ test("foundation samples keep their names, values and explanations together",asy
   const canvas=core.locator(".ds-reference-row").first();
   await expect(canvas.locator("dt")).toHaveText("Canvas");
   await expect(canvas.locator("dd")).toContainText("--bg-primary");
-  await expect(canvas.locator("dd")).toContainText("#0b1220");
+  await expect(canvas.locator("dd")).toContainText("#faf9f6");
   await expect(canvas.locator("dd")).toContainText("Default page and component background.");
   await expect(canvas.locator(".ds-swatch-colour")).toHaveAttribute("aria-hidden","true");
   await expect(canvas.locator(".ds-swatch-colour")).toBeVisible();
@@ -671,12 +680,12 @@ test("foundation diagrams and live examples use the shared components and adapt 
 });
 
 
-test("brighter primary text and tighter headings preserve the shared typography rules",async({page})=>{
+test("editorial primary text and tighter headings preserve the shared typography rules",async({page})=>{
   await page.goto("/");
   const title=page.getByRole("heading",{name:"Luke Weller",exact:true});
   const section=page.getByRole("heading",{name:"Selected projects",exact:true});
-  await expect(title).toHaveCSS("color","rgb(226, 232, 240)");
-  await expect(section).toHaveCSS("color","rgb(226, 232, 240)");
+  await expect(title).toHaveCSS("color","rgb(25, 35, 47)");
+  await expect(section).toHaveCSS("color","rgb(25, 35, 47)");
   for(const heading of [title,section]){
     const metrics=await heading.evaluate(el=>{const css=getComputedStyle(el);return {font:parseFloat(css.fontSize),tracking:parseFloat(css.letterSpacing)};});
     expect(metrics.tracking/metrics.font).toBeCloseTo(-.015,3);

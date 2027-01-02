@@ -1,57 +1,58 @@
 {
+  "colorScheme": "light",
   "tokens": [
     {
       "name": "--bg-primary",
-      "value": "#0b1220",
+      "value": "#faf9f6",
       "group": "colour",
       "label": "Canvas",
       "usage": "Default page and component background."
     },
     {
       "name": "--text-primary",
-      "value": "#e2e8f0",
+      "value": "#19232f",
       "group": "colour",
       "label": "Primary text",
       "usage": "Headings, important labels and active controls."
     },
     {
       "name": "--text-secondary",
-      "value": "#a8b3c7",
+      "value": "#4b5563",
       "group": "colour",
       "label": "Supporting text",
       "usage": "Body copy, metadata, hints and inactive control labels."
     },
     {
       "name": "--surface-hover",
-      "value": "rgba(39, 52, 74, 0.5)",
+      "value": "rgba(25, 35, 47, .08)",
       "group": "colour",
       "label": "Interactive surface",
       "usage": "Hover and pressed background for interactive components."
     },
     {
       "name": "--surface-border",
-      "value": "rgba(148, 163, 184, 0.24)",
+      "value": "rgba(25, 35, 47, .16)",
       "group": "colour",
       "label": "Decorative separation",
       "usage": "Subtle separators between records and panel boundaries."
     },
     {
       "name": "--accent",
-      "value": "#67d3ff",
+      "value": "#1d4ed8",
       "group": "colour",
       "label": "Accent",
       "usage": "Links, primary actions, selected state and keyboard focus; not decorative headings."
     },
     {
       "name": "--accent-soft",
-      "value": "rgba(56, 189, 248, 0.18)",
+      "value": "rgba(29, 78, 216, .08)",
       "group": "colour",
       "label": "Accent surface",
       "usage": "Selected filter controls."
     },
     {
       "name": "--surface-subtle",
-      "value": "rgba(39, 52, 74, .25)",
+      "value": "rgba(25, 35, 47, .035)",
       "group": "colour",
       "label": "Surface",
       "usage": "Neutral record interaction and inactive control surfaces."
@@ -93,17 +94,17 @@
     },
     {
       "name": "--type-section",
-      "value": "clamp(1.625rem, 2.2vw, 1.875rem)",
+      "value": "clamp(1.625rem, 2.2vw, 2rem)",
       "group": "typography",
       "label": "Section heading",
       "usage": "Fluid, prominent headings separating major sections."
     },
     {
       "name": "--type-title",
-      "value": "clamp(2rem, 5vw, 3rem)",
+      "value": "clamp(2.5rem, 5vw, 3.5rem)",
       "group": "typography",
       "label": "Page title",
-      "usage": "Responsive article and archive title."
+      "usage": "Responsive page title; the most prominent heading in a page."
     },
     {
       "name": "--heading-tracking",
@@ -121,10 +122,10 @@
     },
     {
       "name": "--line-copy",
-      "value": "1.7",
+      "value": "1.6",
       "group": "typography",
       "label": "Body line height",
-      "usage": "Long-form readable content."
+      "usage": "Readable body copy and editorial text."
     },
     {
       "name": "--space-1",
@@ -212,7 +213,7 @@
     },
     {
       "name": "--max-width",
-      "value": "1280px",
+      "value": "1040px",
       "group": "layout",
       "label": "Max width",
       "usage": "Maximum site shell and homepage width."
@@ -233,14 +234,14 @@
     },
     {
       "name": "--archive-width",
-      "value": "1100px",
+      "value": "1040px",
       "group": "layout",
       "label": "Archive width",
       "usage": "Archive content width."
     },
     {
       "name": "--control-border",
-      "value": "#61748d",
+      "value": "#64748b",
       "group": "colour",
       "label": "Control boundary",
       "usage": "Visible boundaries for buttons, link controls and token samples."
@@ -282,7 +283,7 @@
     },
     {
       "name": "--page-gutter",
-      "value": "clamp(var(--space-4),4vw,var(--space-12))",
+      "value": "clamp(var(--space-4),5vw,var(--space-12))",
       "group": "layout",
       "label": "Page gutter",
       "usage": "Responsive outer whitespace shared by portfolio pages."

@@ -9,7 +9,8 @@
   transition: color var(--motion-fast) ease;
 }
 
-.ds-link-arrow {display:inline-block;}
+.ds-link-arrow {display:inline-flex;align-items:center;vertical-align:middle;flex:none;}
+.ds-link-arrow svg {width:1em;height:1em;}
 .app-link:focus-visible {color:var(--accent);}
 @media (hover:hover) and (pointer:fine) {.app-link:hover {color:var(--accent);}}
 

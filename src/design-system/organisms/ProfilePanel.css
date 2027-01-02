@@ -8,6 +8,7 @@
   color:var(--text-primary);
   font-size:var(--type-emphasis);
   font-weight:600;
+  line-height:1.4;
 }
 .profile-intro > .ds-actions {
   margin-block-start:var(--space-1);

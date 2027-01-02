@@ -141,15 +141,19 @@ test("live library references exactly cover exported components and routed page 
   assert.doesNotMatch(references,/DirectoryList|FormControls|FormFields/);
 });
 
-test("simplified palette retains the approved navy and blue identity and shared compositions",()=>{
+test("editorial preview has one deliberate light palette and shared compositions",()=>{
   const registry=JSON.parse(fs.readFileSync(root+"/foundations/token-registry.json","utf8"));
   return import("node:crypto").then(({createHash})=>{
     const digest=createHash("sha256").update(JSON.stringify(registry.tokens.filter(t=>t.group==="colour"))).digest("hex");
-    assert.equal(digest,"a91b2669a2a3839f14f3063851ec7d08f51cab7a78a3789863138fdd0125907e","Colour changes require an intentional brand decision.");
+    assert.equal(digest,"cc06866e0b06e5cb61d93db03c93920b6d8f9ec1e704b124db2c931eaf8f375a","Colour changes require an intentional brand decision.");
     const values=Object.fromEntries(registry.tokens.map(t=>[t.name,t.value]));
-    assert.equal(values["--bg-primary"],"#0b1220");
-    assert.equal(values["--accent"],"#67d3ff");
-    assert.equal(values["--text-primary"],"#e2e8f0");
+    assert.equal(values["--bg-primary"],"#faf9f6");
+    assert.equal(registry.colorScheme,"light");
+    const html=fs.readFileSync("public/index.html","utf8");
+    assert.ok(html.includes(`name="color-scheme" content="${registry.colorScheme} only"`));
+    assert.ok(html.includes(`name="theme-color" content="${values["--bg-primary"]}"`));
+    assert.equal(values["--accent"],"#1d4ed8");
+    assert.equal(values["--text-primary"],"#19232f");
     assert.equal(values["--heading-tracking"],"-.015em");
     assert.equal(values["--section-border"],"var(--control-border)");
     assert.equal(registry.tokens.filter(t=>t.group==="colour").length,11);
