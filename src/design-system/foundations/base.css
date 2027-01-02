@@ -33,7 +33,7 @@ p {
   margin: 0;
   color: var(--text-secondary);
   line-height: var(--line-copy);
-  max-width: 65ch;
+  max-width: var(--reading-width);
 }
 
 a {

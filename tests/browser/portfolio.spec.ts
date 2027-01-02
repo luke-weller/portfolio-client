@@ -567,3 +567,43 @@ test("brighter primary text and tighter headings preserve the shared typography 
   await expect.poll(()=>title.evaluate(el=>{const css=getComputedStyle(el);return parseFloat(css.letterSpacing)/parseFloat(css.fontSize);})).toBeCloseTo(.12,3);
   await noPageOverflow(page);
 });
+
+test("editorial details have a shared reading track and wider evidence",async({page})=>{
+  for(const route of [detail,earlier,move,"/about",sample]){
+    await page.goto(route);
+    const article=page.locator("main > article");
+    await expect(article.getByRole("heading",{level:1})).toBeVisible();
+    await expect(article.locator(".ds-page-header .ds-text--lead")).toBeVisible();
+    const geometry=()=>article.evaluate(el=>{
+      const header=el.querySelector<HTMLElement>(".ds-page-header")!;
+      const first=el.querySelector<HTMLElement>(":scope > .ds-section")!;
+      const heading=first.querySelector<HTMLElement>(":scope > .ds-heading")!;
+      const nav=el.previousElementSibling!;
+      const a=el.getBoundingClientRect(),h=header.getBoundingClientRect(),f=first.getBoundingClientRect(),t=heading.getBoundingClientRect(),n=nav.getBoundingClientRect();
+      return {
+        aligned:Math.abs(h.left-t.left)<1&&Math.abs(h.right-t.right)<1&&Math.abs(h.left-n.left)<1,
+        centred:Math.abs((a.left+a.right)-(h.left+h.right))<1,
+        contained:h.width<=a.width+1,
+        opening:h.top-n.bottom,
+        gap:f.top-h.bottom,
+        border:getComputedStyle(first).borderTopWidth,
+        wide:a.width-h.width
+      };
+    });
+    await expect.poll(async()=>{const g=await geometry();return g.aligned&&g.centred&&g.contained&&g.opening>=31&&g.gap>=31&&g.border==="0px";}).toBeTruthy();
+    if(page.viewportSize()!.width>=900)expect((await geometry()).wide).toBeGreaterThan(80);
+    await noPageOverflow(page);
+  }
+  const figure=page.locator("article .ds-figure").first();
+  await expect(figure).toBeVisible();
+  const widths=await page.locator("main > article").evaluate(el=>{
+    const reading=el.querySelector(".ds-page-header")!.getBoundingClientRect();
+    const evidence=el.querySelector(".ds-figure")!.getBoundingClientRect();
+    return {reading:reading.width,evidence:evidence.width};
+  });
+  expect(widths.evidence+1).toBeGreaterThanOrEqual(widths.reading);
+  if(page.viewportSize()!.width>=900)expect(widths.evidence-widths.reading).toBeGreaterThan(80);
+  await page.goto("/work");
+  await expect(page.locator("main > article")).toHaveCount(0);
+  await expect(page.locator(".ds-page-header--archive")).toBeVisible();
+});

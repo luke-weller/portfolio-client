@@ -86,3 +86,44 @@
   clip-path:inset(50%);white-space:nowrap;
 }
 .ds-skip-link:focus {clip-path:none;background:var(--bg-primary);}
+
+/* Editorial detail: the reading track is shared by the title, text and
+   navigation. Wider evidence stays in the same semantic reading order.
+   The side tracks naturally collapse when the viewport is narrow. */
+.ds-archive--detail {
+  max-width:calc(var(--content-width) + 2 * var(--page-gutter));
+  padding-block-start:var(--section-gap);
+}
+.ds-archive--detail > .ds-nav {
+  width:min(100%,var(--reading-width));
+  margin-inline:auto;
+  margin-bottom:var(--section-gap);
+}
+.ds-detail {
+  display:grid;
+  grid-template-columns:[wide-start] minmax(0,1fr) [reading-start] minmax(0,min(100%,var(--reading-width))) [reading-end] minmax(0,1fr) [wide-end];
+  row-gap:var(--section-gap);
+  min-width:0;
+}
+.ds-detail > * {grid-column:reading;min-width:0;}
+.ds-detail > .ds-page-header {
+  gap:var(--space-4);
+  margin-bottom:0;
+  padding-bottom:var(--space-8);
+}
+.ds-detail .ds-page-header .ds-text--lead {color:var(--text-primary);}
+.ds-detail > .ds-section {
+  grid-column:wide;
+  grid-template-columns:subgrid;
+  column-gap:0;
+  row-gap:var(--space-4);
+  scroll-margin-top:var(--space-4);
+}
+.ds-detail > .ds-section > * {grid-column:reading;min-width:0;}
+.ds-detail > .ds-section > :is(.ds-figure,.ds-comparison,.ds-reference-list,.card-list),
+.ds-detail > .ds-related-nav {grid-column:wide;}
+.ds-detail .ds-figure img {margin-inline:auto;}
+.ds-detail .ds-section ul:not(.ds-metadata-list):not(.card-list) {
+  margin:0;padding-inline-start:var(--space-6);
+  line-height:var(--line-copy);color:var(--text-secondary);
+}

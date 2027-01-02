@@ -27,7 +27,6 @@
 .ds-section { display: grid; gap: var(--space-4); min-width: 0; }
 .ds-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-8); margin-bottom: var(--space-6); }
 .ds-archive { width:min(100%,var(--archive-width)); margin:0 auto; padding:var(--space-6) var(--page-gutter); }
-.ds-detail { width:100%; min-width:0; max-width:var(--content-width); margin-inline:auto; display:grid; gap:var(--space-6); }
 .ds-table-wrap { overflow-x:auto; }
 .ds-table { width:100%; border-collapse:collapse; }
 .ds-table th,.ds-table td { text-align:left; vertical-align:top; padding:var(--space-3) var(--space-2); border-bottom:1px solid var(--surface-border); }
@@ -45,7 +44,6 @@
 }
 .ds-related-nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:var(--space-3); }
 .ds-related-nav > * { min-width:0; }
-.ds-detail .ds-section { scroll-margin-top:var(--space-4); }
 @media (max-width: 700px) {
   .ds-nav { gap:var(--space-2) var(--space-4); }
 }
@@ -112,12 +110,6 @@
 .ds-nav a {overflow-wrap:anywhere;}
 .ds-section-end-link {justify-self:start;color:var(--accent);min-height:var(--target-size);}
 .ds-page-header {display:grid;gap:var(--space-3);padding-bottom:var(--space-5);border-bottom:1px solid var(--section-border);margin-bottom:var(--space-4);min-width:0;}
-.ds-page-header--detail {margin-bottom:0;}
-.ds-archive--detail {max-width:calc(var(--content-width) + 2 * var(--page-gutter));padding-inline:var(--page-gutter);}
-.ds-detail .ds-text {max-width:70ch;}
-.ds-detail .ds-section {gap:var(--space-3);}
-.ds-detail .ds-section+.ds-section {padding-top:var(--space-6);border-top:1px solid var(--section-border);}
-.ds-detail .ds-section ul:not(.ds-metadata-list):not(.card-list) {margin:0;padding-inline-start:var(--space-6);line-height:var(--line-copy);color:var(--text-secondary);}
 .ds-related-link {display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--related-link-pad);background:var(--surface-subtle);border:1px solid var(--surface-border);border-radius:var(--radius-md);min-height:var(--target-size);overflow-wrap:anywhere;}
 .ds-related-link > span:first-child {display:grid;gap:var(--space-2);min-width:0;}
 .ds-related-link__title {font-weight:600;color:var(--text-primary);}

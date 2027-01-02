@@ -35,3 +35,5 @@ The layout chapter defines measurable page width and spacing rules from the actu
 Foundations use the same visible components for practical demonstrations: proportion bars show actual token values, compact/wide diagrams explain record composition, a real comparison reacts to its container, and shared controls demonstrate focus, motion and readable enlarged text. Detailed rules remain available in disclosures.
 
 The primary text is #e2e8f0 against the existing #0b1220 canvas. Large title and section headings share the -0.015em tracking token; body text, metadata and item headings keep natural tracking. The existing five size roles, system font, softer supporting text and accent remain unchanged.
+
+The shared detail template deliberately differs from list browsing: the article opens with more whitespace, a title, metadata and lead, then uses the section rhythm rather than repeated dividers. The 65ch reading track centres prose; figures, comparisons, reference collections and related navigation can occupy the existing 760px content width using the same grid. At narrow widths both tracks become one, preserving semantic order and reflow.
